@@ -363,6 +363,143 @@
     }
 
     /**
+     * Memuat data dari Google Apps Script (?all=1 / ?nocache=1) dengan fallback ke DEMO_RAW_SHEETS
+     */
+    async function loadData(skipCache) {
+      const refreshIcon = document.getElementById("refresh-icon");
+      const syncBadge = document.getElementById("sync-badge");
+      const sourcePill = document.getElementById("source-pill");
+
+      if (!skipCache) {
+        try {
+          const cached = localStorage.getItem(CACHE_KEY);
+          if (cached) {
+            const parsed = JSON.parse(cached);
+            if (parsed && parsed.normalized) {
+              isDemoMode = Boolean(parsed.isDemo);
+              applyData(parsed.normalized, true);
+            }
+          }
+        } catch (e) {}
+      }
+
+      if (!appData && !skipCache) {
+        const initialDemo = normalizeAppsScriptPayload({
+          ok: true,
+          generatedAt: DEMO_RAW_SHEETS.generatedAt || new Date().toISOString(),
+          data: DEMO_RAW_SHEETS
+        });
+        isDemoMode = true;
+        applyData(initialDemo, false);
+      }
+
+      if (!APPS_SCRIPT_API_URL || APPS_SCRIPT_API_URL.indexOf("GANTI_DENGAN_URL") !== -1) {
+        if (syncBadge) syncBadge.innerText = "Demo Mode";
+        if (sourcePill) sourcePill.innerText = "DEMO DATA";
+        return;
+      }
+
+      try {
+        if (refreshIcon) refreshIcon.classList.add("animate-spin");
+        const query = skipCache ? "?all=1&nocache=1" : "?all=1";
+        const res = await fetch(APPS_SCRIPT_API_URL + query, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const json = await res.json();
+
+        if (json && json.ok === false) {
+          throw new Error(json.error || "Respons API mengembalikan ok: false");
+        }
+
+        const normalized = normalizeAppsScriptPayload(json);
+        const totalRecords =
+          (normalized.kawasan ? normalized.kawasan.length : 0) +
+          (normalized.profil ? normalized.profil.length : 0) +
+          (normalized.peralatan ? normalized.peralatan.length : 0) +
+          (normalized.telepon ? normalized.telepon.length : 0);
+
+        if (totalRecords === 0) {
+          const fallbackDemo = normalizeAppsScriptPayload({
+            ok: true,
+            generatedAt: new Date().toISOString(),
+            warnings: ["Data dari spreadsheet masih kosong; menampilkan data demo KPDJP."],
+            data: DEMO_RAW_SHEETS
+          });
+          isDemoMode = true;
+          applyData(fallbackDemo, false);
+          return;
+        }
+
+        isDemoMode = false;
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify({
+            timestamp: Date.now(),
+            isDemo: false,
+            normalized: normalized
+          }));
+        } catch (e) {}
+        applyData(normalized, false);
+      } catch (err) {
+        if (!appData) {
+          const demoNorm = normalizeAppsScriptPayload({
+            ok: true,
+            generatedAt: new Date().toISOString(),
+            warnings: ["Menampilkan data demo (" + (err && err.message ? err.message : "offline") + ")."],
+            data: DEMO_RAW_SHEETS
+          });
+          isDemoMode = true;
+          applyData(demoNorm, false);
+        } else {
+          if (syncBadge) syncBadge.innerText = (isDemoMode ? "Demo • " : "Cache • ") + (appData.lastUpdated || "");
+          if (skipCache) showToast("Gagal sinkronisasi live, memakai data tersedia.");
+        }
+      } finally {
+        if (refreshIcon) refreshIcon.classList.remove("animate-spin");
+      }
+    }
+
+    function forceRefresh() {
+      loadData(true);
+      showToast("Memperbarui data segar dari Google Sheets...");
+    }
+
+    function applyData(data, fromCache) {
+      appData = data;
+      const syncBadge = document.getElementById("sync-badge");
+      const sourcePill = document.getElementById("source-pill");
+      const wb = document.getElementById("warning-box");
+      const loader = document.getElementById("loader");
+      const contentArea = document.getElementById("content-area");
+
+      if (syncBadge) {
+        const prefix = isDemoMode ? "Demo • " : (fromCache ? "Cache • " : "Live • ");
+        syncBadge.innerText = prefix + (data.lastUpdated || "");
+      }
+      if (sourcePill) {
+        if (isDemoMode) {
+          sourcePill.innerText = "DEMO DATA";
+          sourcePill.className = "text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-300/30";
+        } else {
+          sourcePill.innerText = "LIVE SHEETS";
+          sourcePill.className = "text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-300/30";
+        }
+      }
+      if (wb) {
+        if (data.warnings && data.warnings.length > 0) {
+          wb.classList.remove("hidden");
+          wb.innerText = "Catatan sinkronisasi: " + data.warnings.join(" | ");
+        } else {
+          wb.classList.add("hidden");
+          wb.innerText = "";
+        }
+      }
+      if (loader) loader.classList.add("hidden");
+      if (contentArea) contentArea.classList.remove("hidden");
+
+      populateFloorDropdown();
+      renderAll();
+    }
+
+    /**
      * Menormalkan payload dari revisi Kode.gs (?all=1 -> { ok: true, data: { ... } })
      * maupun format legacy agar seragam di seluruh antarmuka.
      */
@@ -508,6 +645,7 @@
 
     function detectBuildingKey(text) {
       const t = String(text || "").toLowerCase();
+      if (t.includes("kawasan") || t.includes("terpusat")) return "kawasan";
       if (t.includes("marie") || t.includes("mar'ie") || t.includes("gd mm") || /\bmm\b/.test(t)) return "marie";
       if (t.includes("cakti") || /\ba1\b/.test(t)) return "cakti";
       if (t.includes("buddhi") || t.includes("budi")) return "buddhi";
@@ -522,8 +660,10 @@
     function isStrictBuildingMatch(labelOrText) {
       if (currentBuilding === "all") return true;
       const detected = detectBuildingKey(labelOrText);
+      if (detected === "kawasan") return false;
       if (detected === currentBuilding) return true;
       const t = String(labelOrText || "").toLowerCase();
+      if (t.includes("kawasan") || t.includes("terpusat")) return false;
       const keywords = BUILDING_META[currentBuilding].matchKeywords || [currentBuilding];
       return keywords.some(function (kw) {
         if (!kw) return false;
@@ -532,162 +672,35 @@
       });
     }
 
-    async function loadData(skipCache) {
-      if (!skipCache) {
-        try {
-          const cached = localStorage.getItem(CACHE_KEY);
-          if (cached) {
-            const parsed = JSON.parse(cached);
-            if (parsed && parsed.data) {
-              isDemoMode = Boolean(parsed.isDemo);
-              applyData(parsed.data, true);
-            }
-          }
-        } catch (e) {
-          // Abaikan error cache
-        }
-      }
-
-      try {
-        document.getElementById("refresh-icon").classList.add("animate-spin");
-        const separator = APPS_SCRIPT_API_URL.includes("?") ? "&" : "?";
-        const endpoint = `${APPS_SCRIPT_API_URL}${separator}all=1${skipCache ? "&nocache=1" : ""}`;
-        const res = await fetch(endpoint);
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const json = await res.json();
-        if (json && json.ok === false) {
-          throw new Error(json.error || "Respons Apps Script tidak valid");
-        }
-        const normalized = normalizeAppsScriptPayload(json);
-        isDemoMode = false;
-        try {
-          localStorage.setItem(CACHE_KEY, JSON.stringify({ timestamp: Date.now(), isDemo: false, data: normalized }));
-        } catch (e) {}
-        applyData(normalized, false);
-      } catch (err) {
-        // Fallback otomatis ke data demo lengkap KPDJP agar tampilan tetap interaktif
-        const fallbackNormalized = normalizeAppsScriptPayload({
-          ok: true,
-          generatedAt: new Date().toISOString(),
-          warnings: ["Menampilkan data demo internal KPDJP (" + err.message + "). Hubungkan URL Web App Apps Script untuk data live."],
-          data: DEMO_RAW_SHEETS
-        });
-        isDemoMode = true;
-        applyData(fallbackNormalized, false);
-      } finally {
-        document.getElementById("refresh-icon").classList.remove("animate-spin");
-      }
+    function parseUnitCount(val) {
+      const m = String(val || "").match(/\d+/);
+      return m ? parseInt(m[0], 10) : 0;
     }
 
-    function forceRefresh() {
-      loadData(true);
-      showToast("Memperbarui data (?nocache=1)...");
-    }
-
-    function applyData(data, fromCache) {
-      appData = data;
-      const pill = document.getElementById("source-pill");
-      if (isDemoMode) {
-        pill.innerText = "DEMO DATA";
-        pill.className = "text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-300/30";
-      } else {
-        pill.innerText = "LIVE SHEET";
-        pill.className = "text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-300/30";
+    function summarizeEquipmentGroup(list, emptySub) {
+      if (!list || list.length === 0) {
+        return { value: "-", sub: emptySub || "Belum tercatat untuk gedung ini" };
       }
+      const totalUnits = list.reduce(function (sum, item) {
+        return sum + parseUnitCount(item.jumlah);
+      }, 0);
+      const first = list[0];
+      const capText = first.kapasitas && first.kapasitas !== "-" ? first.kapasitas : "";
+      const primaryValue = totalUnits > 0
+        ? (capText ? `${capText} (${totalUnits} unit)` : `${totalUnits} unit`)
+        : (capText || `${list.length} item`);
 
-      document.getElementById("sync-badge").innerText = (fromCache ? "Cache • " : "Sync • ") + (data.lastUpdated || "");
-
-      const wb = document.getElementById("warning-box");
-      if (data.warnings && data.warnings.length > 0) {
-        wb.classList.remove("hidden");
-        wb.innerText = data.warnings.join(" | ");
-      } else {
-        wb.classList.add("hidden");
-      }
-
-      document.getElementById("loader").classList.add("hidden");
-      document.getElementById("content-area").classList.remove("hidden");
-      populateFloorDropdown();
-      renderAll();
-    }
-
-    function renderVisualShowcase() {
-      const bMeta = BUILDING_META[currentBuilding];
-      const tVis = TAB_VISUALS[currentTab];
-      document.getElementById("visual-showcase").innerHTML = `
-        <div class="p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div class="space-y-1.5 text-center sm:text-left">
-            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-              <span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-300 text-[10px] font-extrabold tracking-wider uppercase">
-                ${bMeta.badge}
-              </span>
-              <span class="text-[11px] font-semibold text-blue-200">${tVis.tag}</span>
-            </div>
-            <h2 class="text-base sm:text-lg font-extrabold text-white">${bMeta.title}</h2>
-            <p class="text-xs text-slate-300 max-w-xl">${tVis.desc}</p>
-            <div class="text-[11px] font-semibold text-emerald-300 pt-0.5">${bMeta.floorsInfo}</div>
-          </div>
-          <div class="bg-white/5 border border-white/10 rounded-2xl px-3 py-1.5 backdrop-blur-sm">
-            ${tVis.svg}
-          </div>
-        </div>
-      `;
-    }
-
-    function getCategoryIcon(kategori) {
-      const k = String(kategori || "").toLowerCase();
-      if (k.includes("fisik") || k.includes("arsitektur") || k.includes("lahan") || k.includes("kawasan") || k.includes("struktur")) {
-        return `<span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 inline-flex items-center justify-center shrink-0">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
-        </span>`;
-      }
-      if (k.includes("listrik") || k.includes("energi") || k.includes("utilitas") || k.includes("kelistrikan")) {
-        return `<span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 inline-flex items-center justify-center shrink-0">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-        </span>`;
-      }
-      if (k.includes("hvac") || k.includes("udara") || k.includes("ac") || k.includes("lingkungan") || k.includes("sertifikasi")) {
-        return `<span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 inline-flex items-center justify-center shrink-0">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg>
-        </span>`;
-      }
-      return `<span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 inline-flex items-center justify-center shrink-0">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-      </span>`;
-    }
-
-    function findParam(keyword) {
-      if (!appData || !Array.isArray(appData.profil)) return "-";
-      const item = appData.profil.find(function (p) {
-        return String(p.parameter || "").toLowerCase().includes(keyword.toLowerCase());
+      const detailParts = list.slice(0, 2).map(function (it) {
+        const u = parseUnitCount(it.jumlah);
+        const uTxt = u > 0 ? `${u} unit` : "";
+        const mTxt = it.merk && it.merk !== "-" ? it.merk : "";
+        return [it.nama, uTxt, mTxt].filter(Boolean).join(" • ");
       });
-      if (!item) return "-";
-      if (currentBuilding === "all") return item.rekap || "-";
-      const val = item[currentBuilding];
-      return (val && String(val).trim() !== "") ? String(val).trim() : "-";
-    }
 
-    function findKawasan(keyword) {
-      if (!appData || !Array.isArray(appData.kawasan)) return "-";
-      const item = appData.kawasan.find(function (k) {
-        return String(k.parameter || "").toLowerCase().includes(keyword.toLowerCase());
-      });
-      return item ? (item.isian || "-") : "-";
-    }
-
-    function matchesBuildingEquipment(lokasiGedung) {
-      if (currentBuilding === "all") return true;
-      return isStrictBuildingMatch(lokasiGedung);
-    }
-
-    function formatEquipSummary(list) {
-      if (!list || list.length === 0) return "Belum tercatat di sheet";
-      return list.slice(0, 3).map(function (it) {
-        const cap = it.kapasitas && it.kapasitas !== "-" ? it.kapasitas : "";
-        const qty = it.jumlah && it.jumlah !== "-" ? ` (${it.jumlah} unit)` : "";
-        const merk = it.merk && it.merk !== "-" ? ` • ${it.merk}` : "";
-        return `${it.nama}${cap ? " " + cap : ""}${qty}${merk}`;
-      }).join(" | ");
+      return {
+        value: primaryValue,
+        sub: detailParts.join(" | ") || (first.ruang && first.ruang !== "-" ? first.ruang : "Data peralatan gedung")
+      };
     }
 
     function renderQuickSpecsPanel() {
@@ -701,17 +714,42 @@
       const gfa = findParam("Gross Floor Area") !== "-" ? findParam("Gross Floor Area") : findKawasan("Gross Floor Area");
       const dayaPln = findParam("Daya Listrik") !== "-" ? findParam("Daya Listrik") : findKawasan("Daya Listrik PLN");
 
+      // Filter ketat: hanya peralatan milik gedung terpilih (atau seluruh peralatan jika currentBuilding === 'all')
       const eqAll = (appData && Array.isArray(appData.peralatan))
-        ? appData.peralatan.filter(function (a) { return matchesBuildingEquipment(a.lokasiGedung); })
+        ? appData.peralatan.filter(function (a) {
+            return currentBuilding === "all" ? true : isStrictBuildingMatch(a.lokasiGedung);
+          })
         : [];
 
-      const gensets = eqAll.filter(function (a) { return /genset/i.test(a.nama + " " + a.sistem); });
-      const trafos = eqAll.filter(function (a) { return /trafo|transformator/i.test(a.nama + " " + a.sistem); });
-      const acs = eqAll.filter(function (a) { return /chiller|vrv|ahu|tata udara|cooling tower|ac/i.test(a.nama + " " + a.sistem); });
-      const groundTanks = eqAll.filter(function (a) { return /ground tank|gwt/i.test(a.nama); });
-      const roofTanks = eqAll.filter(function (a) { return /roof tank|rwt/i.test(a.nama); });
-      const lifts = eqAll.filter(function (a) { return /lift|eskalator|transportasi vertikal/i.test(a.nama + " " + a.sistem); });
-      const fires = eqAll.filter(function (a) { return /jockey|electric pump|diesel pump|fire alarm|kebakaran/i.test(a.nama + " " + a.sistem); });
+      const gensets = eqAll.filter(function (a) {
+        return /\bgenset\b/i.test(a.nama || "");
+      });
+
+      const trafos = eqAll.filter(function (a) {
+        return /\b(trafo|transformator)\b/i.test(a.nama || "") && !/\bgenset\b/i.test(a.nama || "");
+      });
+
+      // Hanya peralatan pendingin/tata udara (AC, Chiller, VRV, AHU, Cooling Tower), bukan pompa primer/lainnya
+      const acs = eqAll.filter(function (a) {
+        const text = `${a.nama || ""} ${a.sistem || ""}`;
+        return /\b(chiller|vrv|ahu|cooling\s*tower|ac\b|tata\s*udara)\b/i.test(text) && !/\bpompa\b/i.test(a.nama || "");
+      });
+
+      const groundTanks = eqAll.filter(function (a) {
+        return /\b(ground\s*tank|gwt)\b/i.test(a.nama || "");
+      });
+
+      const roofTanks = eqAll.filter(function (a) {
+        return /\b(roof\s*tank|rwt)\b/i.test(a.nama || "");
+      });
+
+      const lifts = eqAll.filter(function (a) {
+        return /\b(lift|eskalator)\b/i.test(`${a.nama || ""} ${a.sistem || ""}`);
+      });
+
+      const fires = eqAll.filter(function (a) {
+        return /\b(jockey|fire\s*pump|pompa\s*kebakaran|hydrant|sprinkler|fire\s*alarm|kebakaran)\b/i.test(`${a.nama || ""} ${a.sistem || ""}`);
+      });
 
       const lantaiText = currentBuilding === "all"
         ? `${ltAtas} (Base: ${ltBase})`
@@ -719,6 +757,22 @@
 
       const plnText = dayaPln !== "-" ? (String(dayaPln).includes("kVA") ? dayaPln : `${dayaPln} kVA`) : "-";
       const tinggiText = tinggi !== "-" ? (String(tinggi).includes("m") ? tinggi : `${tinggi} m`) : "-";
+
+      const trafoSum = summarizeEquipmentGroup(trafos, "Belum ada data trafo khusus gedung ini");
+      const gensetSum = summarizeEquipmentGroup(gensets, "Belum ada data genset khusus gedung ini");
+      const acSum = summarizeEquipmentGroup(acs, "Belum ada data AC/Chiller/VRV khusus gedung ini");
+      const gwtSum = summarizeEquipmentGroup(groundTanks, "Belum ada data Ground Tank khusus gedung ini");
+      const rwtSum = summarizeEquipmentGroup(roofTanks, "Belum ada data Roof Tank khusus gedung ini");
+
+      const liftUnits = lifts.reduce(function (s, x) { return s + parseUnitCount(x.jumlah); }, 0);
+      const fireUnits = fires.reduce(function (s, x) { return s + parseUnitCount(x.jumlah); }, 0);
+      const mepValue = (liftUnits > 0 || fireUnits > 0)
+        ? `${liftUnits} Lift • ${fireUnits} Fire`
+        : (lifts.length > 0 || fires.length > 0 ? `${lifts.length} Lift • ${fires.length} Fire` : "-");
+      const mepSub = [
+        lifts.length > 0 ? `Lift: ${lifts[0].merk !== "-" ? lifts[0].merk : lifts[0].nama}` : "",
+        fires.length > 0 ? `Fire: ${fires[0].nama}` : ""
+      ].filter(Boolean).join(" | ") || "Belum ada data lift/proteksi kebakaran gedung ini";
 
       const items = [
         {
@@ -739,48 +793,48 @@
         },
         {
           label: "Transformator",
-          value: trafos.length > 0 ? `${trafos[0].kapasitas} (${trafos.reduce((s, x) => s + (parseInt(x.jumlah, 10) || 1), 0)} unit)` : "-",
-          sub: trafos.length > 0 ? `${trafos[0].merk} • ${trafos[0].ruang}` : "Cek tab Utilitas",
+          value: trafoSum.value,
+          sub: trafoSum.sub,
           badge: "TRAFO",
           color: "bg-indigo-50 text-indigo-700 border-indigo-200",
           onClick: "filterQuickSearch('Trafo')"
         },
         {
           label: "Genset",
-          value: gensets.length > 0 ? `${gensets[0].kapasitas} (${gensets.reduce((s, x) => s + (parseInt(x.jumlah, 10) || 1), 0)} unit)` : "-",
-          sub: gensets.length > 0 ? `${gensets[0].merk} • ${gensets[0].ruang}` : "Cek tab Utilitas",
+          value: gensetSum.value,
+          sub: gensetSum.sub,
           badge: "GENSET",
           color: "bg-orange-50 text-orange-800 border-orange-200",
           onClick: "filterQuickSearch('Genset')"
         },
         {
           label: "AC / Chiller / VRV",
-          value: acs.length > 0 ? `${acs.length} jenis unit` : "-",
-          sub: formatEquipSummary(acs),
+          value: acSum.value,
+          sub: acSum.sub,
           badge: "HVAC",
           color: "bg-cyan-50 text-cyan-800 border-cyan-200",
           onClick: "filterQuickSearch('Chiller')"
         },
         {
           label: "Ground Tank",
-          value: groundTanks.length > 0 ? `${groundTanks[0].kapasitas}` : "-",
-          sub: groundTanks.length > 0 ? `${groundTanks[0].jumlah} unit • ${groundTanks[0].ruang}` : "Tangki Bawah Tanah",
+          value: gwtSum.value,
+          sub: gwtSum.sub,
           badge: "GWT",
           color: "bg-emerald-50 text-emerald-800 border-emerald-200",
           onClick: "filterQuickSearch('Ground Tank')"
         },
         {
           label: "Roof Tank",
-          value: roofTanks.length > 0 ? `${roofTanks[0].kapasitas}` : "-",
-          sub: roofTanks.length > 0 ? `${roofTanks[0].jumlah} unit • ${roofTanks[0].ruang}` : "Tangki Atap Gedung",
+          value: rwtSum.value,
+          sub: rwtSum.sub,
           badge: "RWT",
           color: "bg-teal-50 text-teal-800 border-teal-200",
           onClick: "filterQuickSearch('Roof Tank')"
         },
         {
           label: "Lift & Proteksi Fire",
-          value: `${lifts.length} Lift/Esk • ${fires.length} Fire`,
-          sub: lifts.length > 0 ? `${lifts[0].merk} (${lifts[0].kapasitas})` : (fires.length > 0 ? fires[0].nama : "Utilitas Gedung"),
+          value: mepValue,
+          sub: mepSub,
           badge: "MEP",
           color: "bg-rose-50 text-rose-800 border-rose-200",
           onClick: "switchTab('peralatan')"
@@ -822,6 +876,91 @@
       input.value = keyword;
       renderContent();
       input.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    /**
+     * Merender banner ilustrasi & ringkasan visual berdasarkan gedung dan tab aktif
+     */
+    function renderVisualShowcase() {
+      const showcase = document.getElementById("visual-showcase");
+      if (!showcase) return;
+      const bMeta = BUILDING_META[currentBuilding] || BUILDING_META.all;
+      const tVis = TAB_VISUALS[currentTab] || TAB_VISUALS.profil;
+
+      showcase.innerHTML = `
+        <div class="p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="space-y-1.5 text-center sm:text-left">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-300 text-[10px] font-extrabold tracking-wider uppercase">
+                ${bMeta.badge}
+              </span>
+              <span class="text-[11px] font-semibold text-blue-200">${tVis.tag}</span>
+            </div>
+            <h2 class="text-base sm:text-lg font-extrabold text-white">${bMeta.title}</h2>
+            <p class="text-xs text-slate-300 max-w-xl">${tVis.desc}</p>
+            <div class="text-[11px] font-semibold text-emerald-300 pt-0.5">${bMeta.floorsInfo}</div>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl px-3 py-1.5 backdrop-blur-sm">
+            ${tVis.svg}
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * Mengembalikan ikon SVG sesuai kategori atau sistem utilitas
+     */
+    function getCategoryIcon(kategori) {
+      const k = String(kategori || "").toLowerCase();
+      if (k.includes("fisik") || k.includes("arsitektur") || k.includes("lahan") || k.includes("kawasan") || k.includes("struktur")) {
+        return `<span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 inline-flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+        </span>`;
+      }
+      if (k.includes("listrik") || k.includes("energi") || k.includes("utilitas")) {
+        return `<span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 inline-flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </span>`;
+      }
+      if (k.includes("hvac") || k.includes("udara") || k.includes("ac") || k.includes("lingkungan") || k.includes("sertifikasi")) {
+        return `<span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 inline-flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg>
+        </span>`;
+      }
+      return `<span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 inline-flex items-center justify-center shrink-0">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+      </span>`;
+    }
+
+    /**
+     * Mencari nilai parameter pada sheet Profil Gedung KPDJP
+     */
+    function findParam(keyword) {
+      if (!appData || !Array.isArray(appData.profil)) return "-";
+      const item = appData.profil.find(function (p) {
+        return String(p.parameter || "").toLowerCase().includes(String(keyword || "").toLowerCase());
+      });
+      if (!item) return "-";
+      return currentBuilding === "all" ? (item.rekap || "-") : (item[currentBuilding] || "-");
+    }
+
+    /**
+     * Mencari nilai parameter pada sheet Data Kawasan & Operasional
+     */
+    function findKawasan(keyword) {
+      if (!appData || !Array.isArray(appData.kawasan)) return "-";
+      const item = appData.kawasan.find(function (k) {
+        return String(k.parameter || "").toLowerCase().includes(String(keyword || "").toLowerCase());
+      });
+      return item ? (item.isian || "-") : "-";
+    }
+
+    /**
+     * Memeriksa kesesuaian lokasi peralatan dengan gedung aktif
+     */
+    function matchesBuildingEquipment(lokasiGedung) {
+      if (currentBuilding === "all") return true;
+      return isStrictBuildingMatch(lokasiGedung);
     }
 
     function toggleQrView(forceState) {
