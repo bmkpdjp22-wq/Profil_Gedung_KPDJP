@@ -34,6 +34,13 @@
       border: 2px solid #0F172A;
       box-shadow: 2px 2px 0px #0F172A;
     }
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    .cartoon-float:hover .cartoon-svg-wrap {
+      animation: floatSoft 1.4s ease-in-out infinite;
+    }
     @media print {
       .no-print { display: none !important; }
       body { background: #ffffff !important; padding: 0 !important; }
@@ -41,11 +48,11 @@
     }
   </style>
 </head>
-<body class="bg-slate-100/90 text-slate-800 antialiased selection:bg-blue-600 selection:text-white pb-20">
-  <!-- Header Atas -->
-  <header class="bg-[#0B192C] text-white border-b border-slate-800">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-600 selection:text-white pb-20">
+  <!-- Editorial Split-Stage Header -->
+  <header class="bg-[#0B192C] text-white border-b border-slate-800 relative overflow-hidden no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-10 relative z-10">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-amber-300">
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
           BUILDING MANAGEMENT KPDJP &bull; JAKARTA
@@ -65,13 +72,25 @@
         </div>
       </div>
 
-      <h1 id="hero-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-        Kawasan Kompleks KPDJP
-      </h1>
-      <p id="hero-subtitle" class="text-slate-300 text-xs sm:text-sm mt-1">
-        Kantor Pusat Direktorat Jenderal Pajak &bull; Jl. Jend. Gatot Subroto Kav. 40&ndash;42, Jakarta Selatan
-      </p>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h1 id="hero-title" class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+            Kawasan Kompleks KPDJP
+          </h1>
+          <p id="hero-subtitle" class="text-slate-300 text-xs sm:text-sm mt-1.5 max-w-2xl">
+            Kantor Pusat Direktorat Jenderal Pajak &bull; Jl. Jend. Gatot Subroto Kav. 40&ndash;42, Jakarta Selatan
+          </p>
+        </div>
+        <div class="text-xs text-amber-200/90 font-medium">
+          Alur Editorial &bull; Karakter Kartun &amp; Kapasitas Real-Time
+        </div>
+      </div>
     </div>
+
+    <!-- Wave Divider -->
+    <svg viewBox="0 0 1440 48" class="w-full h-7 sm:h-10 block text-slate-50 fill-current" preserveAspectRatio="none">
+      <path d="M0,24 C360,54 1080,-6 1440,28 L1440,48 L0,48 Z"></path>
+    </svg>
   </header>
 
   <!-- Tampilan Generator QR Code -->
@@ -96,38 +115,39 @@
   </section>
 
   <!-- Konten Utama -->
-  <main id="portal-section" class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 space-y-5">
-    <!-- Pemilih Gedung -->
-    <div class="bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200/90 overflow-x-auto no-scrollbar">
-      <div class="flex gap-1.5 min-w-max" id="building-selector">
-        <button type="button" onclick="selectBuilding('all')" data-id="all" class="bld-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer">Semua Kawasan</button>
-        <button type="button" onclick="selectBuilding('marie')" data-id="marie" class="bld-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer">Gd. Mar'ie Muhammad</button>
-        <button type="button" onclick="selectBuilding('cakti')" data-id="cakti" class="bld-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer">Gd. Cakti</button>
-        <button type="button" onclick="selectBuilding('buddhi')" data-id="buddhi" class="bld-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer">Gd. Buddhi</button>
-        <button type="button" onclick="selectBuilding('bhakti')" data-id="bhakti" class="bld-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer">Gd. Bhakti</button>
+  <main id="portal-section" class="max-w-6xl mx-auto px-4 sm:px-6 pt-4 space-y-6">
+    <!-- Pemilih Gedung (Hanya Semua Kawasan, Mar'ie Muhammad, Cakti, Buddhi) -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="bg-white p-1.5 rounded-full shadow-sm border border-slate-200/90 overflow-x-auto no-scrollbar">
+        <div class="flex gap-1 min-w-max" id="building-selector">
+          <button type="button" onclick="selectBuilding('all')" data-id="all" class="bld-btn px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer">Semua Kawasan</button>
+          <button type="button" onclick="selectBuilding('marie')" data-id="marie" class="bld-btn px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer">Gd. Mar'ie Muhammad</button>
+          <button type="button" onclick="selectBuilding('cakti')" data-id="cakti" class="bld-btn px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer">Gd. Cakti</button>
+          <button type="button" onclick="selectBuilding('buddhi')" data-id="buddhi" class="bld-btn px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer">Gd. Buddhi</button>
+        </div>
       </div>
+
+      <!-- Navigasi Tab -->
+      <nav class="bg-white rounded-full p-1 shadow-sm border border-slate-200/90 flex items-center gap-1 overflow-x-auto no-scrollbar">
+        <button type="button" onclick="switchTab('profil')" id="tab-profil" class="tab-btn py-2 px-3.5 rounded-full text-xs font-bold transition-all cursor-pointer">Spesifikasi</button>
+        <button type="button" onclick="switchTab('peralatan')" id="tab-peralatan" class="tab-btn py-2 px-3.5 rounded-full text-xs font-bold transition-all cursor-pointer">Utilitas</button>
+        <button type="button" onclick="switchTab('telepon')" id="tab-telepon" class="tab-btn py-2 px-3.5 rounded-full text-xs font-bold transition-all cursor-pointer">Telepon</button>
+        <button type="button" onclick="switchTab('kawasan')" id="tab-kawasan" class="tab-btn py-2 px-3.5 rounded-full text-xs font-bold transition-all cursor-pointer">Kawasan</button>
+      </nav>
     </div>
 
-    <!-- Panel Utama Spesifikasi Kunci (Desain Kartu Bersih Sesuai Tangkapan Layar + Ilustrasi Kartun & Kapasitas) -->
-    <section id="key-specs-panel" class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-200/90"></section>
-
-    <!-- Navigasi Tab -->
-    <nav class="bg-white rounded-2xl p-1.5 shadow-sm border border-slate-200/90 grid grid-cols-4 gap-1">
-      <button type="button" onclick="switchTab('profil')" id="tab-profil" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">Spesifikasi</button>
-      <button type="button" onclick="switchTab('peralatan')" id="tab-peralatan" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">Utilitas</button>
-      <button type="button" onclick="switchTab('telepon')" id="tab-telepon" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">Telepon</button>
-      <button type="button" onclick="switchTab('kawasan')" id="tab-kawasan" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">Kawasan</button>
-    </nav>
+    <!-- Horizontal Quick-Capacity Strip dengan Karakter Kartun SVG -->
+    <section id="quick-capacity-strip" class="space-y-2.5"></section>
 
     <!-- Pencarian & Filter Lantai -->
-    <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200/90 flex flex-col sm:flex-row gap-2.5">
+    <div class="flex flex-col sm:flex-row gap-2.5">
       <div class="relative flex-1">
         <input
           type="text"
           id="search-input"
           oninput="handleSearchDebounced()"
           placeholder="Cari spesifikasi, genset, trafo, PLN, chiller, ground tank, roof tank, lift, atau fire..."
-          class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+          class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-full text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
         />
         <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -136,7 +156,7 @@
       <select
         id="floor-filter"
         onchange="renderContent()"
-        class="hidden px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600"
+        class="hidden px-4 py-2.5 bg-white border border-slate-200 rounded-full text-xs sm:text-sm font-semibold text-slate-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-600"
       >
         <option value="all">Semua Lantai</option>
       </select>
@@ -147,13 +167,28 @@
 
     <!-- Skeleton Loader -->
     <div id="loader" class="space-y-3">
-      <div class="h-32 bg-white rounded-3xl animate-pulse border border-slate-200/70"></div>
-      <div class="h-44 bg-white rounded-3xl animate-pulse border border-slate-200/70"></div>
+      <div class="h-28 bg-white rounded-2xl animate-pulse border border-slate-200/70"></div>
+      <div class="h-36 bg-white rounded-2xl animate-pulse border border-slate-200/70"></div>
     </div>
 
-    <!-- Area Konten Utama -->
-    <div id="content-area" class="space-y-5 hidden"></div>
+    <!-- Area Konten Utama (Editorial Non-Boxed Timeline untuk Spesifikasi/Utilitas/Kawasan; Tabel khusus Telepon) -->
+    <div id="content-area" class="space-y-6 hidden"></div>
   </main>
+
+  <!-- Interactive Detail Modal -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeDetailModal(event)">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-3">
+        <div id="modal-badge" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200">
+          DETAIL SISTEM
+        </div>
+        <button type="button" onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center cursor-pointer">
+          &times;
+        </button>
+      </div>
+      <div id="modal-body" class="space-y-3"></div>
+    </div>
+  </div>
 
   <!-- Footer -->
   <footer class="max-w-6xl mx-auto px-4 sm:px-6 mt-12 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 no-print">
@@ -171,12 +206,12 @@
   <script>
     // Konfigurasi endpoint Google Apps Script & cache lokal
     const APPS_SCRIPT_API_URL = "https://script.google.com/macros/s/AKfycbxnKBLke38Z34zYMK3qaw82_hnI4mf3s6g0jNCPk2f4EFpsF_JvPna1DWZ_imhs2vEj/exec";
-    const CACHE_KEY = "kpdjp_bm_portal_cache_v1";
+    const CACHE_KEY = "kpdjp_bm_editorial_cache_v1";
 
-    // Dataset fallback lengkap dari Form_Pendataan_Profil_Gedung_KPDJP-v2
+    // Dataset fallback lengkap tanpa data Bhakti
     const FALLBACK_DATA = {
       status: "ok",
-      lastUpdated: "01 Des 2026 • Data Form_Pendataan_Profil_Gedung_KPDJP-v2",
+      lastUpdated: "01 Des 2026 • Data Profil Gedung KPDJP",
       warnings: [],
       profil: [
         {
@@ -186,7 +221,6 @@
           marie: "Perkantoran Utama",
           cakti: "Perkantoran & Pelayanan",
           buddhi: "Perkantoran",
-          bhakti: "Perkantoran",
           rekap: "Perkantoran Pemerintah",
           keterangan: "Kompleks Kantor Pusat Direktorat Jenderal Pajak"
         },
@@ -197,7 +231,6 @@
           marie: "27 Lt + 3 Basement",
           cakti: "6 Lt Atas",
           buddhi: "6 Lt Atas",
-          bhakti: "16 Lt Atas",
           rekap: "27 Lt + 3 Basement",
           keterangan: "Zona Low 1-14 & High 15-27 pada Gd. Mar'ie Muhammad"
         },
@@ -208,7 +241,6 @@
           marie: "Tinggi: 140,01 m • GFA: 2.190 m²",
           cakti: "Tinggi: 28,00 m • GFA: 1.262 m²",
           buddhi: "Tinggi: 28,00 m • GFA: 1.262 m²",
-          bhakti: "Tinggi: 71,09 m • GFA: 1.038 m²",
           rekap: "Maks. 140,01 m • Lahan 33.228 m²",
           keterangan: "Data ketinggian & luas lantai dasar / GFA gedung"
         },
@@ -219,7 +251,6 @@
           marie: "9.960 kVA",
           cakti: "1.370 kVA",
           buddhi: "3.400 kVA",
-          bhakti: "3.400 kVA",
           rekap: "9.960 kVA",
           keterangan: "Suplai listrik utama tegangan menengah 20 kV"
         },
@@ -230,7 +261,6 @@
           marie: "3.150 kVA (2 Unit)",
           cakti: "1.250 kVA (1 Unit)",
           buddhi: "1.250 kVA (1 Unit)",
-          bhakti: "2.000 kVA (2 Unit)",
           rekap: "3.150 kVA Utama",
           keterangan: "Transformator distribusi / step-down gedung"
         },
@@ -241,8 +271,7 @@
           marie: "2.500 kVA (2 Unit)",
           cakti: "1.000 kVA (1 Unit)",
           buddhi: "1.250 kVA (1 Unit)",
-          bhakti: "1.500 kVA (1 Unit)",
-          rekap: "2.500 kVA (Rekap 53.550 kVA)",
+          rekap: "2.500 kVA Utama",
           keterangan: "Generator set cadangan dengan panel AMF/ATS"
         },
         {
@@ -252,7 +281,6 @@
           marie: "675 TR (4 Unit) • 220 TR (2 Unit)",
           cakti: "Daikin VRV (3 Jenis Unit)",
           buddhi: "Chiller / VRV (2 Jenis Unit)",
-          bhakti: "Chiller / AC VRV (1 Jenis Unit)",
           rekap: "675 TR Utama",
           keterangan: "Sistem pendingin udara sentral & VRV"
         },
@@ -263,7 +291,6 @@
           marie: "GWT 893 m³ • RWT 2 x 105 m³",
           cakti: "GWT 120 m³ • RWT 2 x 25 m³",
           buddhi: "GWT 150 m³ • RWT 2 x 30 m³",
-          bhakti: "GWT 240 m³ • RWT 2 x 45 m³",
           rekap: "GWT 893 m³ • RWT 2 x 105 m³",
           keterangan: "Reservoir air bersih bawah tanah & tangki atap"
         }
@@ -389,28 +416,6 @@
           jumlah: "2 Jenis AC",
           ruang: "Lt. 1 - Lt. 6 & Atap",
           kondisi: "Baik / Operasi"
-        },
-        {
-          no: "12",
-          lokasiGedung: "Gd. Bhakti",
-          sistem: "Kelistrikan & Energi",
-          nama: "Genset & Trafo Gd. Bhakti",
-          merk: "Caterpillar / Schneider",
-          kapasitas: "Genset 1.500 kVA • Trafo 2.000 kVA",
-          jumlah: "1 - 2 Unit",
-          ruang: "Ruang Utilitas Bhakti",
-          kondisi: "Baik / Operasi"
-        },
-        {
-          no: "13",
-          lokasiGedung: "Gd. Bhakti",
-          sistem: "HVAC & Air Bersih",
-          nama: "AC VRV, Ground Tank & Roof Tank Gd. Bhakti",
-          merk: "Daikin VRV",
-          kapasitas: "GWT 240 m³ • RWT 2 x 45 m³",
-          jumlah: "1 Jenis Unit",
-          ruang: "Lt. 1 - Lt. 16 & Atap",
-          kondisi: "Baik / Operasi"
         }
       ],
       telepon: [],
@@ -426,7 +431,7 @@
           no: "2",
           kategori: "Kelistrikan & Energi Kawasan",
           parameter: "Daya PLN & Genset Kawasan",
-          isian: "PLN 9.960 kVA • Genset 2.500 kVA (Rekap 53.550 kVA)",
+          isian: "PLN 9.960 kVA • Genset 2.500 kVA",
           satuan: "Power House & Distribusi Utama"
         },
         {
@@ -446,7 +451,6 @@
       ]
     };
 
-    // Ilustrasi kartun karakter peralatan dengan kapasitas jelas pada generator/genset & sistem lainnya
     function escapeSvgLabel(text) {
       return String(text || "")
         .replace(/&/g, "&amp;")
@@ -456,123 +460,140 @@
         .slice(0, 16);
     }
 
+    // Karakter kartun SVG ekspresif dengan kapasitas terlihat jelas
     const CARTOON_ILLUSTRATIONS = {
       genset: function (capacityLabel) {
         const cap = escapeSvgLabel(capacityLabel || "2.500 kVA");
         return `
-          <svg viewBox="0 0 128 74" class="w-28 h-16 shrink-0 rounded-xl bg-amber-50 p-1 cartoon-outline" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="10" y="12" width="66" height="38" rx="10" fill="#FACC15" stroke="#0F172A" stroke-width="2.4"/>
-            <rect x="80" y="16" width="24" height="34" rx="7" fill="#FB923C" stroke="#0F172A" stroke-width="2.4"/>
-            <circle cx="28" cy="27" r="3.4" fill="#0F172A"/>
-            <circle cx="46" cy="27" r="3.4" fill="#0F172A"/>
-            <path d="M33 34C35.5 37 38.5 37 41 34" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M92 22L87 31H93L90 40L98 29H92L92 22Z" fill="#FEF08A" stroke="#0F172A" stroke-width="1.3" stroke-linejoin="round"/>
-            <rect x="12" y="54" width="104" height="15" rx="6" fill="#0F172A"/>
-            <text x="64" y="64" text-anchor="middle" fill="#FDE047" font-size="8.5" font-weight="800">${cap}</text>
-          </svg>
+          <div class="cartoon-svg-wrap shrink-0">
+            <svg viewBox="0 0 128 74" class="w-28 h-16 rounded-2xl bg-amber-50 p-1 cartoon-outline" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="10" y="12" width="66" height="38" rx="10" fill="#FACC15" stroke="#0F172A" stroke-width="2.4"/>
+              <rect x="80" y="16" width="24" height="34" rx="7" fill="#FB923C" stroke="#0F172A" stroke-width="2.4"/>
+              <circle cx="28" cy="27" r="3.4" fill="#0F172A"/>
+              <circle cx="46" cy="27" r="3.4" fill="#0F172A"/>
+              <path d="M33 34C35.5 37 38.5 37 41 34" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M92 22L87 31H93L90 40L98 29H92L92 22Z" fill="#FEF08A" stroke="#0F172A" stroke-width="1.3" stroke-linejoin="round"/>
+              <rect x="12" y="54" width="104" height="15" rx="6" fill="#0F172A"/>
+              <text x="64" y="64" text-anchor="middle" fill="#FDE047" font-size="8.5" font-weight="800">${cap}</text>
+            </svg>
+          </div>
         `;
       },
       trafo: function (capacityLabel) {
         const cap = escapeSvgLabel(capacityLabel || "3.150 kVA");
         return `
-          <svg viewBox="0 0 128 74" class="w-28 h-16 shrink-0 rounded-xl bg-indigo-50 p-1 cartoon-outline" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="44" cy="30" r="16" fill="#818CF8" stroke="#0F172A" stroke-width="2.4"/>
-            <circle cx="76" cy="30" r="16" fill="#38BDF8" stroke="#0F172A" stroke-width="2.4"/>
-            <circle cx="39" cy="28" r="2.8" fill="#0F172A"/>
-            <circle cx="49" cy="28" r="2.8" fill="#0F172A"/>
-            <path d="M41.5 34C43.2 36.2 44.8 36.2 46.5 34" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="71" cy="28" r="2.8" fill="#0F172A"/>
-            <circle cx="81" cy="28" r="2.8" fill="#0F172A"/>
-            <path d="M73.5 34C75.2 36.2 76.8 36.2 78.5 34" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
-            <rect x="12" y="54" width="104" height="15" rx="6" fill="#1E1B4B"/>
-            <text x="64" y="64" text-anchor="middle" fill="#C7D2FE" font-size="8.5" font-weight="800">${cap}</text>
-          </svg>
+          <div class="cartoon-svg-wrap shrink-0">
+            <svg viewBox="0 0 128 74" class="w-28 h-16 rounded-2xl bg-indigo-50 p-1 cartoon-outline" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="44" cy="30" r="16" fill="#818CF8" stroke="#0F172A" stroke-width="2.4"/>
+              <circle cx="76" cy="30" r="16" fill="#38BDF8" stroke="#0F172A" stroke-width="2.4"/>
+              <circle cx="39" cy="28" r="2.8" fill="#0F172A"/>
+              <circle cx="49" cy="28" r="2.8" fill="#0F172A"/>
+              <path d="M41.5 34C43.2 36.2 44.8 36.2 46.5 34" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="71" cy="28" r="2.8" fill="#0F172A"/>
+              <circle cx="81" cy="28" r="2.8" fill="#0F172A"/>
+              <path d="M73.5 34C75.2 36.2 76.8 36.2 78.5 34" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+              <rect x="12" y="54" width="104" height="15" rx="6" fill="#1E1B4B"/>
+              <text x="64" y="64" text-anchor="middle" fill="#C7D2FE" font-size="8.5" font-weight="800">${cap}</text>
+            </svg>
+          </div>
         `;
       },
       pln: function (capacityLabel) {
         const cap = escapeSvgLabel(capacityLabel || "9.960 kVA");
         return `
-          <svg viewBox="0 0 128 74" class="w-28 h-16 shrink-0 rounded-xl bg-amber-50 p-1 cartoon-outline" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="26" y="11" width="68" height="39" rx="11" fill="#FDE047" stroke="#0F172A" stroke-width="2.4"/>
-            <circle cx="45" cy="27" r="3.2" fill="#0F172A"/>
-            <circle cx="75" cy="27" r="3.2" fill="#0F172A"/>
-            <path d="M55 34C58 37.5 62 37.5 65 34" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M61 13L55 24H62L59 32L67 21H61L61 13Z" fill="#EF4444" stroke="#0F172A" stroke-width="1.2" stroke-linejoin="round"/>
-            <rect x="12" y="54" width="104" height="15" rx="6" fill="#451A03"/>
-            <text x="64" y="64" text-anchor="middle" fill="#FDE68A" font-size="8.5" font-weight="800">${cap}</text>
-          </svg>
+          <div class="cartoon-svg-wrap shrink-0">
+            <svg viewBox="0 0 128 74" class="w-28 h-16 rounded-2xl bg-yellow-50 p-1 cartoon-outline" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="26" y="11" width="68" height="39" rx="11" fill="#FDE047" stroke="#0F172A" stroke-width="2.4"/>
+              <circle cx="45" cy="27" r="3.2" fill="#0F172A"/>
+              <circle cx="75" cy="27" r="3.2" fill="#0F172A"/>
+              <path d="M55 34C58 37.5 62 37.5 65 34" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M61 13L55 24H62L59 32L67 21H61L61 13Z" fill="#EF4444" stroke="#0F172A" stroke-width="1.2" stroke-linejoin="round"/>
+              <rect x="12" y="54" width="104" height="15" rx="6" fill="#451A03"/>
+              <text x="64" y="64" text-anchor="middle" fill="#FDE68A" font-size="8.5" font-weight="800">${cap}</text>
+            </svg>
+          </div>
         `;
       },
       hvac: function (capacityLabel) {
         const cap = escapeSvgLabel(capacityLabel || "675 TR");
         return `
-          <svg viewBox="0 0 128 74" class="w-28 h-16 shrink-0 rounded-xl bg-cyan-50 p-1 cartoon-outline" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="18" y="12" width="92" height="38" rx="11" fill="#22D3EE" stroke="#0F172A" stroke-width="2.4"/>
-            <circle cx="34" cy="31" r="8" fill="#ECFEFF" stroke="#0F172A" stroke-width="2"/>
-            <circle cx="94" cy="31" r="8" fill="#ECFEFF" stroke="#0F172A" stroke-width="2"/>
-            <circle cx="57" cy="27" r="3" fill="#0F172A"/>
-            <circle cx="71" cy="27" r="3" fill="#0F172A"/>
-            <path d="M61 34.5C63 37 65 37 67 34.5" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
-            <rect x="12" y="54" width="104" height="15" rx="6" fill="#083344"/>
-            <text x="64" y="64" text-anchor="middle" fill="#A5F3FC" font-size="8.5" font-weight="800">${cap}</text>
-          </svg>
+          <div class="cartoon-svg-wrap shrink-0">
+            <svg viewBox="0 0 128 74" class="w-28 h-16 rounded-2xl bg-cyan-50 p-1 cartoon-outline" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="18" y="12" width="92" height="38" rx="11" fill="#22D3EE" stroke="#0F172A" stroke-width="2.4"/>
+              <circle cx="34" cy="31" r="8" fill="#ECFEFF" stroke="#0F172A" stroke-width="2"/>
+              <circle cx="94" cy="31" r="8" fill="#ECFEFF" stroke="#0F172A" stroke-width="2"/>
+              <circle cx="57" cy="27" r="3" fill="#0F172A"/>
+              <circle cx="71" cy="27" r="3" fill="#0F172A"/>
+              <path d="M61 34.5C63 37 65 37 67 34.5" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+              <rect x="12" y="54" width="104" height="15" rx="6" fill="#083344"/>
+              <text x="64" y="64" text-anchor="middle" fill="#A5F3FC" font-size="8.5" font-weight="800">${cap}</text>
+            </svg>
+          </div>
         `;
       },
       groundTank: function (capacityLabel) {
         const cap = escapeSvgLabel(capacityLabel || "893 m³");
         return `
-          <svg viewBox="0 0 128 74" class="w-28 h-16 shrink-0 rounded-xl bg-emerald-50 p-1 cartoon-outline" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="18" y="13" width="92" height="37" rx="11" fill="#34D399" stroke="#0F172A" stroke-width="2.4"/>
-            <path d="M20 33C35 29 49 37 64 33C79 29 93 37 108 33V40C108 44.5 104 48 99 48H29C24 48 20 44.5 20 40V33Z" fill="#059669"/>
-            <circle cx="53" cy="24" r="3" fill="#0F172A"/>
-            <circle cx="75" cy="24" r="3" fill="#0F172A"/>
-            <path d="M61 30C63 32.5 65 32.5 67 30" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
-            <rect x="12" y="54" width="104" height="15" rx="6" fill="#064E3B"/>
-            <text x="64" y="64" text-anchor="middle" fill="#A7F3D0" font-size="8.5" font-weight="800">${cap}</text>
-          </svg>
+          <div class="cartoon-svg-wrap shrink-0">
+            <svg viewBox="0 0 128 74" class="w-28 h-16 rounded-2xl bg-emerald-50 p-1 cartoon-outline" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="18" y="13" width="92" height="37" rx="11" fill="#34D399" stroke="#0F172A" stroke-width="2.4"/>
+              <path d="M20 33C35 29 49 37 64 33C79 29 93 37 108 33V40C108 44.5 104 48 99 48H29C24 48 20 44.5 20 40V33Z" fill="#059669"/>
+              <circle cx="53" cy="24" r="3" fill="#0F172A"/>
+              <circle cx="75" cy="24" r="3" fill="#0F172A"/>
+              <path d="M61 30C63 32.5 65 32.5 67 30" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+              <rect x="12" y="54" width="104" height="15" rx="6" fill="#064E3B"/>
+              <text x="64" y="64" text-anchor="middle" fill="#A7F3D0" font-size="8.5" font-weight="800">${cap}</text>
+            </svg>
+          </div>
         `;
       },
       roofTank: function (capacityLabel) {
         const cap = escapeSvgLabel(capacityLabel || "2 x 105 m³");
         return `
-          <svg viewBox="0 0 128 74" class="w-28 h-16 shrink-0 rounded-xl bg-teal-50 p-1 cartoon-outline" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="34" y="10" width="60" height="40" rx="12" fill="#2DD4BF" stroke="#0F172A" stroke-width="2.4"/>
-            <circle cx="53" cy="28" r="3" fill="#0F172A"/>
-            <circle cx="75" cy="28" r="3" fill="#0F172A"/>
-            <path d="M61 35C63.5 37.5 65.5 37.5 67 35" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="64" cy="18" r="3.5" fill="#FEF08A" stroke="#0F172A" stroke-width="1.4"/>
-            <rect x="12" y="54" width="104" height="15" rx="6" fill="#134E4A"/>
-            <text x="64" y="64" text-anchor="middle" fill="#99F6E4" font-size="8.5" font-weight="800">${cap}</text>
-          </svg>
+          <div class="cartoon-svg-wrap shrink-0">
+            <svg viewBox="0 0 128 74" class="w-28 h-16 rounded-2xl bg-teal-50 p-1 cartoon-outline" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="34" y="10" width="60" height="40" rx="12" fill="#2DD4BF" stroke="#0F172A" stroke-width="2.4"/>
+              <circle cx="53" cy="28" r="3" fill="#0F172A"/>
+              <circle cx="75" cy="28" r="3" fill="#0F172A"/>
+              <path d="M61 35C63.5 37.5 65.5 37.5 67 35" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="64" cy="18" r="3.5" fill="#FEF08A" stroke="#0F172A" stroke-width="1.4"/>
+              <rect x="12" y="54" width="104" height="15" rx="6" fill="#134E4A"/>
+              <text x="64" y="64" text-anchor="middle" fill="#99F6E4" font-size="8.5" font-weight="800">${cap}</text>
+            </svg>
+          </div>
         `;
       },
       mep: function (capacityLabel) {
         const cap = escapeSvgLabel(capacityLabel || "Lift & Fire");
         return `
-          <svg viewBox="0 0 128 74" class="w-28 h-16 shrink-0 rounded-xl bg-rose-50 p-1 cartoon-outline" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="20" y="12" width="38" height="38" rx="9" fill="#C4B5FD" stroke="#0F172A" stroke-width="2.4"/>
-            <line x1="39" y1="12" x2="39" y2="50" stroke="#0F172A" stroke-width="2"/>
-            <path d="M86 12C86 12 70 25 70 36C70 44.5 77 50 86 50C95 50 102 44.5 102 36C102 25 86 12 86 12Z" fill="#FB7185" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round"/>
-            <circle cx="81" cy="34" r="2.6" fill="#0F172A"/>
-            <circle cx="91" cy="34" r="2.6" fill="#0F172A"/>
-            <path d="M83.5 40C85.2 42 86.8 42 88.5 40" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
-            <rect x="12" y="54" width="104" height="15" rx="6" fill="#4C0519"/>
-            <text x="64" y="64" text-anchor="middle" fill="#FECDD3" font-size="8.5" font-weight="800">${cap}</text>
-          </svg>
+          <div class="cartoon-svg-wrap shrink-0">
+            <svg viewBox="0 0 128 74" class="w-28 h-16 rounded-2xl bg-rose-50 p-1 cartoon-outline" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="12" width="38" height="38" rx="9" fill="#C4B5FD" stroke="#0F172A" stroke-width="2.4"/>
+              <line x1="39" y1="12" x2="39" y2="50" stroke="#0F172A" stroke-width="2"/>
+              <path d="M86 12C86 12 70 25 70 36C70 44.5 77 50 86 50C95 50 102 44.5 102 36C102 25 86 12 86 12Z" fill="#FB7185" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round"/>
+              <circle cx="81" cy="34" r="2.6" fill="#0F172A"/>
+              <circle cx="91" cy="34" r="2.6" fill="#0F172A"/>
+              <path d="M83.5 40C85.2 42 86.8 42 88.5 40" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+              <rect x="12" y="54" width="104" height="15" rx="6" fill="#4C0519"/>
+              <text x="64" y="64" text-anchor="middle" fill="#FECDD3" font-size="8.5" font-weight="800">${cap}</text>
+            </svg>
+          </div>
         `;
       },
       building: function (capacityLabel) {
         const cap = escapeSvgLabel(capacityLabel || "Gedung");
         return `
-          <svg viewBox="0 0 128 74" class="w-28 h-16 shrink-0 rounded-xl bg-blue-50 p-1 cartoon-outline" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="34" y="10" width="30" height="40" rx="8" fill="#60A5FA" stroke="#0F172A" stroke-width="2.4"/>
-            <rect x="68" y="20" width="26" height="30" rx="7" fill="#FBBF24" stroke="#0F172A" stroke-width="2.4"/>
-            <circle cx="43" cy="26" r="2.8" fill="#0F172A"/>
-            <circle cx="55" cy="26" r="2.8" fill="#0F172A"/>
-            <path d="M46.5 33C48.2 35.2 49.8 35.2 51.5 33" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
-            <rect x="12" y="54" width="104" height="15" rx="6" fill="#172554"/>
-            <text x="64" y="64" text-anchor="middle" fill="#BFDBFE" font-size="8.5" font-weight="800">${cap}</text>
-          </svg>
+          <div class="cartoon-svg-wrap shrink-0">
+            <svg viewBox="0 0 128 74" class="w-28 h-16 rounded-2xl bg-blue-50 p-1 cartoon-outline" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="34" y="10" width="30" height="40" rx="8" fill="#60A5FA" stroke="#0F172A" stroke-width="2.4"/>
+              <rect x="68" y="20" width="26" height="30" rx="7" fill="#FBBF24" stroke="#0F172A" stroke-width="2.4"/>
+              <circle cx="43" cy="26" r="2.8" fill="#0F172A"/>
+              <circle cx="55" cy="26" r="2.8" fill="#0F172A"/>
+              <path d="M46.5 33C48.2 35.2 49.8 35.2 51.5 33" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+              <rect x="12" y="54" width="104" height="15" rx="6" fill="#172554"/>
+              <text x="64" y="64" text-anchor="middle" fill="#BFDBFE" font-size="8.5" font-weight="800">${cap}</text>
+            </svg>
+          </div>
         `;
       }
     };
@@ -589,10 +610,11 @@
       return CARTOON_ILLUSTRATIONS.building(capacityText);
     }
 
+    // Metadata gedung hanya all, marie, cakti, buddhi
     const BUILDING_META = {
       all: {
         title: "Kawasan Kompleks KPDJP",
-        subtitle: "Rekapitulasi 4 Gedung Utama • Jl. Jend. Gatot Subroto Kav. 40–42, Jakarta Selatan",
+        subtitle: "Rekapitulasi Kawasan & Gedung • Jl. Jend. Gatot Subroto Kav. 40–42, Jakarta Selatan",
         matchKeywords: ["kawasan", "terpusat", "semua"]
       },
       marie: {
@@ -609,21 +631,19 @@
         title: "Gedung Buddhi",
         subtitle: "Perkantoran • 6 Lantai Atas • Kompleks KPDJP, Jakarta Selatan",
         matchKeywords: ["buddhi"]
-      },
-      bhakti: {
-        title: "Gedung Bhakti",
-        subtitle: "Perkantoran • 16 Lantai Atas • Kompleks KPDJP, Jakarta Selatan",
-        matchKeywords: ["bhakti"]
       }
     };
 
+    const ALLOWED_BUILDINGS = ["all", "marie", "cakti", "buddhi"];
+    const ALLOWED_TABS = ["profil", "peralatan", "telepon", "kawasan"];
+
     const urlParams = new URLSearchParams(window.location.search);
-    const paramGedung = (urlParams.get("gedung") || "all").toLowerCase();
-    const paramTab = (urlParams.get("tab") || "profil").toLowerCase();
+    const rawGedung = (urlParams.get("gedung") || "all").toLowerCase();
+    const rawTab = (urlParams.get("tab") || "profil").toLowerCase();
 
     let appData = null;
-    let currentBuilding = ["all", "marie", "cakti", "buddhi", "bhakti"].includes(paramGedung) ? paramGedung : "all";
-    let currentTab = ["profil", "peralatan", "telepon", "kawasan"].includes(paramTab) ? paramTab : "profil";
+    let currentBuilding = ALLOWED_BUILDINGS.includes(rawGedung) ? rawGedung : "all";
+    let currentTab = ALLOWED_TABS.includes(rawTab) ? rawTab : "profil";
     let searchDebounceTimer = null;
 
     window.addEventListener("DOMContentLoaded", function () {
@@ -659,13 +679,17 @@
       return keywords.some(function (k) { return loc.includes(k); });
     }
 
-    function renderKeySpecsPanel() {
-      const panel = document.getElementById("key-specs-panel");
-      if (!panel) return;
+    function renderQuickCapacityStrip() {
+      const strip = document.getElementById("quick-capacity-strip");
+      if (!strip) return;
 
       const meta = BUILDING_META[currentBuilding];
       const eqList = (appData && Array.isArray(appData.peralatan))
-        ? appData.peralatan.filter(function (item) { return matchesBuilding(item.lokasiGedung); })
+        ? appData.peralatan.filter(function (item) {
+            const loc = String(item.lokasiGedung || "").toLowerCase();
+            if (loc.includes("bhakti")) return false;
+            return matchesBuilding(item.lokasiGedung);
+          })
         : [];
 
       const gensetEq = eqList.find(function (e) { return /genset/i.test(e.nama + " " + e.sistem); });
@@ -676,7 +700,7 @@
       const rwtEq = eqList.find(function (e) { return /roof tank|rwt/i.test(e.nama + " " + e.kapasitas); });
       const mepEq = eqList.find(function (e) { return /lift|fire|kebakaran|mep/i.test(e.nama + " " + e.sistem); });
 
-      const lantaiVal = findProfilValue("Jumlah Lantai") || (currentBuilding === "bhakti" ? "16 Lt Atas" : currentBuilding === "cakti" || currentBuilding === "buddhi" ? "6 Lt Atas" : "27 Lt + 3 Bas.");
+      const lantaiVal = findProfilValue("Jumlah Lantai") || (currentBuilding === "cakti" || currentBuilding === "buddhi" ? "6 Lt Atas" : "27 Lt + 3 Bas.");
       const tinggiSub = findProfilValue("Ketinggian Gedung") || "Tinggi & GFA Terdata";
 
       const plnVal = findProfilValue("Daya Listrik") || (plnEq ? plnEq.kapasitas : "9.960 kVA");
@@ -700,7 +724,7 @@
       const mepVal = mepEq ? mepEq.kapasitas : "Lift & Fire Pump";
       const mepSub = mepEq ? `${mepEq.merk} • ${mepEq.ruang}` : "Utilitas Gedung";
 
-      const tiles = [
+      const stripItems = [
         {
           title: "Jumlah Lantai",
           tag: "LANTAI",
@@ -708,16 +732,16 @@
           value: lantaiVal,
           sub: tinggiSub,
           cartoon: CARTOON_ILLUSTRATIONS.building(lantaiVal),
-          onClick: "switchTab('profil')"
+          keyword: ""
         },
         {
           title: "Listrik PLN",
           tag: "PLN",
-          tagClass: "bg-amber-50 text-amber-800 border-amber-200",
+          tagClass: "bg-yellow-50 text-amber-800 border-amber-200",
           value: plnVal,
           sub: plnSub,
           cartoon: CARTOON_ILLUSTRATIONS.pln(plnVal),
-          onClick: "filterByKeyword('PLN')"
+          keyword: "PLN"
         },
         {
           title: "Transformator",
@@ -726,7 +750,7 @@
           value: trafoVal,
           sub: trafoSub,
           cartoon: CARTOON_ILLUSTRATIONS.trafo(trafoVal),
-          onClick: "filterByKeyword('Trafo')"
+          keyword: "Trafo"
         },
         {
           title: "Genset",
@@ -735,7 +759,7 @@
           value: gensetVal,
           sub: gensetSub,
           cartoon: CARTOON_ILLUSTRATIONS.genset(gensetVal),
-          onClick: "filterByKeyword('Genset')"
+          keyword: "Genset"
         },
         {
           title: "AC / Chiller / VRV",
@@ -744,7 +768,7 @@
           value: hvacVal,
           sub: hvacSub,
           cartoon: CARTOON_ILLUSTRATIONS.hvac(hvacVal),
-          onClick: "filterByKeyword('Chiller')"
+          keyword: "Chiller"
         },
         {
           title: "Ground Tank",
@@ -753,7 +777,7 @@
           value: gwtVal,
           sub: gwtSub,
           cartoon: CARTOON_ILLUSTRATIONS.groundTank(gwtVal),
-          onClick: "filterByKeyword('Ground Tank')"
+          keyword: "Ground Tank"
         },
         {
           title: "Roof Tank",
@@ -762,7 +786,7 @@
           value: rwtVal,
           sub: rwtSub,
           cartoon: CARTOON_ILLUSTRATIONS.roofTank(rwtVal),
-          onClick: "filterByKeyword('Roof Tank')"
+          keyword: "Roof Tank"
         },
         {
           title: "Lift & Proteksi Fire",
@@ -771,41 +795,38 @@
           value: mepVal,
           sub: mepSub,
           cartoon: CARTOON_ILLUSTRATIONS.mep(mepVal),
-          onClick: "filterByKeyword('Lift')"
+          keyword: "Lift"
         }
       ];
 
-      panel.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
-          <div>
-            <span class="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-[11px] font-extrabold tracking-wider uppercase">
-              RINGKASAN TEKNIS PER GEDUNG
+      strip.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-extrabold uppercase tracking-wider border border-blue-200">
+              KAPASITAS &amp; SISTEM KARTUN
             </span>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
-              Spesifikasi Kunci &mdash; ${meta.title}
-            </h2>
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">${meta.title}</h2>
           </div>
-          <span class="text-xs text-slate-400 font-medium">Klik kartu untuk melihat detail</span>
+          <span class="text-[11px] text-slate-400 font-medium">Geser atau klik kartu untuk filter &amp; detail</span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          ${tiles.map(function (t) {
+        <div class="flex gap-3.5 overflow-x-auto no-scrollbar pb-2">
+          ${stripItems.map(function (it, idx) {
             return `
               <button
                 type="button"
-                onclick="${t.onClick}"
-                class="text-left p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-blue-400 hover:shadow-md transition-all cursor-pointer flex flex-col justify-between gap-3"
+                onclick="openStripDetail(${idx})"
+                class="cartoon-float min-w-[255px] sm:min-w-[270px] shrink-0 text-left p-3.5 rounded-2xl bg-white border border-slate-200/90 hover:border-blue-400 transition-all cursor-pointer flex flex-col justify-between gap-2.5"
               >
-                <div class="flex items-start justify-between gap-2">
-                  <span class="text-xs font-semibold text-slate-500">${t.title}</span>
-                  <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold border shrink-0 ${t.tagClass}">${t.tag}</span>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-slate-600">${it.title}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold border ${it.tagClass}">${it.tag}</span>
                 </div>
-
                 <div class="flex items-center gap-3">
-                  ${t.cartoon}
+                  ${it.cartoon}
                   <div class="min-w-0">
-                    <div class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight break-words">${t.value}</div>
-                    <div class="text-[11px] text-slate-500 mt-1 line-clamp-2">${t.sub}</div>
+                    <div class="text-sm sm:text-base font-extrabold text-slate-900 leading-tight break-words">${it.value}</div>
+                    <div class="text-[11px] text-slate-500 mt-0.5 line-clamp-2">${it.sub}</div>
                   </div>
                 </div>
               </button>
@@ -813,14 +834,61 @@
           }).join("")}
         </div>
       `;
+
+      window._currentStripItems = stripItems;
     }
 
-    function filterByKeyword(keyword) {
+    function openStripDetail(index) {
+      const list = window._currentStripItems || [];
+      const item = list[index];
+      if (!item) return;
+      openDetailModal({
+        badge: `${item.tag} • ${BUILDING_META[currentBuilding].title}`,
+        title: item.title,
+        capacity: item.value,
+        subtitle: item.sub,
+        cartoon: item.cartoon,
+        filterKeyword: item.keyword
+      });
+    }
+
+    function openDetailModal(payload) {
+      const modal = document.getElementById("detail-modal");
+      document.getElementById("modal-badge").innerText = payload.badge || "DETAIL SISTEM";
+      document.getElementById("modal-body").innerHTML = `
+        <div class="flex items-center gap-4">
+          ${payload.cartoon || ""}
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">${payload.title}</h3>
+            <div class="text-base font-extrabold text-blue-700 mt-0.5">${payload.capacity}</div>
+            <p class="text-xs text-slate-500 mt-1">${payload.subtitle || ""}</p>
+          </div>
+        </div>
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeDetailModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
+            Tutup
+          </button>
+          ${payload.filterKeyword ? `
+            <button type="button" onclick="applyModalFilter('${escapeSvgLabel(payload.filterKeyword)}')" class="px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white cursor-pointer">
+              Filter di Utilitas
+            </button>
+          ` : ""}
+        </div>
+      `;
+      modal.classList.remove("hidden");
+    }
+
+    function applyModalFilter(keyword) {
+      closeDetailModal();
       switchTab("peralatan");
       const input = document.getElementById("search-input");
       input.value = keyword;
       renderContent();
-      input.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function closeDetailModal(event) {
+      if (event && event.target && event.target.id !== "detail-modal") return;
+      document.getElementById("detail-modal").classList.add("hidden");
     }
 
     function toggleQrView(forceState) {
@@ -836,6 +904,7 @@
       }
     }
 
+    // QR Code hanya untuk Kawasan, Mar'ie Muhammad, Cakti, Buddhi, dan Telepon (tanpa Bhakti)
     function renderQrCards() {
       const grid = document.getElementById("qr-grid");
       if (!grid || grid.children.length > 0) return;
@@ -843,11 +912,10 @@
         ? window.location.origin
         : "https://profilgedungkpdjp-sage.vercel.app";
       const targets = [
-        { id: "all", path: "/", title: "KAWASAN KPDJP", desc: "Profil Lengkap Semua Gedung & Direktori Telepon" },
+        { id: "all", path: "/", title: "KAWASAN KPDJP", desc: "Profil Lengkap Gedung & Direktori Telepon" },
         { id: "marie", path: "/?gedung=marie", title: "GD. MAR'IE MUHAMMAD", desc: "Spesifikasi, Utilitas & No. Telepon Gedung" },
         { id: "cakti", path: "/?gedung=cakti", title: "GEDUNG CAKTI", desc: "Spesifikasi, Utilitas & No. Telepon Gedung" },
         { id: "buddhi", path: "/?gedung=buddhi", title: "GEDUNG BUDDHI", desc: "Spesifikasi, Utilitas & No. Telepon Gedung" },
-        { id: "bhakti", path: "/?gedung=bhakti", title: "GEDUNG BHAKTI", desc: "Spesifikasi, Utilitas & No. Telepon Gedung" },
         { id: "telp", path: "/?tab=telepon", title: "DIREKTORI TELEPON", desc: "Lantai / Direktorat & Nomor Telepon" }
       ];
       targets.forEach(function (t) {
@@ -896,12 +964,18 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         const json = await res.json();
         if (json && (Array.isArray(json.profil) || Array.isArray(json.peralatan) || Array.isArray(json.kawasan))) {
+          const cleanEquipment = (Array.isArray(json.peralatan) && json.peralatan.length > 0)
+            ? json.peralatan.filter(function (eq) {
+                return !String(eq.lokasiGedung || "").toLowerCase().includes("bhakti");
+              })
+            : FALLBACK_DATA.peralatan;
+
           const merged = {
             status: json.status || "ok",
             lastUpdated: json.lastUpdated || FALLBACK_DATA.lastUpdated,
             warnings: Array.isArray(json.warnings) ? json.warnings : [],
             profil: (Array.isArray(json.profil) && json.profil.length > 0) ? json.profil : FALLBACK_DATA.profil,
-            peralatan: (Array.isArray(json.peralatan) && json.peralatan.length > 0) ? json.peralatan : FALLBACK_DATA.peralatan,
+            peralatan: cleanEquipment.length > 0 ? cleanEquipment : FALLBACK_DATA.peralatan,
             kawasan: (Array.isArray(json.kawasan) && json.kawasan.length > 0) ? json.kawasan : FALLBACK_DATA.kawasan,
             telepon: Array.isArray(json.telepon) ? json.telepon : []
           };
@@ -933,11 +1007,12 @@
       document.getElementById("loader").classList.add("hidden");
       document.getElementById("content-area").classList.remove("hidden");
       populateFloorDropdown();
-      renderKeySpecsPanel();
+      renderQuickCapacityStrip();
       renderContent();
     }
 
     function selectBuilding(id) {
+      if (!ALLOWED_BUILDINGS.includes(id)) id = "all";
       currentBuilding = id;
       updateBuildingUI();
       try {
@@ -948,12 +1023,13 @@
       } catch (e) {}
       if (appData) {
         populateFloorDropdown();
-        renderKeySpecsPanel();
+        renderQuickCapacityStrip();
         renderContent();
       }
     }
 
     function switchTab(tab) {
+      if (!ALLOWED_TABS.includes(tab)) tab = "profil";
       currentTab = tab;
       updateTabUI();
       try {
@@ -971,16 +1047,16 @@
       document.getElementById("hero-subtitle").innerText = meta.subtitle;
       document.querySelectorAll(".bld-btn").forEach(function (btn) {
         btn.className = btn.dataset.id === currentBuilding
-          ? "bld-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all bg-slate-900 text-white shadow-sm cursor-pointer"
-          : "bld-btn px-4 py-2.5 rounded-xl text-xs font-semibold transition-all text-slate-600 hover:bg-slate-100 cursor-pointer";
+          ? "bld-btn px-4 py-2 rounded-full text-xs font-bold transition-all bg-slate-900 text-white shadow-xs cursor-pointer"
+          : "bld-btn px-4 py-2 rounded-full text-xs font-semibold transition-all text-slate-600 hover:bg-slate-100 cursor-pointer";
       });
     }
 
     function updateTabUI() {
       document.querySelectorAll(".tab-btn").forEach(function (btn) {
         btn.className = btn.id === "tab-" + currentTab
-          ? "tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-blue-600 text-white shadow-sm cursor-pointer"
-          : "tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-slate-100 cursor-pointer";
+          ? "tab-btn py-2 px-3.5 rounded-full text-xs font-bold transition-all bg-blue-600 text-white shadow-xs cursor-pointer"
+          : "tab-btn py-2 px-3.5 rounded-full text-xs font-semibold transition-all text-slate-600 hover:bg-slate-100 cursor-pointer";
       });
       const floorSelect = document.getElementById("floor-filter");
       if (currentTab === "telepon") floorSelect.classList.remove("hidden");
@@ -999,6 +1075,7 @@
         floors.map(function (f) { return `<option value="${f}">${f}</option>`; }).join("");
     }
 
+    // Editorial Non-Boxed Timeline untuk Spesifikasi, Utilitas & Kawasan; Tabel khusus untuk Telepon
     function renderContent() {
       const q = document.getElementById("search-input").value.toLowerCase().trim();
       const selectedFloor = document.getElementById("floor-filter").value;
@@ -1012,7 +1089,6 @@
             String(item.marie || "").toLowerCase().includes(q) ||
             String(item.cakti || "").toLowerCase().includes(q) ||
             String(item.buddhi || "").toLowerCase().includes(q) ||
-            String(item.bhakti || "").toLowerCase().includes(q) ||
             String(item.rekap || "").toLowerCase().includes(q);
         });
 
@@ -1023,56 +1099,61 @@
           grouped[cat].push(item);
         });
 
-        let html = "";
-        Object.keys(grouped).forEach(function (kategori) {
+        const cats = Object.keys(grouped);
+        if (cats.length === 0) {
+          container.innerHTML = emptyStateMessage();
+          return;
+        }
+
+        container.innerHTML = cats.map(function (kategori) {
           const items = grouped[kategori];
-          html += `
-            <div class="bg-white rounded-3xl shadow-sm border border-slate-200/90 p-5 sm:p-6">
-              <div class="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
+          return `
+            <div class="relative pl-6 sm:pl-8 border-l-2 border-blue-200 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 -ml-[33px] sm:-ml-[41px]">
                 <div class="flex items-center gap-3">
-                  ${getCartoonByTopic(kategori, kategori)}
-                  <div>
-                    <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-extrabold uppercase tracking-wider">RINGKASAN TEKNIS PER GEDUNG</span>
-                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">${kategori}</h3>
-                  </div>
+                  <span class="w-4 h-4 rounded-full bg-blue-600 ring-4 ring-blue-100 shrink-0"></span>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${kategori}</h3>
                 </div>
-                <span class="text-xs text-slate-400 font-medium hidden sm:inline">Klik kartu untuk melihat detail</span>
+                <span class="text-xs font-semibold text-slate-400">${items.length} parameter</span>
               </div>
 
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="divide-y divide-slate-200/80 border-t border-b border-slate-200/80 bg-white/60">
                 ${items.map(function (item) {
                   const mainVal = currentBuilding === "all" ? (item.rekap || item.marie || "-") : (item[currentBuilding] || "-");
                   return `
-                    <div class="p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-blue-300 transition flex flex-col justify-between gap-3">
-                      <div class="flex items-start justify-between gap-3">
-                        <div class="flex items-start gap-3">
-                          ${getCartoonByTopic(item.parameter + " " + mainVal, mainVal)}
-                          <div>
-                            <div class="text-xs font-semibold text-slate-500">${item.parameter}</div>
-                            <div class="text-base font-extrabold text-slate-900 mt-0.5">${mainVal}</div>
-                            ${item.keterangan ? `<div class="text-[11px] text-slate-500 mt-1">${item.keterangan}</div>` : ""}
-                          </div>
+                    <div class="py-4 px-2 sm:px-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-blue-50/30 transition">
+                      <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+                        ${getCartoonByTopic(item.parameter + " " + mainVal, mainVal)}
+                        <div class="min-w-0">
+                          <div class="text-xs font-semibold text-slate-500">${item.parameter}</div>
+                          <div class="text-base font-extrabold text-slate-900 mt-0.5">${mainVal}</div>
+                          ${item.keterangan ? `<div class="text-[11px] text-slate-500 mt-0.5">${item.keterangan}</div>` : ""}
+                          ${currentBuilding === "all" ? `
+                            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1.5 text-[11px] text-slate-600">
+                              <span><strong class="text-slate-800">Mar'ie Muhammad:</strong> ${item.marie || "-"}</span>
+                              <span><strong class="text-slate-800">Gd. Cakti:</strong> ${item.cakti || "-"}</span>
+                              <span><strong class="text-slate-800">Gd. Buddhi:</strong> ${item.buddhi || "-"}</span>
+                            </div>
+                          ` : ""}
                         </div>
-                        <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-slate-100 text-slate-700 border border-slate-200 shrink-0">SPEC</span>
                       </div>
-                      ${currentBuilding === "all" ? `
-                        <div class="grid grid-cols-2 gap-2 pt-2.5 border-t border-slate-100 text-xs">
-                          <div class="bg-slate-50 px-2.5 py-1.5 rounded-xl"><span class="text-[10px] text-slate-400 block">Mar'ie Muhammad</span><span class="font-bold text-slate-800">${item.marie || "-"}</span></div>
-                          <div class="bg-slate-50 px-2.5 py-1.5 rounded-xl"><span class="text-[10px] text-slate-400 block">Gd. Cakti</span><span class="font-bold text-slate-800">${item.cakti || "-"}</span></div>
-                          <div class="bg-slate-50 px-2.5 py-1.5 rounded-xl"><span class="text-[10px] text-slate-400 block">Gd. Buddhi</span><span class="font-bold text-slate-800">${item.buddhi || "-"}</span></div>
-                          <div class="bg-slate-50 px-2.5 py-1.5 rounded-xl"><span class="text-[10px] text-slate-400 block">Gd. Bhakti</span><span class="font-bold text-slate-800">${item.bhakti || "-"}</span></div>
-                        </div>
-                      ` : ""}
+                      <button
+                        type="button"
+                        onclick="openDetailModal({ badge: '${escapeSvgLabel(kategori)}', title: '${escapeSvgLabel(item.parameter)}', capacity: '${escapeSvgLabel(mainVal)}', subtitle: '${escapeSvgLabel(item.keterangan || BUILDING_META[currentBuilding].title)}', cartoon: ${JSON.stringify(getCartoonByTopic(item.parameter + ' ' + mainVal, mainVal)).replace(/"/g, '&quot;')} })"
+                        class="self-start sm:self-center px-3 py-1.5 rounded-full text-xs font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 transition shrink-0 cursor-pointer"
+                      >
+                        Rincian &rarr;
+                      </button>
                     </div>
                   `;
                 }).join("")}
               </div>
             </div>
           `;
-        });
-        container.innerHTML = html || emptyStateCard();
+        }).join("");
       } else if (currentTab === "peralatan") {
         const filtered = (appData.peralatan || []).filter(function (item) {
+          if (String(item.lokasiGedung || "").toLowerCase().includes("bhakti")) return false;
           const matchBld = matchesBuilding(item.lokasiGedung);
           const matchQ = !q ||
             String(item.nama || "").toLowerCase().includes(q) ||
@@ -1083,44 +1164,54 @@
           return matchBld && matchQ;
         });
 
+        if (filtered.length === 0) {
+          container.innerHTML = emptyStateMessage();
+          return;
+        }
+
         container.innerHTML = `
-          <div class="bg-white rounded-3xl shadow-sm border border-slate-200/90 p-5 sm:p-6">
-            <div class="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
-              <div>
-                <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 text-[10px] font-extrabold uppercase tracking-wider">RINGKASAN TEKNIS PER GEDUNG</span>
-                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">Utilitas &amp; Peralatan (${BUILDING_META[currentBuilding].title})</h3>
+          <div class="relative pl-6 sm:pl-8 border-l-2 border-amber-300 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 -ml-[33px] sm:-ml-[41px]">
+              <div class="flex items-center gap-3">
+                <span class="w-4 h-4 rounded-full bg-amber-500 ring-4 ring-amber-100 shrink-0"></span>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Utilitas &amp; Peralatan &mdash; ${BUILDING_META[currentBuilding].title}</h3>
               </div>
-              <span class="text-xs text-slate-400 font-medium">${filtered.length} item</span>
+              <span class="text-xs font-semibold text-slate-400">${filtered.length} peralatan</span>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+            <div class="divide-y divide-slate-200/80 border-t border-b border-slate-200/80 bg-white/60">
               ${filtered.map(function (item) {
                 return `
-                  <div class="p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-blue-300 transition flex flex-col justify-between gap-3">
-                    <div class="flex items-start justify-between gap-3">
-                      <div class="flex items-start gap-3">
-                        ${getCartoonByTopic(item.sistem + " " + item.nama, item.kapasitas)}
-                        <div>
-                          <div class="text-xs font-semibold text-slate-500">${item.sistem}</div>
-                          <h4 class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">${item.nama}</h4>
-                          <div class="text-xs font-bold text-blue-800 mt-1">Kapasitas: ${item.kapasitas}</div>
-                          <div class="text-[11px] text-slate-500 mt-0.5">${item.merk}</div>
+                  <div class="py-4 px-2 sm:px-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-amber-50/30 transition">
+                    <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+                      ${getCartoonByTopic(item.sistem + " " + item.nama, item.kapasitas)}
+                      <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <span class="text-[11px] font-bold text-amber-800 bg-amber-100/80 px-2 py-0.5 rounded-full">${item.sistem}</span>
+                          <span class="text-[11px] font-semibold text-emerald-700">${item.kondisi}</span>
                         </div>
+                        <h4 class="text-sm sm:text-base font-extrabold text-slate-900 mt-1">${item.nama}</h4>
+                        <div class="text-xs sm:text-sm font-extrabold text-blue-800 mt-0.5">Kapasitas: ${item.kapasitas}</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">${item.merk} &bull; ${item.jumlah} &bull; ${item.lokasiGedung} (${item.ruang})</div>
                       </div>
-                      <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">${item.kondisi}</span>
                     </div>
-                    <div class="grid grid-cols-2 gap-2 pt-2.5 border-t border-slate-100 text-xs">
-                      <div class="bg-slate-50 px-2.5 py-1.5 rounded-xl"><span class="text-[10px] text-slate-400 block">Jumlah Unit</span><span class="font-bold text-slate-800">${item.jumlah}</span></div>
-                      <div class="bg-slate-50 px-2.5 py-1.5 rounded-xl"><span class="text-[10px] text-slate-400 block">Lokasi</span><span class="font-bold text-slate-800">${item.lokasiGedung} &bull; ${item.ruang}</span></div>
-                    </div>
+                    <button
+                      type="button"
+                      onclick="openDetailModal({ badge: '${escapeSvgLabel(item.sistem)}', title: '${escapeSvgLabel(item.nama)}', capacity: '${escapeSvgLabel(item.kapasitas)}', subtitle: '${escapeSvgLabel(item.merk + ' • ' + item.jumlah + ' • ' + item.lokasiGedung + ' - ' + item.ruang)}', cartoon: ${JSON.stringify(getCartoonByTopic(item.sistem + ' ' + item.nama, item.kapasitas)).replace(/"/g, '&quot;')}, filterKeyword: '${escapeSvgLabel(item.nama)}' })"
+                      class="self-start sm:self-center px-3 py-1.5 rounded-full text-xs font-bold text-slate-800 bg-slate-100 hover:bg-slate-200 transition shrink-0 cursor-pointer"
+                    >
+                      Detail &rarr;
+                    </button>
                   </div>
                 `;
-              }).join("") || emptyStateCard()}
+              }).join("")}
             </div>
           </div>
         `;
       } else if (currentTab === "telepon") {
-        // Tab Telepon memakai tabel khusus untuk data lantai / direktorat & nomor telepon
+        // Format tabel khusus untuk data lantai / direktorat & nomor telepon
         const filtered = (appData.telepon || []).filter(function (item) {
+          if (String(item.gedung || "").toLowerCase() === "bhakti") return false;
           const matchBld = currentBuilding === "all" || item.gedung === currentBuilding;
           const matchFloor = selectedFloor === "all" || item.lantai === selectedFloor;
           const matchQ = !q ||
@@ -1134,12 +1225,12 @@
         });
 
         if (filtered.length === 0) {
-          container.innerHTML = emptyStateCard("Belum ada data lantai / direktorat & nomor telepon untuk filter saat ini.");
+          container.innerHTML = emptyStateMessage("Belum ada data lantai / direktorat & nomor telepon untuk filter saat ini.");
           return;
         }
 
         container.innerHTML = `
-          <div class="bg-white rounded-3xl shadow-sm border border-slate-200/90 overflow-hidden">
+          <div class="bg-white rounded-2xl shadow-xs border border-slate-200/90 overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
               <div>
                 <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-extrabold uppercase tracking-wider">DIREKTORI KONTAK</span>
@@ -1186,32 +1277,44 @@
             String(item.satuan || "").toLowerCase().includes(q);
         });
 
+        if (filtered.length === 0) {
+          container.innerHTML = emptyStateMessage();
+          return;
+        }
+
         container.innerHTML = `
-          <div class="bg-white rounded-3xl shadow-sm border border-slate-200/90 p-5 sm:p-6">
-            <div class="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
-              <div>
-                <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[10px] font-extrabold uppercase tracking-wider">RINGKASAN TEKNIS KAWASAN</span>
-                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">Data Kawasan Kompleks KPDJP</h3>
+          <div class="relative pl-6 sm:pl-8 border-l-2 border-emerald-300 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 -ml-[33px] sm:-ml-[41px]">
+              <div class="flex items-center gap-3">
+                <span class="w-4 h-4 rounded-full bg-emerald-600 ring-4 ring-emerald-100 shrink-0"></span>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Data Kawasan Kompleks KPDJP</h3>
               </div>
-              <span class="text-xs text-slate-400 font-medium">${filtered.length} item</span>
+              <span class="text-xs font-semibold text-slate-400">${filtered.length} item</span>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+            <div class="divide-y divide-slate-200/80 border-t border-b border-slate-200/80 bg-white/60">
               ${filtered.map(function (item) {
                 return `
-                  <div class="p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-blue-300 transition flex items-start justify-between gap-3">
-                    <div class="flex items-start gap-3">
+                  <div class="py-4 px-2 sm:px-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-emerald-50/30 transition">
+                    <div class="flex items-start sm:items-center gap-3.5 min-w-0">
                       ${getCartoonByTopic(item.parameter + " " + item.isian, item.isian)}
-                      <div>
-                        <div class="text-xs font-semibold text-slate-500">${item.kategori || "Kawasan"}</div>
+                      <div class="min-w-0">
+                        <div class="text-[11px] font-bold text-emerald-800">${item.kategori || "Kawasan"}</div>
                         <h4 class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">${item.parameter}</h4>
-                        <div class="text-sm font-extrabold text-blue-900 mt-1">${item.isian}</div>
+                        <div class="text-sm font-extrabold text-blue-900 mt-0.5">${item.isian}</div>
                         ${item.satuan ? `<div class="text-[11px] text-slate-500 mt-0.5">${item.satuan}</div>` : ""}
                       </div>
                     </div>
-                    <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-slate-100 text-slate-700 border border-slate-200 shrink-0">KAWASAN</span>
+                    <button
+                      type="button"
+                      onclick="openDetailModal({ badge: '${escapeSvgLabel(item.kategori || 'Kawasan')}', title: '${escapeSvgLabel(item.parameter)}', capacity: '${escapeSvgLabel(item.isian)}', subtitle: '${escapeSvgLabel(item.satuan || '')}', cartoon: ${JSON.stringify(getCartoonByTopic(item.parameter + ' ' + item.isian, item.isian)).replace(/"/g, '&quot;')} })"
+                      class="self-start sm:self-center px-3 py-1.5 rounded-full text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 transition shrink-0 cursor-pointer"
+                    >
+                      Rincian &rarr;
+                    </button>
                   </div>
                 `;
-              }).join("") || emptyStateCard()}
+              }).join("")}
             </div>
           </div>
         `;
@@ -1244,10 +1347,10 @@
       }, 2000);
     }
 
-    function emptyStateCard(message) {
+    function emptyStateMessage(message) {
       return `
-        <div class="bg-white p-8 rounded-2xl text-center border border-slate-200/90 col-span-full">
-          <p class="text-sm font-semibold text-slate-500">${message || "Data tidak ditemukan untuk filter atau kata kunci ini."}</p>
+        <div class="py-10 text-center text-sm font-semibold text-slate-500 border-t border-b border-slate-200/80 bg-white/50">
+          ${message || "Data tidak ditemukan untuk filter atau kata kunci ini."}
         </div>
       `;
     }
