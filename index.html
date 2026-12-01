@@ -183,7 +183,7 @@
     // Dataset fallback lengkap 'Form_Pendataan_Profil_Gedung_KPDJP-v2 (1)' agar langsung tampil optimal
     const DEMO_FALLBACK_DATA = {
       status: "demo",
-      lastUpdated: "Demo Data • 01 Des 2026, 12:58 WIB",
+      lastUpdated: "Demo Data • 01 Des 2026, 13:03 WIB",
       warnings: ["Direktori Telepon dikosongkan sementara karena terhubung ke akun email terpisah."],
       profil: [
         {
@@ -234,44 +234,66 @@
           no: "5",
           kategori: "Fisik & Arsitektural",
           parameter: "Ketinggian Gedung",
-          cakti: "26.4",
-          buddhi: "25.8",
-          bhakti: "68.0",
-          marie: "118.5",
-          rekap: "Maks. 118.5 m",
+          cakti: "28",
+          buddhi: "28",
+          bhakti: "71,09",
+          marie: "140,01",
+          rekap: "Maks. 140,01 m",
           keterangan: "Diukur dari elevasi lantai dasar"
+        },
+        {
+          no: "5b",
+          kategori: "Fisik & Arsitektural",
+          parameter: "Luas Lantai Tipikal / GFA",
+          cakti: "1.262 m²",
+          buddhi: "1.262 m²",
+          bhakti: "1.038 m²",
+          marie: "GFA Menara Utama",
+          rekap: "33.228 m² (Lahan)",
+          keterangan: "Luas lantai tipikal / luas kawasan"
         },
         {
           no: "6",
           kategori: "Kelistrikan & Energi",
           parameter: "Kapasitas Genset Terpasang",
-          cakti: "2 x 500 kVA (1.000 kVA)",
-          buddhi: "1 x 500 kVA (500 kVA)",
-          bhakti: "2 x 1.000 kVA (2.000 kVA)",
-          marie: "2.500 kVA",
-          rekap: "Genset 2.500 kVA (Gd. Utama)",
+          cakti: "Backup Terpusat Kawasan",
+          buddhi: "Backup Terpusat Kawasan",
+          bhakti: "Backup Terpusat Kawasan",
+          marie: "2.500 kVA x2",
+          rekap: "2.500 kVA (Rekap 53.550 kVA)",
           keterangan: "Sistem AMF/ATS otomatis saat gangguan PLN"
         },
         {
           no: "7",
           kategori: "Kelistrikan & Energi",
           parameter: "Kapasitas Transformator (Trafo)",
-          cakti: "2 x 630 kVA",
-          buddhi: "1 x 1.000 kVA",
-          bhakti: "2 x 1.250 kVA",
-          marie: "3.150 kVA",
-          rekap: "Trafo 3.150 kVA (Gd. Utama)",
+          cakti: "1.250 kVA",
+          buddhi: "1.250 kVA",
+          bhakti: "2.000 / 1.600 kVA",
+          marie: "3.150 kVA (SB-A 3150, SB-B 2000, 28-C 3150)",
+          rekap: "3.150 kVA",
           keterangan: "Step-down tegangan menengah ke tegangan rendah"
+        },
+        {
+          no: "7b",
+          kategori: "Kelistrikan & Energi",
+          parameter: "Daya Langganan PLN",
+          cakti: "1.370 kVA",
+          buddhi: "3.400 kVA",
+          bhakti: "5.190 kVA",
+          marie: "9.960 kVA",
+          rekap: "9.960 kVA (Kawasan)",
+          keterangan: "Suplai listrik utama gedung & kawasan"
         },
         {
           no: "8",
           kategori: "HVAC & Tata Udara",
-          parameter: "Kapasitas Sistem Pendingin (Chiller / VRV)",
-          cakti: "VRV System (120 PK)",
-          buddhi: "VRV System (96 PK)",
-          bhakti: "Chiller 450 TR",
-          marie: "Chiller 675 TR",
-          rekap: "Chiller 675 TR (Gd. Utama)",
+          parameter: "Kapasitas Sistem Pendingin (Chiller / HVAC)",
+          cakti: "VRV / Split Duct (6 Lt)",
+          buddhi: "VRV / Split Duct (6 Lt)",
+          bhakti: "Chiller / AHU (16 Lt)",
+          marie: "675 TR x4",
+          rekap: "675 TR",
           keterangan: "Distribusi udara dingin terpusat & zonasi"
         }
       ],
@@ -282,8 +304,8 @@
           sistem: "Kelistrikan & Energi",
           nama: "Diesel Generator Set (Genset)",
           merk: "Caterpillar / Perkins Prime Power",
-          kapasitas: "2.500 kVA",
-          jumlah: "1 Unit Utama (Set)",
+          kapasitas: "2.500 kVA x2",
+          jumlah: "2 Unit Utama",
           ruang: "Basement 2 - Ruang Genset",
           kondisi: "Baik / Operasi"
         },
@@ -291,11 +313,11 @@
           no: "2",
           lokasiGedung: "Gd. Mar'ie Muhammad",
           sistem: "Kelistrikan & Energi",
-          nama: "Transformator Step-Down (Trafo)",
+          nama: "Transformator Step-Down (SB-A 3150, SB-B 2000, 28-C 3150)",
           merk: "Schneider Electric / Oil Type",
           kapasitas: "3.150 kVA",
-          jumlah: "1 Unit Utama (Set)",
-          ruang: "Basement 1 - Ruang Trafo",
+          jumlah: "3 Unit (SB-A, SB-B, 28-C)",
+          ruang: "Basement & Lt. 28",
           kondisi: "Baik / Operasi"
         },
         {
@@ -304,8 +326,8 @@
           sistem: "HVAC & Tata Udara",
           nama: "Water Cooled Chiller Plant",
           merk: "Carrier / York HVAC",
-          kapasitas: "675 TR",
-          jumlah: "1 Unit Utama (Set)",
+          kapasitas: "675 TR x4",
+          jumlah: "4 Unit Chiller",
           ruang: "Basement 1 - Chiller Room",
           kondisi: "Baik / Operasi"
         },
@@ -313,26 +335,37 @@
           no: "4",
           lokasiGedung: "Gd. Bhakti",
           sistem: "Kelistrikan & Energi",
-          nama: "Transformator & Genset Gedung Bhakti",
+          nama: "Transformator & Sistem Daya Gedung Bhakti",
           merk: "Schneider / Cummins",
-          kapasitas: "2.000 kVA",
-          jumlah: "2 Unit",
-          ruang: "Lantai 1 & Basement",
+          kapasitas: "2.000 / 1.600 kVA",
+          jumlah: "2 Unit Trafo",
+          ruang: "Ruang Trafo & Utilitas",
           kondisi: "Baik / Operasi"
         },
         {
           no: "5",
           lokasiGedung: "Gd. Cakti",
-          sistem: "HVAC & Tata Udara",
-          nama: "Sistem Tata Udara VRV Pelayanan",
-          merk: "Daikin VRV",
-          kapasitas: "120 PK",
-          jumlah: "6 Unit",
-          ruang: "Lantai 1 – Lantai 6",
+          sistem: "Kelistrikan & Energi & HVAC",
+          nama: "Transformator & Sistem Tata Udara Gd. Cakti",
+          merk: "Schneider / Daikin",
+          kapasitas: "Trafo 1.250 kVA • PLN 1.370 kVA",
+          jumlah: "1 Set Gedung (6 Lt)",
+          ruang: "Ruang Utilitas & Lt. 1–6",
           kondisi: "Baik / Operasi"
         },
         {
           no: "6",
+          lokasiGedung: "Gd. Buddhi",
+          sistem: "Kelistrikan & Energi & HVAC",
+          nama: "Transformator & Sistem Tata Udara Gd. Buddhi",
+          merk: "Schneider / Daikin",
+          kapasitas: "Trafo 1.250 kVA • PLN 3.400 kVA",
+          jumlah: "1 Set Gedung (6 Lt)",
+          ruang: "Ruang Utilitas & Lt. 1–6",
+          kondisi: "Baik / Operasi"
+        },
+        {
+          no: "7",
           lokasiGedung: "Kawasan / Terpusat",
           sistem: "Proteksi Kebakaran",
           nama: "Pompa Kebakaran Utama, Jockey & Diesel",
@@ -363,7 +396,7 @@
           no: "3",
           kategori: "Kelistrikan & Energi Kawasan",
           parameter: "Kapasitas Genset & Trafo Acuan Utama",
-          isian: "Genset 2.500 kVA • Trafo 3.150 kVA",
+          isian: "Genset 2.500 kVA (Rekap 53.550 kVA) • Trafo 3.150 kVA",
           satuan: "Cadangan & Distribusi Utama"
         },
         {
@@ -453,35 +486,100 @@
         subtitle: "Rekapitulasi Gedung KPDJP • Jl. Gatot Subroto Kav. 40–42, Jakarta Selatan",
         alatFilter: null,
         badge: "SLIDE REKAPITULASI KAWASAN",
-        floorsInfo: "Gd. Mar'ie Muhammad • Gd. Cakti • Gd. Buddhi • Gd. Bhakti"
+        floorsInfo: "Gd. Mar'ie Muhammad • Gd. Cakti • Gd. Buddhi • Gd. Bhakti",
+        strip: {
+          genset: "2.500 kVA",
+          gensetSub: "Rekap 53.550 kVA",
+          trafo: "3.150 kVA",
+          trafoSub: "Trafo Utama",
+          chiller: "675 TR",
+          chillerSub: "Pendingin Udara",
+          pln: "9.960 kVA",
+          plnSub: "Daya Kawasan",
+          lahanLabel: "Luas Lahan",
+          lahanVal: "33.228 m²",
+          lahanSub: "Kompleks KPDJP"
+        }
       },
       marie: {
         title: "Gedung Mar'ie Muhammad",
         subtitle: "Gedung Perkantoran Utama • 27 Lantai Atas + 3 Basement",
         alatFilter: "marie",
         badge: "HIGH-RISE TOWER",
-        floorsInfo: "27 Lantai Atas + 3 Basement • Genset 2.500 kVA • Trafo 3.150 kVA • Chiller 675 TR"
+        floorsInfo: "27 Lantai Atas + 3 Basement • Tinggi 140,01 m • Genset 2.500 kVA x2 • Chiller 675 TR x4",
+        strip: {
+          genset: "2.500 kVA x2",
+          gensetSub: "Genset Tower",
+          trafo: "3.150 kVA",
+          trafoSub: "SB-A/B/28-C",
+          chiller: "675 TR x4",
+          chillerSub: "Chiller Plant",
+          pln: "9.960 kVA",
+          plnSub: "Suplai Utama",
+          lahanLabel: "Ketinggian",
+          lahanVal: "140,01 m",
+          lahanSub: "27 Lt + 3B"
+        }
       },
       cakti: {
         title: "Gedung Cakti",
         subtitle: "Perkantoran & Pelayanan • 6 Lantai",
         alatFilter: "cakti",
         badge: "PELAYANAN & KANTOR",
-        floorsInfo: "6 Lantai • Operasional & Layanan Terpadu"
+        floorsInfo: "6 Lantai • Tinggi 28 m • GFA 1.262 m² • Trafo 1.250 kVA • PLN 1.370 kVA",
+        strip: {
+          genset: "Backup Kawasan",
+          gensetSub: "Cadangan Daya",
+          trafo: "1.250 kVA",
+          trafoSub: "Trafo Cakti",
+          chiller: "VRV / 6 Lt",
+          chillerSub: "Tata Udara",
+          pln: "1.370 kVA",
+          plnSub: "Daya PLN",
+          lahanLabel: "GFA / Tinggi",
+          lahanVal: "1.262 m²",
+          lahanSub: "28 m • 6 Lt"
+        }
       },
       buddhi: {
         title: "Gedung Buddhi",
         subtitle: "Perkantoran • 6 Lantai",
         alatFilter: "buddhi",
         badge: "GEDUNG KANTOR",
-        floorsInfo: "6 Lantai • Efisiensi Energi & Utilitas"
+        floorsInfo: "6 Lantai • Tinggi 28 m • GFA 1.262 m² • Trafo 1.250 kVA • PLN 3.400 kVA",
+        strip: {
+          genset: "Backup Kawasan",
+          gensetSub: "Cadangan Daya",
+          trafo: "1.250 kVA",
+          trafoSub: "Trafo Buddhi",
+          chiller: "VRV / 6 Lt",
+          chillerSub: "Tata Udara",
+          pln: "3.400 kVA",
+          plnSub: "Daya PLN",
+          lahanLabel: "GFA / Tinggi",
+          lahanVal: "1.262 m²",
+          lahanSub: "28 m • 6 Lt"
+        }
       },
       bhakti: {
         title: "Gedung Bhakti",
         subtitle: "Perkantoran • 16 Lantai",
         alatFilter: "bhakti",
         badge: "MID-HIGH RISE",
-        floorsInfo: "16 Lantai • Sistem Proteksi & Utilitas Gedung"
+        floorsInfo: "16 Lantai • Tinggi 71,09 m • GFA 1.038 m² • Trafo 2.000 / 1.600 kVA • PLN 5.190 kVA",
+        strip: {
+          genset: "Backup Kawasan",
+          gensetSub: "Cadangan Daya",
+          trafo: "2.000 / 1.600 kVA",
+          trafoSub: "Trafo Bhakti",
+          chiller: "Chiller / 16 Lt",
+          chillerSub: "Tata Udara",
+          pln: "5.190 kVA",
+          plnSub: "Daya PLN",
+          lahanLabel: "GFA / Tinggi",
+          lahanVal: "1.038 m²",
+          lahanSub: "71,09 m • 16 Lt"
+        }
       }
     };
 
@@ -576,28 +674,89 @@
     }
 
     function renderSystemCapacityStrip() {
+      const meta = BUILDING_META[currentBuilding] || BUILDING_META.all;
+      const s = meta.strip;
+
+      // Ambil nilai terbaru dari data sheet jika tersedia, dengan fallback ke meta.strip gedung terpilih
+      const gensetFromSheet = findParam("Genset");
+      const trafoFromSheet = findParam("Transformator");
+      const chillerFromSheet = findParam("Chiller");
+      const plnFromSheet = findParam("PLN");
+      const lahanFromSheet = currentBuilding === "all"
+        ? ((appData && appData.kawasan && appData.kawasan[0] && appData.kawasan[0].isian) || s.lahanVal)
+        : (findParam("Luas Lantai") !== "-" ? findParam("Luas Lantai") : s.lahanVal);
+
+      const gensetVal = (gensetFromSheet && gensetFromSheet !== "-") ? gensetFromSheet : s.genset;
+      const trafoVal = (trafoFromSheet && trafoFromSheet !== "-") ? trafoFromSheet : s.trafo;
+      const chillerVal = (chillerFromSheet && chillerFromSheet !== "-") ? chillerFromSheet : s.chiller;
+      const plnVal = (plnFromSheet && plnFromSheet !== "-") ? plnFromSheet : s.pln;
+      const lahanVal = lahanFromSheet || s.lahanVal;
+
       const items = [
-        { title: "Genset Utama", cap: "2.500 kVA", sub: "Cadangan Daya", diagram: SYSTEM_DIAGRAMS.genset, badge: "bg-amber-100 text-amber-800" },
-        { title: "Transformator", cap: "3.150 kVA", sub: "Step-Down MV/LV", diagram: SYSTEM_DIAGRAMS.trafo, badge: "bg-blue-100 text-blue-800" },
-        { title: "Chiller / HVAC", cap: "675 TR", sub: "Pendingin Udara", diagram: SYSTEM_DIAGRAMS.chiller, badge: "bg-sky-100 text-sky-800" },
-        { title: "Daya PLN", cap: "9.960 kVA", sub: "Suplai Kawasan", diagram: SYSTEM_DIAGRAMS.genset, badge: "bg-emerald-100 text-emerald-800" },
-        { title: "Luas Lahan", cap: "33.228 m²", sub: "Kompleks KPDJP", diagram: SYSTEM_DIAGRAMS.building, badge: "bg-indigo-100 text-indigo-800" }
+        {
+          title: "Genset Utama",
+          cap: gensetVal,
+          sub: s.gensetSub,
+          diagram: SYSTEM_DIAGRAMS.genset,
+          badge: "bg-amber-100 text-amber-800",
+          filterTerm: "genset"
+        },
+        {
+          title: "Transformator",
+          cap: trafoVal,
+          sub: s.trafoSub,
+          diagram: SYSTEM_DIAGRAMS.trafo,
+          badge: "bg-blue-100 text-blue-800",
+          filterTerm: "trafo"
+        },
+        {
+          title: "Chiller / HVAC",
+          cap: chillerVal,
+          sub: s.chillerSub,
+          diagram: SYSTEM_DIAGRAMS.chiller,
+          badge: "bg-sky-100 text-sky-800",
+          filterTerm: "chiller"
+        },
+        {
+          title: "Daya PLN",
+          cap: plnVal,
+          sub: s.plnSub,
+          diagram: SYSTEM_DIAGRAMS.genset,
+          badge: "bg-emerald-100 text-emerald-800",
+          filterTerm: "pln"
+        },
+        {
+          title: s.lahanLabel,
+          cap: lahanVal,
+          sub: s.lahanSub,
+          diagram: SYSTEM_DIAGRAMS.building,
+          badge: "bg-indigo-100 text-indigo-800",
+          filterTerm: ""
+        }
       ];
+
       document.getElementById("system-capacity-strip").innerHTML = items.map(function (it) {
         return `
-          <div onclick="quickFilterBySystem('${it.title}')" title="Klik untuk memfilter data terkait ${it.title}"
+          <div onclick="quickFilterBySystem('${it.filterTerm}', '${it.title}')"
+            title="Klik untuk memfilter data ${it.title} (${meta.title})"
             class="slide-card p-3 rounded-2xl border border-slate-200/90 shadow-sm hover:border-blue-400 hover:shadow transition cursor-pointer flex flex-col justify-between gap-2">
-            <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center justify-between gap-1.5">
               ${it.diagram}
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${it.badge}">${it.sub}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${it.badge} text-center leading-tight">${it.sub}</span>
             </div>
             <div>
               <div class="text-[11px] font-semibold text-slate-500">${it.title}</div>
-              <div class="text-sm sm:text-base font-extrabold text-slate-900">${it.cap}</div>
+              <div class="text-xs sm:text-sm font-extrabold text-slate-900 leading-snug mt-0.5">${it.cap}</div>
             </div>
           </div>
         `;
       }).join("");
+    }
+
+    function quickFilterBySystem(term, label) {
+      document.getElementById("search-input").value = term || "";
+      renderContent();
+      showToast(term ? "Filter aktif: " + label : "Menampilkan semua data " + label);
     }
 
     function quickFilterBySystem(term) {
@@ -727,6 +886,7 @@
       currentBuilding = id;
       updateBuildingButtons();
       renderVisualShowcase();
+      renderSystemCapacityStrip();
       try {
         const newUrl = new URL(window.location);
         if (id === "all") newUrl.searchParams.delete("gedung");
@@ -829,6 +989,7 @@
     }
 
     function renderAll() {
+      renderSystemCapacityStrip();
       renderHighlights();
       renderContent();
     }
