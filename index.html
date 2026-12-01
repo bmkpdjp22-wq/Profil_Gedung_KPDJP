@@ -103,6 +103,7 @@
         <button onclick="selectBuilding('marie')" data-id="marie" class="bld-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer">Gd. Mar'ie Muhammad</button>
         <button onclick="selectBuilding('cakti')" data-id="cakti" class="bld-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer">Gd. Cakti</button>
         <button onclick="selectBuilding('buddhi')" data-id="buddhi" class="bld-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer">Gd. Buddhi</button>
+        <button onclick="selectBuilding('bhakti')" data-id="bhakti" class="bld-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer">Gd. Bhakti</button>
       </div>
     </div>
 
@@ -151,6 +152,7 @@
   </div>
 
   <script>
+    // GANTI BARIS DI BAWAH INI DENGAN URL WEB APP APPS SCRIPT ANDA (/exec)
     const APPS_SCRIPT_API_URL = "GANTI_DENGAN_URL_WEB_APP_APPS_SCRIPT_ANDA";
     const CACHE_KEY = "kpdjp_building_data_v1";
 
@@ -159,20 +161,15 @@
     const paramTab = (urlParams.get("tab") || "profil").toLowerCase();
 
     let appData = null;
-    let currentBuilding = ["all", "marie", "cakti", "buddhi"].includes(paramGedung) ? paramGedung : "all";
+    let currentBuilding = ["all", "marie", "cakti", "buddhi", "bhakti"].includes(paramGedung) ? paramGedung : "all";
     let currentTab = ["profil", "peralatan", "telepon", "kawasan"].includes(paramTab) ? paramTab : "profil";
-
-    if (window.location.search) {
-      const cleanUrl = new URL(window.location);
-      cleanUrl.searchParams.delete("gedung");
-      window.history.replaceState({}, "", cleanUrl);
-    }
 
     const BUILDING_META = {
       all: { title: "Kawasan Kompleks KPDJP", subtitle: "Rekapitulasi Gedung KPDJP • Jl. Gatot Subroto Kav. 40–42", alatFilter: null },
       marie: { title: "Gedung Mar'ie Muhammad", subtitle: "Gedung Perkantoran Utama • 27 Lantai Atas + 3 Basement", alatFilter: "marie" },
       cakti: { title: "Gedung Cakti", subtitle: "Perkantoran & Pelayanan • 6 Lantai", alatFilter: "cakti" },
-      buddhi: { title: "Gedung Buddhi", subtitle: "Perkantoran • 6 Lantai", alatFilter: "buddhi" }
+      buddhi: { title: "Gedung Buddhi", subtitle: "Perkantoran • 6 Lantai", alatFilter: "buddhi" },
+      bhakti: { title: "Gedung Bhakti", subtitle: "Perkantoran • 16 Lantai", alatFilter: "bhakti" }
     };
 
     window.addEventListener("DOMContentLoaded", function () {
@@ -204,6 +201,7 @@
         { id: "marie", path: "/?gedung=marie", title: "GD. MAR'IE MUHAMMAD", desc: "Spesifikasi, Peralatan Utama & No. Telepon Gedung" },
         { id: "cakti", path: "/?gedung=cakti", title: "GEDUNG CAKTI", desc: "Spesifikasi, Peralatan Utama & No. Telepon Gedung" },
         { id: "buddhi", path: "/?gedung=buddhi", title: "GEDUNG BUDDHI", desc: "Spesifikasi, Peralatan Utama & No. Telepon Gedung" },
+        { id: "bhakti", path: "/?gedung=bhakti", title: "GEDUNG BHAKTI", desc: "Spesifikasi, Peralatan Utama & No. Telepon Gedung" },
         { id: "telp", path: "/?tab=telepon", title: "DIREKTORI TELEPON", desc: "Pencarian Cepat Ekstensi Intern, Ekstern & Fax" }
       ];
       targets.forEach(function (t) {
@@ -285,6 +283,10 @@
     function selectBuilding(id) {
       currentBuilding = id;
       updateBuildingButtons();
+      const newUrl = new URL(window.location);
+      if (id === "all") newUrl.searchParams.delete("gedung");
+      else newUrl.searchParams.set("gedung", id);
+      window.history.replaceState({}, "", newUrl);
       if (appData) {
         populateFloorDropdown();
         renderAll();
@@ -401,10 +403,11 @@
                     return `
                       <div class="p-4 hover:bg-slate-50/50 transition">
                         <div class="text-xs sm:text-sm font-bold text-slate-800 mb-2.5">${item.parameter}</div>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                           <div class="bg-blue-50/70 border border-blue-100 p-2.5 rounded-xl"><span class="text-[10px] font-semibold text-blue-700 block">Mar'ie Muhammad</span><span class="font-extrabold text-slate-900">${item.marie}</span></div>
                           <div class="bg-slate-50 border border-slate-100 p-2.5 rounded-xl"><span class="text-[10px] font-semibold text-slate-500 block">Gd. Cakti</span><span class="font-bold text-slate-800">${item.cakti}</span></div>
                           <div class="bg-slate-50 border border-slate-100 p-2.5 rounded-xl"><span class="text-[10px] font-semibold text-slate-500 block">Gd. Buddhi</span><span class="font-bold text-slate-800">${item.buddhi}</span></div>
+                          <div class="bg-slate-50 border border-slate-100 p-2.5 rounded-xl"><span class="text-[10px] font-semibold text-slate-500 block">Gd. Bhakti</span><span class="font-bold text-slate-800">${item.bhakti}</span></div>
                         </div>
                       </div>
                     `;
@@ -492,7 +495,7 @@
             </div>
           `;
         });
-        container.innerHTML = html || emptyState();
+        container.innerHTML = html || emptyState("Data telepon belum tersedia (sedang dalam penyiapan).");
       } else if (currentTab === "kawasan") {
         const filtered = (appData.kawasan || []).filter(function (item) {
           return item.parameter.toLowerCase().includes(q) || item.kategori.toLowerCase().includes(q) || item.isian.toLowerCase().includes(q);
@@ -544,8 +547,8 @@
       setTimeout(function () { toast.classList.add("opacity-0"); }, 2000);
     }
 
-    function emptyState() {
-      return `<div class="bg-white p-10 rounded-2xl text-center border border-slate-200/80"><p class="text-sm font-semibold text-slate-500">Data tidak ditemukan untuk filter atau kata kunci ini.</p></div>`;
+    function emptyState(customText) {
+      return `<div class="bg-white p-10 rounded-2xl text-center border border-slate-200/80"><p class="text-sm font-semibold text-slate-500">${customText || "Data tidak ditemukan untuk filter atau kata kunci ini."}</p></div>`;
     }
   </script>
 </body>
