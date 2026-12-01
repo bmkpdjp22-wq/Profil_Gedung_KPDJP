@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Informasi &amp; Profil Gedung KPDJP — Demo</title>
+  <title>Informasi &amp; Profil Gedung KPDJP</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,11 +33,8 @@
     .hero-pattern {
       background-color: #0B192C;
       background-image:
-        radial-gradient(at 88% 12%, rgba(30, 64, 175, 0.55) 0px, transparent 55%),
-        radial-gradient(at 12% 85%, rgba(245, 158, 11, 0.2) 0px, transparent 50%);
-    }
-    .slide-card {
-      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+        radial-gradient(at 88% 12%, rgba(30, 64, 175, 0.5) 0px, transparent 55%),
+        radial-gradient(at 12% 85%, rgba(245, 158, 11, 0.18) 0px, transparent 50%);
     }
     @media print {
       .no-print { display: none !important; }
@@ -46,21 +43,21 @@
     }
   </style>
 </head>
-<body class="bg-slate-100/80 text-slate-800 antialiased selection:bg-blue-600 selection:text-white pb-24">
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-600 selection:text-white pb-20">
 
-  <!-- Header Utama -->
+  <!-- Header -->
   <header class="hero-pattern text-white pt-7 pb-14 px-4 sm:px-6 relative overflow-hidden shadow-xl no-print">
     <div class="max-w-5xl mx-auto relative z-10">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-semibold text-amber-300">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          BUILDING MANAGEMENT KPDJP • EXECUTIVE BRIEFING
+          BUILDING MANAGEMENT KPDJP
         </div>
         <div class="flex items-center gap-2">
-          <span id="sync-badge" class="text-[11px] text-slate-200 bg-white/10 px-2.5 py-1 rounded-full border border-white/15">
-            Menyiapkan data...
+          <span id="sync-badge" class="text-[11px] text-slate-300 bg-white/5 px-2.5 py-1 rounded-full border border-white/10">
+            Menghubungkan...
           </span>
-          <button onclick="forceRefresh()" title="Sinkronkan ulang dari Google Sheets" class="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">
+          <button onclick="forceRefresh()" title="Perbarui data terbaru dari Google Sheets" class="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">
             <svg id="refresh-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
@@ -80,12 +77,12 @@
     </div>
   </header>
 
-  <!-- Bagian Generator QR Code -->
+  <!-- QR Section -->
   <section id="qr-section" class="hidden max-w-5xl mx-auto px-4 sm:px-6 pt-8">
     <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 mb-6 flex flex-wrap items-center justify-between gap-4 no-print">
       <div>
         <button onclick="toggleQrView(false)" class="text-xs font-bold text-blue-700 hover:underline cursor-pointer">
-          &larr; Kembali ke Portal Presentasi Gedung
+          &larr; Kembali ke Portal Gedung
         </button>
         <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">
           Generator QR Code Profil &amp; Direktori Gedung KPDJP
@@ -101,7 +98,7 @@
     <div id="qr-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </section>
 
-  <!-- Konten Utama Portal -->
+  <!-- Main Portal -->
   <main id="portal-section" class="max-w-5xl mx-auto px-4 sm:px-6 -mt-8 relative z-20">
     <!-- Selector Gedung -->
     <div class="bg-white/95 backdrop-blur-md p-1.5 rounded-2xl shadow-lg border border-slate-200/80 mb-4 overflow-x-auto no-scrollbar">
@@ -114,14 +111,11 @@
       </div>
     </div>
 
-    <!-- Visual Showcase Slide Banner Sistem Gedung -->
-    <section id="visual-showcase" class="mb-4 rounded-3xl overflow-hidden border border-slate-200/90 bg-gradient-to-r from-[#0B192C] via-[#122947] to-[#1E3E62] text-white shadow-lg"></section>
+    <!-- Visual Showcase Banner Sistem Gedung -->
+    <section id="visual-showcase" class="mb-5 rounded-3xl overflow-hidden border border-slate-200/90 bg-gradient-to-r from-[#0B192C] via-[#132B4A] to-[#1E3E62] text-white shadow-md"></section>
 
-    <!-- Kartu Kapasitas Sistem Utama (Gaya Slide Presentasi) -->
-    <section id="system-capacity-strip" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-5"></section>
-
-    <!-- 4 Kartu Highlight Gedung -->
-    <section id="highlights-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5"></section>
+    <!-- Ringkasan Spesifikasi Utama Per Gedung (Lantai, Listrik PLN, Trafo, Genset, AC/Chiller, Ground Tank, Roof Tank, Lift, Fire) -->
+    <section id="quick-specs-panel" class="mb-6 bg-white rounded-3xl border border-slate-200/90 shadow-sm p-4 sm:p-5"></section>
 
     <!-- Navigasi Tab -->
     <nav class="bg-white rounded-2xl p-1.5 shadow-sm border border-slate-200/80 mb-4 grid grid-cols-4 gap-1">
@@ -131,345 +125,45 @@
       <button onclick="switchTab('kawasan')" id="tab-kawasan" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">Kawasan</button>
     </nav>
 
-    <!-- Kolom Pencarian, Filter Lantai & Filter Chip Kategori/Sistem -->
-    <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200/80 mb-5 space-y-3">
-      <div class="flex flex-col sm:flex-row gap-2.5">
-        <div class="relative flex-1">
-          <input type="text" id="search-input" onkeyup="renderContent()"
-            placeholder="Cari spesifikasi, genset, trafo, chiller, pompa kebakaran, atau luas lahan..."
-            class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition" />
-          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-        </div>
-        <select id="floor-filter" onchange="renderContent()"
-          class="hidden px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600">
-          <option value="all">Semua Lantai</option>
-        </select>
+    <!-- Pencarian & Filter -->
+    <div class="flex flex-col sm:flex-row gap-2.5 mb-5">
+      <div class="relative flex-1">
+        <input type="text" id="search-input" oninput="debouncedRender()"
+          placeholder="Cari spesifikasi, merk peralatan, kapasitas, lantai, atau nomor ekstensi..."
+          class="w-full pl-10 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition" />
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
       </div>
-      <div id="filter-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5"></div>
+      <select id="floor-filter" onchange="renderContent()"
+        class="hidden px-4 py-3 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
+        <option value="all">Semua Lantai</option>
+      </select>
     </div>
 
-    <!-- Kotak Info / Peringatan -->
     <div id="warning-box" class="hidden mb-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs"></div>
 
-    <!-- Skeleton Loader -->
     <div id="loader" class="space-y-3">
       <div class="h-28 bg-white rounded-2xl animate-pulse border border-slate-200/60"></div>
-      <div class="h-44 bg-white rounded-2xl animate-pulse border border-slate-200/60"></div>
-      <div class="h-44 bg-white rounded-2xl animate-pulse border border-slate-200/60"></div>
+      <div class="h-36 bg-white rounded-2xl animate-pulse border border-slate-200/60"></div>
+      <div class="h-36 bg-white rounded-2xl animate-pulse border border-slate-200/60"></div>
     </div>
 
-    <!-- Area Konten Utama -->
-    <div id="content-area" class="space-y-5 hidden"></div>
+    <div id="content-area" class="space-y-4 hidden"></div>
   </main>
 
-  <!-- Footer -->
   <footer class="max-w-5xl mx-auto px-4 sm:px-6 mt-12 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 no-print">
-    <div>&copy; 2026 Building Management KPDJP &bull; Kantor Pusat DJP, Gatot Subroto Kav. 40&ndash;42, Jakarta Selatan</div>
+    <div>&copy; 2026 Building Management KPDJP &bull; PT Provices Indonesia</div>
     <button onclick="toggleQrView(true)" class="text-blue-600 hover:underline font-semibold cursor-pointer">Buka Generator QR Code Gedung &rarr;</button>
   </footer>
 
-  <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900/95 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-200 z-50">
     Nomor disalin
   </div>
 
   <script>
-    // URL Web App Google Apps Script terhubung ke sheet Profil, Kawasan, dan Peralatan
     const APPS_SCRIPT_API_URL = "https://script.google.com/macros/s/AKfycbxnKBLke38Z34zYMK3qaw82_hnI4mf3s6g0jNCPk2f4EFpsF_JvPna1DWZ_imhs2vEj/exec";
-    const CACHE_KEY = "kpdjp_building_demo_v3";
-
-    // Dataset fallback lengkap 'Form_Pendataan_Profil_Gedung_KPDJP-v2 (1)' agar langsung tampil optimal
-    const DEMO_FALLBACK_DATA = {
-      status: "demo",
-      lastUpdated: "Demo Data • 01 Des 2026, 13:03 WIB",
-      warnings: ["Direktori Telepon dikosongkan sementara karena terhubung ke akun email terpisah."],
-      profil: [
-        {
-          no: "1",
-          kategori: "Fisik & Arsitektural",
-          parameter: "Fungsi / Peruntukan Utama",
-          cakti: "Perkantoran & Pelayanan",
-          buddhi: "Perkantoran",
-          bhakti: "Perkantoran",
-          marie: "Perkantoran Utama",
-          rekap: "Perkantoran Pemerintah",
-          keterangan: "Kompleks Kantor Pusat Direktorat Jenderal Pajak"
-        },
-        {
-          no: "2",
-          kategori: "Fisik & Arsitektural",
-          parameter: "Tahun Beroperasi / Renovasi Besar",
-          cakti: "2018",
-          buddhi: "2021",
-          bhakti: "2016",
-          marie: "2019",
-          rekap: "2016 – 2021",
-          keterangan: "Pemutakhiran fasilitas gedung perkantoran"
-        },
-        {
-          no: "3",
-          kategori: "Fisik & Arsitektural",
-          parameter: "Jumlah Lantai Atas (Ground s.d. Top)",
-          cakti: "6",
-          buddhi: "6",
-          bhakti: "16",
-          marie: "27",
-          rekap: "Maks. 27 Lt",
-          keterangan: "Termasuk lantai dasar dan lantai mekanikal/atap"
-        },
-        {
-          no: "4",
-          kategori: "Fisik & Arsitektural",
-          parameter: "Jumlah Lantai Basement",
-          cakti: "-",
-          buddhi: "-",
-          bhakti: "-",
-          marie: "3",
-          rekap: "Maks. 3 Lt",
-          keterangan: "Area parkir & ruang utilitas bawah tanah"
-        },
-        {
-          no: "5",
-          kategori: "Fisik & Arsitektural",
-          parameter: "Ketinggian Gedung",
-          cakti: "28",
-          buddhi: "28",
-          bhakti: "71,09",
-          marie: "140,01",
-          rekap: "Maks. 140,01 m",
-          keterangan: "Diukur dari elevasi lantai dasar"
-        },
-        {
-          no: "5b",
-          kategori: "Fisik & Arsitektural",
-          parameter: "Luas Lantai Tipikal / GFA",
-          cakti: "1.262 m²",
-          buddhi: "1.262 m²",
-          bhakti: "1.038 m²",
-          marie: "GFA Menara Utama",
-          rekap: "33.228 m² (Lahan)",
-          keterangan: "Luas lantai tipikal / luas kawasan"
-        },
-        {
-          no: "6",
-          kategori: "Kelistrikan & Energi",
-          parameter: "Kapasitas Genset Terpasang",
-          cakti: "Backup Terpusat Kawasan",
-          buddhi: "Backup Terpusat Kawasan",
-          bhakti: "Backup Terpusat Kawasan",
-          marie: "2.500 kVA x2",
-          rekap: "2.500 kVA (Rekap 53.550 kVA)",
-          keterangan: "Sistem AMF/ATS otomatis saat gangguan PLN"
-        },
-        {
-          no: "7",
-          kategori: "Kelistrikan & Energi",
-          parameter: "Kapasitas Transformator (Trafo)",
-          cakti: "1.250 kVA",
-          buddhi: "1.250 kVA",
-          bhakti: "2.000 / 1.600 kVA",
-          marie: "3.150 kVA (SB-A 3150, SB-B 2000, 28-C 3150)",
-          rekap: "3.150 kVA",
-          keterangan: "Step-down tegangan menengah ke tegangan rendah"
-        },
-        {
-          no: "7b",
-          kategori: "Kelistrikan & Energi",
-          parameter: "Daya Langganan PLN",
-          cakti: "1.370 kVA",
-          buddhi: "3.400 kVA",
-          bhakti: "5.190 kVA",
-          marie: "9.960 kVA",
-          rekap: "9.960 kVA (Kawasan)",
-          keterangan: "Suplai listrik utama gedung & kawasan"
-        },
-        {
-          no: "8",
-          kategori: "HVAC & Tata Udara",
-          parameter: "Kapasitas Sistem Pendingin (Chiller / HVAC)",
-          cakti: "VRV / Split Duct (6 Lt)",
-          buddhi: "VRV / Split Duct (6 Lt)",
-          bhakti: "Chiller / AHU (16 Lt)",
-          marie: "675 TR x4",
-          rekap: "675 TR",
-          keterangan: "Distribusi udara dingin terpusat & zonasi"
-        }
-      ],
-      peralatan: [
-        {
-          no: "1",
-          lokasiGedung: "Gd. Mar'ie Muhammad",
-          sistem: "Kelistrikan & Energi",
-          nama: "Diesel Generator Set (Genset)",
-          merk: "Caterpillar / Perkins Prime Power",
-          kapasitas: "2.500 kVA x2",
-          jumlah: "2 Unit Utama",
-          ruang: "Basement 2 - Ruang Genset",
-          kondisi: "Baik / Operasi"
-        },
-        {
-          no: "2",
-          lokasiGedung: "Gd. Mar'ie Muhammad",
-          sistem: "Kelistrikan & Energi",
-          nama: "Transformator Step-Down (SB-A 3150, SB-B 2000, 28-C 3150)",
-          merk: "Schneider Electric / Oil Type",
-          kapasitas: "3.150 kVA",
-          jumlah: "3 Unit (SB-A, SB-B, 28-C)",
-          ruang: "Basement & Lt. 28",
-          kondisi: "Baik / Operasi"
-        },
-        {
-          no: "3",
-          lokasiGedung: "Gd. Mar'ie Muhammad",
-          sistem: "HVAC & Tata Udara",
-          nama: "Water Cooled Chiller Plant",
-          merk: "Carrier / York HVAC",
-          kapasitas: "675 TR x4",
-          jumlah: "4 Unit Chiller",
-          ruang: "Basement 1 - Chiller Room",
-          kondisi: "Baik / Operasi"
-        },
-        {
-          no: "4",
-          lokasiGedung: "Gd. Bhakti",
-          sistem: "Kelistrikan & Energi",
-          nama: "Transformator & Sistem Daya Gedung Bhakti",
-          merk: "Schneider / Cummins",
-          kapasitas: "2.000 / 1.600 kVA",
-          jumlah: "2 Unit Trafo",
-          ruang: "Ruang Trafo & Utilitas",
-          kondisi: "Baik / Operasi"
-        },
-        {
-          no: "5",
-          lokasiGedung: "Gd. Cakti",
-          sistem: "Kelistrikan & Energi & HVAC",
-          nama: "Transformator & Sistem Tata Udara Gd. Cakti",
-          merk: "Schneider / Daikin",
-          kapasitas: "Trafo 1.250 kVA • PLN 1.370 kVA",
-          jumlah: "1 Set Gedung (6 Lt)",
-          ruang: "Ruang Utilitas & Lt. 1–6",
-          kondisi: "Baik / Operasi"
-        },
-        {
-          no: "6",
-          lokasiGedung: "Gd. Buddhi",
-          sistem: "Kelistrikan & Energi & HVAC",
-          nama: "Transformator & Sistem Tata Udara Gd. Buddhi",
-          merk: "Schneider / Daikin",
-          kapasitas: "Trafo 1.250 kVA • PLN 3.400 kVA",
-          jumlah: "1 Set Gedung (6 Lt)",
-          ruang: "Ruang Utilitas & Lt. 1–6",
-          kondisi: "Baik / Operasi"
-        },
-        {
-          no: "7",
-          lokasiGedung: "Kawasan / Terpusat",
-          sistem: "Proteksi Kebakaran",
-          nama: "Pompa Kebakaran Utama, Jockey & Diesel",
-          merk: "Grundfos / NFPA-20",
-          kapasitas: "750 GPM @ 8 Bar",
-          jumlah: "3 Unit Pompa",
-          ruang: "Pump House Kawasan",
-          kondisi: "Baik / Siaga"
-        }
-      ],
-      telepon: [],
-      kawasan: [
-        {
-          no: "1",
-          kategori: "Tata Guna Lahan & Kawasan",
-          parameter: "Luas Lahan Kompleks KPDJP",
-          isian: "33.228 m²",
-          satuan: "Jl. Jend. Gatot Subroto Kav. 40–42, Jakarta Selatan"
-        },
-        {
-          no: "2",
-          kategori: "Kelistrikan & Energi Kawasan",
-          parameter: "Daya Langganan PLN Kawasan",
-          isian: "9.960 kVA",
-          satuan: "Suplai Tegangan Menengah (20 kV)"
-        },
-        {
-          no: "3",
-          kategori: "Kelistrikan & Energi Kawasan",
-          parameter: "Kapasitas Genset & Trafo Acuan Utama",
-          isian: "Genset 2.500 kVA (Rekap 53.550 kVA) • Trafo 3.150 kVA",
-          satuan: "Cadangan & Distribusi Utama"
-        },
-        {
-          no: "4",
-          kategori: "HVAC & Tata Udara Kawasan",
-          parameter: "Kapasitas Pendingin Utama (Chiller)",
-          isian: "675 TR",
-          satuan: "Sistem Pendingin Terpusat"
-        },
-        {
-          no: "5",
-          kategori: "Proteksi Kebakaran Kawasan",
-          parameter: "Pompa Kebakaran & Jaringan Hidran",
-          isian: "Main Pump, Jockey Pump & Diesel Pump + Hidran Kawasan",
-          satuan: "Standar Keselamatan Kebakaran Gedung"
-        }
-      ]
-    };
-
-    // Diagram ilustrasi teknis SVG per sistem (Genset, Trafo, Chiller, Pompa Kebakaran, Gedung)
-    const SYSTEM_DIAGRAMS = {
-      genset: `
-        <svg viewBox="0 0 88 56" class="w-20 h-14 shrink-0 rounded-xl bg-slate-900 p-1.5 border border-slate-700" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="10" y="14" width="46" height="28" rx="4" fill="#1E3A8A" stroke="#60A5FA" stroke-width="1.8"/>
-          <rect x="60" y="18" width="18" height="20" rx="3" fill="#0F172A" stroke="#F59E0B" stroke-width="1.8"/>
-          <circle cx="26" cy="28" r="7" stroke="#93C5FD" stroke-width="1.8"/>
-          <path d="M44 20L38 29H45L42 36L49 27H42L44 20Z" fill="#FBBF24"/>
-          <line x1="8" y1="45" x2="80" y2="45" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      `,
-      trafo: `
-        <svg viewBox="0 0 88 56" class="w-20 h-14 shrink-0 rounded-xl bg-slate-900 p-1.5 border border-slate-700" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="32" cy="28" r="13" stroke="#60A5FA" stroke-width="2.2"/>
-          <circle cx="54" cy="28" r="13" stroke="#F59E0B" stroke-width="2.2"/>
-          <path d="M10 12H24M62 44H78" stroke="#34D399" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      `,
-      chiller: `
-        <svg viewBox="0 0 88 56" class="w-20 h-14 shrink-0 rounded-xl bg-slate-900 p-1.5 border border-slate-700" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="12" y="12" width="64" height="32" rx="6" fill="#0F2942" stroke="#38BDF8" stroke-width="1.8"/>
-          <circle cx="30" cy="28" r="8" stroke="#38BDF8" stroke-width="1.8"/>
-          <circle cx="58" cy="28" r="8" stroke="#34D399" stroke-width="1.8"/>
-          <path d="M38 28H50" stroke="#FBBF24" stroke-width="2" stroke-dasharray="2 2"/>
-        </svg>
-      `,
-      fire: `
-        <svg viewBox="0 0 88 56" class="w-20 h-14 shrink-0 rounded-xl bg-slate-900 p-1.5 border border-slate-700" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M44 10C44 10 26 26 26 37C26 46.94 34.06 54 44 54C53.94 54 62 46.94 62 37C62 26 44 10 44 10Z" transform="scale(0.82) translate(10, 4)" fill="#DC2626" fill-opacity="0.35" stroke="#F87171" stroke-width="2.2"/>
-          <circle cx="44" cy="34" r="5" fill="#FBBF24"/>
-        </svg>
-      `,
-      building: `
-        <svg viewBox="0 0 88 56" class="w-20 h-14 shrink-0 rounded-xl bg-slate-900 p-1.5 border border-slate-700" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="24" y="8" width="20" height="40" rx="3" fill="#1D4ED8" stroke="#93C5FD" stroke-width="1.8"/>
-          <rect x="48" y="18" width="18" height="30" rx="3" fill="#0F172A" stroke="#F59E0B" stroke-width="1.8"/>
-          <line x1="30" y1="16" x2="38" y2="16" stroke="#DBEAFE" stroke-width="2" stroke-linecap="round"/>
-          <line x1="30" y1="24" x2="38" y2="24" stroke="#DBEAFE" stroke-width="2" stroke-linecap="round"/>
-          <line x1="30" y1="32" x2="38" y2="32" stroke="#DBEAFE" stroke-width="2" stroke-linecap="round"/>
-          <line x1="14" y1="48" x2="74" y2="48" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      `
-    };
-
-    function getSystemDiagram(label) {
-      const s = String(label || "").toLowerCase();
-      if (s.includes("genset") || s.includes("generator") || s.includes("listrik") || s.includes("energi") || s.includes("pln")) {
-        return s.includes("trafo") || s.includes("transformator") ? SYSTEM_DIAGRAMS.trafo : SYSTEM_DIAGRAMS.genset;
-      }
-      if (s.includes("trafo") || s.includes("transformator")) return SYSTEM_DIAGRAMS.trafo;
-      if (s.includes("chiller") || s.includes("hvac") || s.includes("ac") || s.includes("vrv") || s.includes("udara")) return SYSTEM_DIAGRAMS.chiller;
-      if (s.includes("kebakaran") || s.includes("pompa") || s.includes("hidran") || s.includes("fire")) return SYSTEM_DIAGRAMS.fire;
-      return SYSTEM_DIAGRAMS.building;
-    }
+    const CACHE_KEY = "kpdjp_building_data_v3";
 
     const urlParams = new URLSearchParams(window.location.search);
     const paramGedung = (urlParams.get("gedung") || "all").toLowerCase();
@@ -478,164 +172,109 @@
     let appData = null;
     let currentBuilding = ["all", "marie", "cakti", "buddhi", "bhakti"].includes(paramGedung) ? paramGedung : "all";
     let currentTab = ["profil", "peralatan", "telepon", "kawasan"].includes(paramTab) ? paramTab : "profil";
-    let activeChip = "all";
+    let searchTimer = null;
 
     const BUILDING_META = {
       all: {
         title: "Kawasan Kompleks KPDJP",
-        subtitle: "Rekapitulasi Gedung KPDJP • Jl. Gatot Subroto Kav. 40–42, Jakarta Selatan",
+        subtitle: "Rekapitulasi 4 Gedung Utama • Jl. Gatot Subroto Kav. 40–42",
         alatFilter: null,
-        badge: "SLIDE REKAPITULASI KAWASAN",
-        floorsInfo: "Gd. Mar'ie Muhammad • Gd. Cakti • Gd. Buddhi • Gd. Bhakti",
-        strip: {
-          genset: "2.500 kVA",
-          gensetSub: "Rekap 53.550 kVA",
-          trafo: "3.150 kVA",
-          trafoSub: "Trafo Utama",
-          chiller: "675 TR",
-          chillerSub: "Pendingin Udara",
-          pln: "9.960 kVA",
-          plnSub: "Daya Kawasan",
-          lahanLabel: "Luas Lahan",
-          lahanVal: "33.228 m²",
-          lahanSub: "Kompleks KPDJP"
-        }
+        badge: "KOMPLEKS TERPADU",
+        floorsInfo: "4 Gedung • Arsitektur, MEP & Utilitas Terpusat",
+        matchKeywords: ["kawasan", "terpusat", "semua"]
       },
       marie: {
         title: "Gedung Mar'ie Muhammad",
         subtitle: "Gedung Perkantoran Utama • 27 Lantai Atas + 3 Basement",
         alatFilter: "marie",
         badge: "HIGH-RISE TOWER",
-        floorsInfo: "27 Lantai Atas + 3 Basement • Tinggi 140,01 m • Genset 2.500 kVA x2 • Chiller 675 TR x4",
-        strip: {
-          genset: "2.500 kVA x2",
-          gensetSub: "Genset Tower",
-          trafo: "3.150 kVA",
-          trafoSub: "SB-A/B/28-C",
-          chiller: "675 TR x4",
-          chillerSub: "Chiller Plant",
-          pln: "9.960 kVA",
-          plnSub: "Suplai Utama",
-          lahanLabel: "Ketinggian",
-          lahanVal: "140,01 m",
-          lahanSub: "27 Lt + 3B"
-        }
+        floorsInfo: "27 Lantai Atas + 3 Basement • Zona Low, Mid & High",
+        matchKeywords: ["marie", "mar'ie", "mm"]
       },
       cakti: {
         title: "Gedung Cakti",
         subtitle: "Perkantoran & Pelayanan • 6 Lantai",
         alatFilter: "cakti",
         badge: "PELAYANAN & KANTOR",
-        floorsInfo: "6 Lantai • Tinggi 28 m • GFA 1.262 m² • Trafo 1.250 kVA • PLN 1.370 kVA",
-        strip: {
-          genset: "Backup Kawasan",
-          gensetSub: "Cadangan Daya",
-          trafo: "1.250 kVA",
-          trafoSub: "Trafo Cakti",
-          chiller: "VRV / 6 Lt",
-          chillerSub: "Tata Udara",
-          pln: "1.370 kVA",
-          plnSub: "Daya PLN",
-          lahanLabel: "GFA / Tinggi",
-          lahanVal: "1.262 m²",
-          lahanSub: "28 m • 6 Lt"
-        }
+        floorsInfo: "6 Lantai • Operasional & Layanan Terpadu",
+        matchKeywords: ["cakti"]
       },
       buddhi: {
         title: "Gedung Buddhi",
         subtitle: "Perkantoran • 6 Lantai",
         alatFilter: "buddhi",
         badge: "GEDUNG KANTOR",
-        floorsInfo: "6 Lantai • Tinggi 28 m • GFA 1.262 m² • Trafo 1.250 kVA • PLN 3.400 kVA",
-        strip: {
-          genset: "Backup Kawasan",
-          gensetSub: "Cadangan Daya",
-          trafo: "1.250 kVA",
-          trafoSub: "Trafo Buddhi",
-          chiller: "VRV / 6 Lt",
-          chillerSub: "Tata Udara",
-          pln: "3.400 kVA",
-          plnSub: "Daya PLN",
-          lahanLabel: "GFA / Tinggi",
-          lahanVal: "1.262 m²",
-          lahanSub: "28 m • 6 Lt"
-        }
+        floorsInfo: "6 Lantai • Efisiensi Energi & Utilitas",
+        matchKeywords: ["buddhi"]
       },
       bhakti: {
         title: "Gedung Bhakti",
         subtitle: "Perkantoran • 16 Lantai",
         alatFilter: "bhakti",
         badge: "MID-HIGH RISE",
-        floorsInfo: "16 Lantai • Tinggi 71,09 m • GFA 1.038 m² • Trafo 2.000 / 1.600 kVA • PLN 5.190 kVA",
-        strip: {
-          genset: "Backup Kawasan",
-          gensetSub: "Cadangan Daya",
-          trafo: "2.000 / 1.600 kVA",
-          trafoSub: "Trafo Bhakti",
-          chiller: "Chiller / 16 Lt",
-          chillerSub: "Tata Udara",
-          pln: "5.190 kVA",
-          plnSub: "Daya PLN",
-          lahanLabel: "GFA / Tinggi",
-          lahanVal: "1.038 m²",
-          lahanSub: "71,09 m • 16 Lt"
-        }
+        floorsInfo: "16 Lantai • Sistem Proteksi & Utilitas Gedung",
+        matchKeywords: ["bhakti"]
       }
     };
 
     const TAB_VISUALS = {
       profil: {
         tag: "ARSITEKTUR & SPESIFIKASI TEKNIS",
-        desc: "Tabel perbandingan & rincian teknis bangunan, ketinggian, zonasi lantai, dan kapasitas sistem utama.",
+        desc: "Struktur bangunan, zonasi lantai, kapasitas parkir, daya listrik, trafo, genset & utilitas utama.",
         svg: `
-          <svg viewBox="0 0 180 104" class="w-40 sm:w-44 h-24 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="18" y="16" width="42" height="76" rx="6" fill="#1E3A8A" stroke="#60A5FA" stroke-width="2"/>
-            <rect x="68" y="6" width="46" height="86" rx="6" fill="#1D4ED8" stroke="#93C5FD" stroke-width="2"/>
-            <rect x="122" y="30" width="40" height="62" rx="6" fill="#0F172A" stroke="#F59E0B" stroke-width="2"/>
-            <line x1="26" y1="28" x2="52" y2="28" stroke="#BFDBFE" stroke-width="2.5" stroke-linecap="round"/>
-            <line x1="26" y1="40" x2="52" y2="40" stroke="#BFDBFE" stroke-width="2.5" stroke-linecap="round"/>
-            <line x1="78" y1="20" x2="104" y2="20" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round"/>
-            <line x1="78" y1="32" x2="104" y2="32" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round"/>
-            <circle cx="142" cy="50" r="9" fill="#F59E0B" fill-opacity="0.25" stroke="#FBBF24" stroke-width="2"/>
-            <path d="M142 45V55M137 50H147" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/>
-            <line x1="10" y1="92" x2="170" y2="92" stroke="#64748B" stroke-width="2.5" stroke-linecap="round"/>
+          <svg viewBox="0 0 180 110" class="w-40 sm:w-48 h-24 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="18" width="44" height="78" rx="6" fill="#1E3A8A" stroke="#60A5FA" stroke-width="2"/>
+            <rect x="70" y="8" width="48" height="88" rx="6" fill="#1D4ED8" stroke="#93C5FD" stroke-width="2"/>
+            <rect x="124" y="34" width="38" height="62" rx="6" fill="#0F172A" stroke="#F59E0B" stroke-width="2"/>
+            <line x1="28" y1="30" x2="56" y2="30" stroke="#BFDBFE" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="28" y1="42" x2="56" y2="42" stroke="#BFDBFE" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="28" y1="54" x2="56" y2="54" stroke="#BFDBFE" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="80" y1="22" x2="108" y2="22" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="80" y1="34" x2="108" y2="34" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="80" y1="46" x2="108" y2="46" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="80" y1="58" x2="108" y2="58" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="143" cy="52" r="9" fill="#F59E0B" fill-opacity="0.25" stroke="#FBBF24" stroke-width="2"/>
+            <path d="M143 47V57M138 52H148" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/>
+            <line x1="12" y1="96" x2="168" y2="96" stroke="#64748B" stroke-width="2.5" stroke-linecap="round"/>
           </svg>
         `
       },
       peralatan: {
-        tag: "SISTEM UTILITAS & PERALATAN UTAMA",
-        desc: "Daftar peralatan mekanikal & elektrikal beserta kapasitas, jumlah unit, ruang penempatan, dan kondisi.",
+        tag: "SISTEM UTILITAS & MEKANIKAL ELEKTRIKAL",
+        desc: "Inventaris peralatan utama: genset, trafo, chiller/AC/VRV, pompa air & kebakaran, tanki, serta lift.",
         svg: `
-          <svg viewBox="0 0 180 104" class="w-40 sm:w-44 h-24 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="58" cy="54" r="23" fill="#1E3A8A" stroke="#60A5FA" stroke-width="2.5"/>
-            <circle cx="58" cy="54" r="8" fill="#0B192C" stroke="#F59E0B" stroke-width="2.5"/>
-            <rect x="104" y="20" width="58" height="62" rx="8" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
-            <path d="M133 32L121 52H132L129 70L142 49H131L133 32Z" fill="#FBBF24"/>
+          <svg viewBox="0 0 180 110" class="w-40 sm:w-48 h-24 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="62" cy="58" r="24" fill="#1E3A8A" stroke="#60A5FA" stroke-width="2.5"/>
+            <circle cx="62" cy="58" r="9" fill="#0B192C" stroke="#F59E0B" stroke-width="2.5"/>
+            <path d="M62 28V34M62 82V88M32 58H38M86 58H92M41 37L45 41M79 75L83 79M83 37L79 41M45 75L41 79" stroke="#93C5FD" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="108" y="24" width="54" height="62" rx="8" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
+            <path d="M137 36L125 56H136L133 74L146 53H135L137 36Z" fill="#FBBF24"/>
           </svg>
         `
       },
       telepon: {
         tag: "DIREKTORI KOMUNIKASI & EKSTENSI",
-        desc: "Pencarian ekstensi intern, telepon ekstern, dan unit kerja per gedung/lantai.",
+        desc: "Akses cepat pencarian ekstensi intern, nomor telepon ekstern, dan unit layanan per lantai.",
         svg: `
-          <svg viewBox="0 0 180 104" class="w-40 sm:w-44 h-24 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="30" y="16" width="120" height="72" rx="12" fill="#0F172A" stroke="#60A5FA" stroke-width="2"/>
-            <circle cx="62" cy="52" r="14" fill="#1D4ED8" stroke="#93C5FD" stroke-width="2"/>
-            <line x1="88" y1="38" x2="132" y2="38" stroke="#E2E8F0" stroke-width="2.5" stroke-linecap="round"/>
-            <line x1="88" y1="52" x2="124" y2="52" stroke="#34D399" stroke-width="2.5" stroke-linecap="round"/>
-            <line x1="88" y1="66" x2="116" y2="66" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+          <svg viewBox="0 0 180 110" class="w-40 sm:w-48 h-24 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="34" y="18" width="112" height="74" rx="12" fill="#0F172A" stroke="#60A5FA" stroke-width="2"/>
+            <circle cx="64" cy="55" r="15" fill="#1D4ED8" stroke="#93C5FD" stroke-width="2"/>
+            <path d="M59 50C59 57 62 60 69 60L71 57L67 54L65 56C63 55 62 54 61 52L63 50L60 46L59 50Z" fill="#FBBF24"/>
+            <line x1="90" y1="40" x2="130" y2="40" stroke="#E2E8F0" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="90" y1="54" x2="122" y2="54" stroke="#34D399" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="90" y1="68" x2="114" y2="68" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
           </svg>
         `
       },
       kawasan: {
-        tag: "DATA KAWASAN, LAHAN & UTILITAS TERPUSAT",
-        desc: "Ringkasan luas lahan kawasan, daya PLN, kapasitas genset/trafo, chiller, dan pompa kebakaran.",
+        tag: "DATA KAWASAN, LAHAN & OPERASIONAL",
+        desc: "Luas lahan, RTH, GFA, suplai listrik PLN, tangki BBM, hidran/pompa kebakaran & sertifikasi.",
         svg: `
-          <svg viewBox="0 0 180 104" class="w-40 sm:w-44 h-24 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M20 84L66 22L112 84H20Z" fill="#1E3A8A" stroke="#60A5FA" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M82 84L120 34L158 84H82Z" fill="#065F46" stroke="#34D399" stroke-width="2" stroke-linejoin="round"/>
-            <circle cx="142" cy="26" r="10" fill="#F59E0B" fill-opacity="0.25" stroke="#FBBF24" stroke-width="2"/>
-            <line x1="14" y1="86" x2="166" y2="86" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round"/>
+          <svg viewBox="0 0 180 110" class="w-40 sm:w-48 h-24 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 86L68 24L114 86H22Z" fill="#1E3A8A" stroke="#60A5FA" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M84 86L122 36L160 86H84Z" fill="#065F46" stroke="#34D399" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="144" cy="28" r="11" fill="#F59E0B" fill-opacity="0.25" stroke="#FBBF24" stroke-width="2"/>
+            <line x1="16" y1="88" x2="166" y2="88" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round"/>
           </svg>
         `
       }
@@ -644,11 +283,18 @@
     window.addEventListener("DOMContentLoaded", function () {
       renderQrCards();
       renderVisualShowcase();
-      renderSystemCapacityStrip();
+      renderQuickSpecsPanel();
       updateBuildingButtons();
       updateTabButtons();
       loadData(false);
     });
+
+    function debouncedRender() {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(function () {
+        renderContent();
+      }, 140);
+    }
 
     function renderVisualShowcase() {
       const bMeta = BUILDING_META[currentBuilding];
@@ -673,97 +319,194 @@
       `;
     }
 
-    function renderSystemCapacityStrip() {
-      const meta = BUILDING_META[currentBuilding] || BUILDING_META.all;
-      const s = meta.strip;
+    function getCategoryIcon(kategori) {
+      const k = String(kategori || "").toLowerCase();
+      if (k.includes("fisik") || k.includes("arsitektur") || k.includes("lahan") || k.includes("kawasan")) {
+        return `<span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 inline-flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+        </span>`;
+      }
+      if (k.includes("listrik") || k.includes("energi") || k.includes("utilitas")) {
+        return `<span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 inline-flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </span>`;
+      }
+      if (k.includes("hvac") || k.includes("udara") || k.includes("ac") || k.includes("lingkungan") || k.includes("sertifikasi")) {
+        return `<span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 inline-flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg>
+        </span>`;
+      }
+      return `<span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 inline-flex items-center justify-center shrink-0">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+      </span>`;
+    }
 
-      // Ambil nilai terbaru dari data sheet jika tersedia, dengan fallback ke meta.strip gedung terpilih
-      const gensetFromSheet = findParam("Genset");
-      const trafoFromSheet = findParam("Transformator");
-      const chillerFromSheet = findParam("Chiller");
-      const plnFromSheet = findParam("PLN");
-      const lahanFromSheet = currentBuilding === "all"
-        ? ((appData && appData.kawasan && appData.kawasan[0] && appData.kawasan[0].isian) || s.lahanVal)
-        : (findParam("Luas Lantai") !== "-" ? findParam("Luas Lantai") : s.lahanVal);
+    function findParam(keyword) {
+      if (!appData || !Array.isArray(appData.profil)) return "-";
+      const item = appData.profil.find(function (p) {
+        return String(p.parameter || "").toLowerCase().includes(keyword.toLowerCase());
+      });
+      if (!item) return "-";
+      return currentBuilding === "all" ? (item.rekap || "-") : (item[currentBuilding] || "-");
+    }
 
-      const gensetVal = (gensetFromSheet && gensetFromSheet !== "-") ? gensetFromSheet : s.genset;
-      const trafoVal = (trafoFromSheet && trafoFromSheet !== "-") ? trafoFromSheet : s.trafo;
-      const chillerVal = (chillerFromSheet && chillerFromSheet !== "-") ? chillerFromSheet : s.chiller;
-      const plnVal = (plnFromSheet && plnFromSheet !== "-") ? plnFromSheet : s.pln;
-      const lahanVal = lahanFromSheet || s.lahanVal;
+    function findKawasan(keyword) {
+      if (!appData || !Array.isArray(appData.kawasan)) return "-";
+      const item = appData.kawasan.find(function (k) {
+        return String(k.parameter || "").toLowerCase().includes(keyword.toLowerCase());
+      });
+      return item ? (item.isian || "-") : "-";
+    }
+
+    function matchesBuildingEquipment(lokasiGedung) {
+      const loc = String(lokasiGedung || "").toLowerCase();
+      if (currentBuilding === "all") return true;
+      const keywords = BUILDING_META[currentBuilding].matchKeywords || [currentBuilding];
+      return keywords.some(function (kw) { return loc.includes(kw); });
+    }
+
+    function formatEquipSummary(list) {
+      if (!list || list.length === 0) return "Belum tercatat di sheet";
+      return list.slice(0, 3).map(function (it) {
+        const cap = it.kapasitas && it.kapasitas !== "-" ? it.kapasitas : "";
+        const qty = it.jumlah && it.jumlah !== "-" ? ` (${it.jumlah} unit)` : "";
+        const merk = it.merk && it.merk !== "-" ? ` • ${it.merk}` : "";
+        return `${it.nama}${cap ? " " + cap : ""}${qty}${merk}`;
+      }).join(" | ");
+    }
+
+    function renderQuickSpecsPanel() {
+      const panel = document.getElementById("quick-specs-panel");
+      if (!panel) return;
+
+      const meta = BUILDING_META[currentBuilding];
+      const ltAtas = findParam("Jumlah Lantai Atas");
+      const ltBase = findParam("Jumlah Lantai Basement");
+      const tinggi = findParam("Ketinggian Gedung");
+      const gfa = findParam("Gross Floor Area") !== "-" ? findParam("Gross Floor Area") : findKawasan("Gross Floor Area");
+      const dayaPln = findParam("Daya Listrik") !== "-" ? findParam("Daya Listrik") : findKawasan("Daya Listrik PLN");
+
+      const eqAll = (appData && Array.isArray(appData.peralatan))
+        ? appData.peralatan.filter(function (a) { return matchesBuildingEquipment(a.lokasiGedung); })
+        : [];
+
+      const gensets = eqAll.filter(function (a) { return /genset/i.test(a.nama + " " + a.sistem); });
+      const trafos = eqAll.filter(function (a) { return /trafo|transformator/i.test(a.nama + " " + a.sistem); });
+      const acs = eqAll.filter(function (a) { return /chiller|vrv|ahu|tata udara|cooling tower/i.test(a.nama + " " + a.sistem); });
+      const groundTanks = eqAll.filter(function (a) { return /ground tank|gwt/i.test(a.nama); });
+      const roofTanks = eqAll.filter(function (a) { return /roof tank|rwt/i.test(a.nama); });
+      const lifts = eqAll.filter(function (a) { return /lift|eskalator|transportasi vertikal/i.test(a.nama + " " + a.sistem); });
+      const fires = eqAll.filter(function (a) { return /jockey|electric pump|diesel pump|fire alarm|kebakaran/i.test(a.nama + " " + a.sistem); });
+
+      const lantaiText = currentBuilding === "all"
+        ? `${ltAtas} (Base: ${ltBase})`
+        : `${ltAtas} Lt Atas${ltBase && ltBase !== "-" ? " + " + ltBase + " Lt Base" : ""}`;
+
+      const plnText = dayaPln !== "-" ? (String(dayaPln).includes("kVA") ? dayaPln : `${dayaPln} kVA`) : "-";
+      const tinggiText = tinggi !== "-" ? (String(tinggi).includes("m") ? tinggi : `${tinggi} m`) : "-";
 
       const items = [
         {
-          title: "Genset Utama",
-          cap: gensetVal,
-          sub: s.gensetSub,
-          diagram: SYSTEM_DIAGRAMS.genset,
-          badge: "bg-amber-100 text-amber-800",
-          filterTerm: "genset"
+          label: "Jumlah Lantai",
+          value: lantaiText,
+          sub: tinggiText !== "-" ? `Tinggi: ${tinggiText}` : "Struktur Bangunan",
+          badge: "LANTAI",
+          color: "bg-blue-50 text-blue-700 border-blue-200",
+          onClick: "switchTab('profil')"
         },
         {
-          title: "Transformator",
-          cap: trafoVal,
-          sub: s.trafoSub,
-          diagram: SYSTEM_DIAGRAMS.trafo,
-          badge: "bg-blue-100 text-blue-800",
-          filterTerm: "trafo"
+          label: "Listrik PLN",
+          value: plnText,
+          sub: gfa !== "-" ? `GFA: ${gfa}` : "Suplai Daya Utama",
+          badge: "PLN",
+          color: "bg-amber-50 text-amber-800 border-amber-200",
+          onClick: "filterQuickSearch('PLN')"
         },
         {
-          title: "Chiller / HVAC",
-          cap: chillerVal,
-          sub: s.chillerSub,
-          diagram: SYSTEM_DIAGRAMS.chiller,
-          badge: "bg-sky-100 text-sky-800",
-          filterTerm: "chiller"
+          label: "Transformator",
+          value: trafos.length > 0 ? `${trafos[0].kapasitas} (${trafos.reduce((s, x) => s + (parseInt(x.jumlah, 10) || 1), 0)} unit)` : "-",
+          sub: trafos.length > 0 ? `${trafos[0].merk} • ${trafos[0].ruang}` : "Cek tab Utilitas",
+          badge: "TRAFO",
+          color: "bg-indigo-50 text-indigo-700 border-indigo-200",
+          onClick: "filterQuickSearch('Trafo')"
         },
         {
-          title: "Daya PLN",
-          cap: plnVal,
-          sub: s.plnSub,
-          diagram: SYSTEM_DIAGRAMS.genset,
-          badge: "bg-emerald-100 text-emerald-800",
-          filterTerm: "pln"
+          label: "Genset",
+          value: gensets.length > 0 ? `${gensets[0].kapasitas} (${gensets.reduce((s, x) => s + (parseInt(x.jumlah, 10) || 1), 0)} unit)` : "-",
+          sub: gensets.length > 0 ? `${gensets[0].merk} • ${gensets[0].ruang}` : "Cek tab Utilitas",
+          badge: "GENSET",
+          color: "bg-orange-50 text-orange-800 border-orange-200",
+          onClick: "filterQuickSearch('Genset')"
         },
         {
-          title: s.lahanLabel,
-          cap: lahanVal,
-          sub: s.lahanSub,
-          diagram: SYSTEM_DIAGRAMS.building,
-          badge: "bg-indigo-100 text-indigo-800",
-          filterTerm: ""
+          label: "AC / Chiller / VRV",
+          value: acs.length > 0 ? `${acs.length} jenis unit` : "-",
+          sub: formatEquipSummary(acs),
+          badge: "HVAC",
+          color: "bg-cyan-50 text-cyan-800 border-cyan-200",
+          onClick: "filterQuickSearch('Chiller')"
+        },
+        {
+          label: "Ground Tank",
+          value: groundTanks.length > 0 ? `${groundTanks[0].kapasitas}` : "-",
+          sub: groundTanks.length > 0 ? `${groundTanks[0].jumlah} unit • ${groundTanks[0].ruang}` : "Tangki Bawah Tanah",
+          badge: "GWT",
+          color: "bg-emerald-50 text-emerald-800 border-emerald-200",
+          onClick: "filterQuickSearch('Ground Tank')"
+        },
+        {
+          label: "Roof Tank",
+          value: roofTanks.length > 0 ? `${roofTanks[0].kapasitas}` : "-",
+          sub: roofTanks.length > 0 ? `${roofTanks[0].jumlah} unit • ${roofTanks[0].ruang}` : "Tangki Atap Gedung",
+          badge: "RWT",
+          color: "bg-teal-50 text-teal-800 border-teal-200",
+          onClick: "filterQuickSearch('Roof Tank')"
+        },
+        {
+          label: "Lift & Proteksi Fire",
+          value: `${lifts.length} Lift/Esk • ${fires.length} Fire`,
+          sub: lifts.length > 0 ? `${lifts[0].merk} (${lifts[0].kapasitas})` : (fires.length > 0 ? fires[0].nama : "Utilitas Gedung"),
+          badge: "MEP",
+          color: "bg-rose-50 text-rose-800 border-rose-200",
+          onClick: "switchTab('peralatan')"
         }
       ];
 
-      document.getElementById("system-capacity-strip").innerHTML = items.map(function (it) {
-        return `
-          <div onclick="quickFilterBySystem('${it.filterTerm}', '${it.title}')"
-            title="Klik untuk memfilter data ${it.title} (${meta.title})"
-            class="slide-card p-3 rounded-2xl border border-slate-200/90 shadow-sm hover:border-blue-400 hover:shadow transition cursor-pointer flex flex-col justify-between gap-2">
-            <div class="flex items-center justify-between gap-1.5">
-              ${it.diagram}
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${it.badge} text-center leading-tight">${it.sub}</span>
-            </div>
-            <div>
-              <div class="text-[11px] font-semibold text-slate-500">${it.title}</div>
-              <div class="text-xs sm:text-sm font-extrabold text-slate-900 leading-snug mt-0.5">${it.cap}</div>
-            </div>
+      panel.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-100">
+              RINGKASAN TEKNIS PER GEDUNG
+            </span>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mt-1">
+              Spesifikasi Kunci &mdash; ${meta.title}
+            </h3>
           </div>
-        `;
-      }).join("");
+          <span class="text-[11px] text-slate-400 font-medium">Klik kartu untuk melihat detail</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          ${items.map(function (it) {
+            return `
+              <button type="button" onclick="${it.onClick}" class="text-left p-3 rounded-2xl border border-slate-200/80 hover:border-blue-300 bg-slate-50/50 hover:bg-white transition cursor-pointer flex flex-col justify-between gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-bold text-slate-500">${it.label}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[9px] font-extrabold border ${it.color}">${it.badge}</span>
+                </div>
+                <div class="text-xs sm:text-sm font-extrabold text-slate-900 leading-snug">${it.value}</div>
+                <div class="text-[10px] text-slate-500 line-clamp-2 leading-relaxed">${it.sub}</div>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `;
     }
 
-    function quickFilterBySystem(term, label) {
-      document.getElementById("search-input").value = term || "";
+    function filterQuickSearch(keyword) {
+      switchTab("peralatan");
+      const input = document.getElementById("search-input");
+      input.value = keyword;
       renderContent();
-      showToast(term ? "Filter aktif: " + label : "Menampilkan semua data " + label);
-    }
-
-    function quickFilterBySystem(term) {
-      const cleanTerm = term.split("/")[0].trim().toLowerCase();
-      document.getElementById("search-input").value = cleanTerm;
-      renderContent();
-      showToast("Menampilkan data: " + term);
+      input.scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
     function toggleQrView(forceState) {
@@ -782,11 +525,9 @@
     function renderQrCards() {
       const grid = document.getElementById("qr-grid");
       if (!grid || grid.children.length > 0) return;
-      const origin = (window.location.origin && window.location.origin !== "null")
-        ? window.location.origin
-        : "https://profilgedungkpdjp-sage.vercel.app";
+      const origin = window.location.origin;
       const targets = [
-        { id: "all", path: "/", title: "KAWASAN KPDJP", desc: "Profil Lengkap Gedung & Direktori Telepon" },
+        { id: "all", path: "/", title: "KAWASAN KPDJP", desc: "Profil Lengkap Semua Gedung & Direktori Telepon" },
         { id: "marie", path: "/?gedung=marie", title: "GD. MAR'IE MUHAMMAD", desc: "Spesifikasi, Peralatan Utama & No. Telepon Gedung" },
         { id: "cakti", path: "/?gedung=cakti", title: "GEDUNG CAKTI", desc: "Spesifikasi, Peralatan Utama & No. Telepon Gedung" },
         { id: "buddhi", path: "/?gedung=buddhi", title: "GEDUNG BUDDHI", desc: "Spesifikasi, Peralatan Utama & No. Telepon Gedung" },
@@ -818,42 +559,29 @@
     }
 
     async function loadData(skipCache) {
+      if (!APPS_SCRIPT_API_URL || APPS_SCRIPT_API_URL.includes("GANTI_DENGAN_URL")) {
+        showError("URL Web App Google Apps Script belum diisi di index.html.");
+        return;
+      }
       if (!skipCache) {
         try {
           const cached = localStorage.getItem(CACHE_KEY);
           if (cached) {
             const parsed = JSON.parse(cached);
-            if (parsed && parsed.data) applyData(parsed.data, true, false);
+            if (parsed && parsed.data) applyData(parsed.data, true);
           }
         } catch (e) {}
       }
-
-      if (!appData) {
-        applyData(DEMO_FALLBACK_DATA, false, true);
-      }
-
       try {
         document.getElementById("refresh-icon").classList.add("animate-spin");
-        const res = await fetch(APPS_SCRIPT_API_URL);
+        const endpoint = skipCache ? `${APPS_SCRIPT_API_URL}?refresh=1` : APPS_SCRIPT_API_URL;
+        const res = await fetch(endpoint);
         if (!res.ok) throw new Error("HTTP " + res.status);
         const json = await res.json();
-        if (json && (Array.isArray(json.profil) || Array.isArray(json.peralatan) || Array.isArray(json.kawasan))) {
-          const merged = {
-            status: json.status || "ok",
-            lastUpdated: json.lastUpdated || DEMO_FALLBACK_DATA.lastUpdated,
-            warnings: Array.isArray(json.warnings) && json.warnings.length > 0 ? json.warnings : DEMO_FALLBACK_DATA.warnings,
-            profil: (Array.isArray(json.profil) && json.profil.length > 0) ? json.profil : DEMO_FALLBACK_DATA.profil,
-            peralatan: (Array.isArray(json.peralatan) && json.peralatan.length > 0) ? json.peralatan : DEMO_FALLBACK_DATA.peralatan,
-            kawasan: (Array.isArray(json.kawasan) && json.kawasan.length > 0) ? json.kawasan : DEMO_FALLBACK_DATA.kawasan,
-            telepon: Array.isArray(json.telepon) ? json.telepon : []
-          };
-          localStorage.setItem(CACHE_KEY, JSON.stringify({ timestamp: Date.now(), data: merged }));
-          applyData(merged, false, false);
-        }
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ timestamp: Date.now(), data: json }));
+        applyData(json, false);
       } catch (err) {
-        if (!appData) {
-          applyData(DEMO_FALLBACK_DATA, false, true);
-        }
+        if (!appData) showError("Gagal mengambil data dari Google Sheets: " + err.message);
       } finally {
         document.getElementById("refresh-icon").classList.remove("animate-spin");
       }
@@ -861,38 +589,36 @@
 
     function forceRefresh() {
       loadData(true);
-      showToast("Menyinkronkan data dari Google Sheets...");
+      showToast("Memperbarui data segar dari Google Sheets...");
     }
 
-    function applyData(data, fromCache, isDemo) {
+    function applyData(data, fromCache) {
       appData = data;
-      const prefix = isDemo ? "Demo • " : (fromCache ? "Cache • " : "Live Sheets • ");
-      document.getElementById("sync-badge").innerText = prefix + (data.lastUpdated || "");
+      document.getElementById("sync-badge").innerText = (fromCache ? "Cache • " : "Live • ") + (data.lastUpdated || "");
       if (data.warnings && data.warnings.length > 0) {
         const wb = document.getElementById("warning-box");
         wb.classList.remove("hidden");
-        wb.innerText = "Catatan: " + data.warnings.join(" | ");
-      } else {
-        document.getElementById("warning-box").classList.add("hidden");
+        wb.innerText = "Catatan sinkronisasi: " + data.warnings.join(" | ");
       }
       document.getElementById("loader").classList.add("hidden");
       document.getElementById("content-area").classList.remove("hidden");
       populateFloorDropdown();
-      renderFilterChips();
       renderAll();
+    }
+
+    function showError(msg) {
+      document.getElementById("loader").classList.remove("hidden");
+      document.getElementById("loader").innerHTML = `<div class="bg-red-50 border border-red-200 text-red-700 p-5 rounded-2xl text-sm font-medium">${msg}</div>`;
     }
 
     function selectBuilding(id) {
       currentBuilding = id;
       updateBuildingButtons();
       renderVisualShowcase();
-      renderSystemCapacityStrip();
-      try {
-        const newUrl = new URL(window.location);
-        if (id === "all") newUrl.searchParams.delete("gedung");
-        else newUrl.searchParams.set("gedung", id);
-        window.history.replaceState({}, "", newUrl);
-      } catch (e) {}
+      const newUrl = new URL(window.location);
+      if (id === "all") newUrl.searchParams.delete("gedung");
+      else newUrl.searchParams.set("gedung", id);
+      window.history.replaceState({}, "", newUrl);
       if (appData) {
         populateFloorDropdown();
         renderAll();
@@ -901,49 +627,16 @@
 
     function switchTab(tab) {
       currentTab = tab;
-      activeChip = "all";
       updateTabButtons();
       renderVisualShowcase();
-      renderFilterChips();
-      try {
-        const newUrl = new URL(window.location);
-        if (tab === "profil") newUrl.searchParams.delete("tab");
-        else newUrl.searchParams.set("tab", tab);
-        window.history.replaceState({}, "", newUrl);
-      } catch (e) {}
+      const newUrl = new URL(window.location);
+      if (tab === "profil") newUrl.searchParams.delete("tab");
+      else newUrl.searchParams.set("tab", tab);
+      window.history.replaceState({}, "", newUrl);
       const floorSelect = document.getElementById("floor-filter");
       if (tab === "telepon") floorSelect.classList.remove("hidden");
       else floorSelect.classList.add("hidden");
       if (appData) renderContent();
-    }
-
-    function renderFilterChips() {
-      const chipContainer = document.getElementById("filter-chips");
-      if (!appData) return;
-      let options = ["all"];
-      if (currentTab === "profil") {
-        options = ["all"].concat(Array.from(new Set((appData.profil || []).map(function (i) { return i.kategori; }).filter(Boolean))));
-      } else if (currentTab === "peralatan") {
-        options = ["all"].concat(Array.from(new Set((appData.peralatan || []).map(function (i) { return i.sistem; }).filter(Boolean))));
-      } else if (currentTab === "kawasan") {
-        options = ["all"].concat(Array.from(new Set((appData.kawasan || []).map(function (i) { return i.kategori; }).filter(Boolean))));
-      }
-      chipContainer.innerHTML = options.map(function (opt) {
-        const label = opt === "all" ? "Semua Kategori" : opt;
-        const active = activeChip === opt;
-        return `<button onclick="selectChip('${opt.replace(/'/g, "\\'")}')"
-          class="px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition cursor-pointer ${
-            active
-              ? "bg-djp-navy text-white shadow-sm"
-              : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-          }">${label}</button>`;
-      }).join("");
-    }
-
-    function selectChip(val) {
-      activeChip = val;
-      renderFilterChips();
-      renderContent();
     }
 
     function updateBuildingButtons() {
@@ -980,41 +673,9 @@
         floors.map(function (f) { return `<option value="${f}">${f}</option>`; }).join("");
     }
 
-    function findParam(keyword) {
-      const item = (appData.profil || []).find(function (p) {
-        return p.parameter.toLowerCase().includes(keyword.toLowerCase());
-      });
-      if (!item) return "-";
-      return currentBuilding === "all" ? item.rekap : (item[currentBuilding] || "-");
-    }
-
     function renderAll() {
-      renderSystemCapacityStrip();
-      renderHighlights();
+      renderQuickSpecsPanel();
       renderContent();
-    }
-
-    function renderHighlights() {
-      const lantaiAtas = findParam("Jumlah Lantai Atas");
-      const basement = findParam("Jumlah Lantai Basement");
-      const tinggi = findParam("Ketinggian Gedung");
-      const cards = [
-        { label: "Peruntukan", val: findParam("Fungsi / Peruntukan"), accent: "border-l-blue-600 text-slate-900", icon: "🏢" },
-        { label: "Lantai Atas", val: currentBuilding === "all" ? lantaiAtas : `${lantaiAtas} Lantai`, accent: "border-l-indigo-600 text-slate-900", icon: "📐" },
-        { label: "Basement", val: (currentBuilding === "all" || basement === "-") ? basement : `${basement} Lantai`, accent: "border-l-slate-600 text-slate-900", icon: "🅿️" },
-        { label: "Ketinggian", val: (currentBuilding === "all" || tinggi === "-") ? tinggi : `${tinggi} m`, accent: "border-l-amber-500 text-slate-900", icon: "📏" }
-      ];
-      document.getElementById("highlights-grid").innerHTML = cards.map(function (c) {
-        return `
-          <div class="bg-white p-3.5 sm:p-4 rounded-2xl shadow-sm border border-slate-200/80 border-l-4 ${c.accent}">
-            <div class="flex items-center justify-between gap-1">
-              <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">${c.label}</span>
-              <span class="text-sm">${c.icon}</span>
-            </div>
-            <div class="text-sm sm:text-base font-extrabold mt-1 truncate" title="${c.val}">${c.val}</div>
-          </div>
-        `;
-      }).join("");
     }
 
     function renderContent() {
@@ -1024,340 +685,166 @@
 
       if (currentTab === "profil") {
         const filtered = (appData.profil || []).filter(function (item) {
-          const matchChip = activeChip === "all" || item.kategori === activeChip;
-          const matchQ = !q ||
-            item.parameter.toLowerCase().includes(q) ||
-            item.kategori.toLowerCase().includes(q) ||
-            String(item.marie || "").toLowerCase().includes(q) ||
-            String(item.cakti || "").toLowerCase().includes(q) ||
-            String(item.buddhi || "").toLowerCase().includes(q) ||
-            String(item.bhakti || "").toLowerCase().includes(q) ||
-            String(item.rekap || "").toLowerCase().includes(q);
-          return matchChip && matchQ;
+          return item.parameter.toLowerCase().includes(q) || item.kategori.toLowerCase().includes(q) || String(item[currentBuilding] || "").toLowerCase().includes(q);
         });
-
         const grouped = {};
         filtered.forEach(function (item) {
           const cat = item.kategori || "Umum";
           if (!grouped[cat]) grouped[cat] = [];
           grouped[cat].push(item);
         });
-
         let html = "";
         Object.keys(grouped).forEach(function (kategori) {
           const items = grouped[kategori];
-          if (currentBuilding === "all") {
-            html += `
-              <div class="bg-white rounded-3xl shadow-sm border border-slate-200/90 overflow-hidden">
-                <div class="bg-gradient-to-r from-slate-900 to-slate-800 text-white px-5 py-3.5 flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-3">
-                    ${getSystemDiagram(kategori)}
-                    <div>
-                      <div class="text-[10px] font-bold uppercase tracking-widest text-amber-300">Slide Spesifikasi</div>
-                      <h2 class="text-sm font-extrabold uppercase tracking-wide">${kategori}</h2>
-                    </div>
-                  </div>
-                  <span class="px-2.5 py-1 rounded-full bg-white/10 text-[11px] font-semibold text-slate-200">${items.length} parameter</span>
+          html += `
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+              <div class="bg-slate-50/90 px-4 py-3 border-b border-slate-200/80 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  ${getCategoryIcon(kategori)}
+                  <h2 class="text-xs font-extrabold uppercase tracking-wider text-djp-navy">${kategori}</h2>
                 </div>
-                <div class="overflow-x-auto">
-                  <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                    <thead>
-                      <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
-                        <th class="py-3 px-4">Parameter / Sistem</th>
-                        <th class="py-3 px-3 bg-blue-50/70 text-blue-900">Gd. Mar'ie</th>
-                        <th class="py-3 px-3">Gd. Cakti</th>
-                        <th class="py-3 px-3">Gd. Buddhi</th>
-                        <th class="py-3 px-3">Gd. Bhakti</th>
-                        <th class="py-3 px-4 text-right">Rekap / Acuan</th>
-                      </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100">
-                      ${items.map(function (item) {
-                        return `
-                          <tr class="hover:bg-blue-50/30 transition">
-                            <td class="py-3.5 px-4 font-bold text-slate-800">
-                              <div class="flex items-center gap-2.5">
-                                ${getSystemDiagram(item.parameter)}
-                                <div>
-                                  <div>${item.parameter}</div>
-                                  ${item.keterangan ? `<div class="text-[11px] font-normal text-slate-400 mt-0.5">${item.keterangan}</div>` : ""}
-                                </div>
-                              </div>
-                            </td>
-                            <td class="py-3.5 px-3 font-extrabold text-blue-900 bg-blue-50/30">${item.marie}</td>
-                            <td class="py-3.5 px-3 font-semibold text-slate-700">${item.cakti}</td>
-                            <td class="py-3.5 px-3 font-semibold text-slate-700">${item.buddhi}</td>
-                            <td class="py-3.5 px-3 font-semibold text-slate-700">${item.bhakti}</td>
-                            <td class="py-3.5 px-4 text-right">
-                              <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-extrabold bg-amber-50 text-amber-900 border border-amber-200">${item.rekap}</span>
-                            </td>
-                          </tr>
-                        `;
-                      }).join("")}
-                    </tbody>
-                  </table>
-                </div>
+                <span class="text-[11px] font-semibold text-slate-400">${items.length} parameter</span>
               </div>
-            `;
-          } else {
-            const bMeta = BUILDING_META[currentBuilding];
-            html += `
-              <div class="bg-white rounded-3xl shadow-sm border border-slate-200/90 overflow-hidden">
-                <div class="bg-gradient-to-r from-slate-900 to-slate-800 text-white px-5 py-3.5 flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-3">
-                    ${getSystemDiagram(kategori)}
-                    <div>
-                      <div class="text-[10px] font-bold uppercase tracking-widest text-amber-300">${bMeta.title}</div>
-                      <h2 class="text-sm font-extrabold uppercase tracking-wide">${kategori}</h2>
+              <div class="divide-y divide-slate-100">
+                ${items.map(function (item) {
+                  if (currentBuilding === "all") {
+                    return `
+                      <div class="p-4 hover:bg-slate-50/50 transition">
+                        <div class="text-xs sm:text-sm font-bold text-slate-800 mb-2.5">${item.parameter}</div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                          <div class="bg-blue-50/70 border border-blue-100 p-2.5 rounded-xl"><span class="text-[10px] font-semibold text-blue-700 block">Mar'ie Muhammad</span><span class="font-extrabold text-slate-900">${item.marie}</span></div>
+                          <div class="bg-slate-50 border border-slate-100 p-2.5 rounded-xl"><span class="text-[10px] font-semibold text-slate-500 block">Gd. Cakti</span><span class="font-bold text-slate-800">${item.cakti}</span></div>
+                          <div class="bg-slate-50 border border-slate-100 p-2.5 rounded-xl"><span class="text-[10px] font-semibold text-slate-500 block">Gd. Buddhi</span><span class="font-bold text-slate-800">${item.buddhi}</span></div>
+                          <div class="bg-slate-50 border border-slate-100 p-2.5 rounded-xl"><span class="text-[10px] font-semibold text-slate-500 block">Gd. Bhakti</span><span class="font-bold text-slate-800">${item.bhakti}</span></div>
+                        </div>
+                      </div>
+                    `;
+                  }
+                  const val = item[currentBuilding];
+                  return `
+                    <div class="px-4 py-3.5 flex items-center justify-between gap-4 hover:bg-slate-50/50 transition">
+                      <div>
+                        <div class="text-xs sm:text-sm font-semibold text-slate-700">${item.parameter}</div>
+                        ${item.keterangan ? `<div class="text-[11px] text-slate-400 mt-0.5">${item.keterangan}</div>` : ""}
+                      </div>
+                      <div class="text-xs sm:text-sm font-extrabold text-djp-navy text-right shrink-0 bg-slate-100/80 px-3 py-1.5 rounded-xl">${val}</div>
                     </div>
-                  </div>
-                  <span class="px-2.5 py-1 rounded-full bg-white/10 text-[11px] font-semibold text-slate-200">${items.length} parameter</span>
-                </div>
-                <div class="overflow-x-auto">
-                  <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                    <thead>
-                      <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
-                        <th class="py-3 px-4">Parameter</th>
-                        <th class="py-3 px-4">Keterangan</th>
-                        <th class="py-3 px-4 text-right">Nilai / Kapasitas</th>
-                      </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100">
-                      ${items.map(function (item) {
-                        const val = item[currentBuilding] || "-";
-                        return `
-                          <tr class="hover:bg-slate-50/70 transition">
-                            <td class="py-3.5 px-4 font-bold text-slate-800">
-                              <div class="flex items-center gap-2.5">
-                                ${getSystemDiagram(item.parameter)}
-                                <span>${item.parameter}</span>
-                              </div>
-                            </td>
-                            <td class="py-3.5 px-4 text-xs text-slate-500">${item.keterangan || "-"}</td>
-                            <td class="py-3.5 px-4 text-right">
-                              <span class="inline-block px-3 py-1 rounded-xl text-xs font-extrabold bg-blue-50 text-blue-900 border border-blue-200">${val}</span>
-                            </td>
-                          </tr>
-                        `;
-                      }).join("")}
-                    </tbody>
-                  </table>
-                </div>
+                  `;
+                }).join("")}
               </div>
-            `;
-          }
+            </div>
+          `;
         });
         container.innerHTML = html || emptyState();
       } else if (currentTab === "peralatan") {
-        const filterKey = BUILDING_META[currentBuilding].alatFilter;
         const filtered = (appData.peralatan || []).filter(function (item) {
-          const matchBld = !filterKey ||
-            item.lokasiGedung.toLowerCase().includes(filterKey) ||
-            item.lokasiGedung.toLowerCase().includes("kawasan");
-          const matchChip = activeChip === "all" || item.sistem === activeChip;
+          const matchBld = currentBuilding === "all" || matchesBuildingEquipment(item.lokasiGedung);
           const matchQ = !q ||
             item.nama.toLowerCase().includes(q) ||
             item.merk.toLowerCase().includes(q) ||
             item.sistem.toLowerCase().includes(q) ||
             item.kapasitas.toLowerCase().includes(q) ||
             item.ruang.toLowerCase().includes(q);
-          return matchBld && matchChip && matchQ;
+          return matchBld && matchQ;
         });
-
-        if (filtered.length === 0) {
-          container.innerHTML = emptyState();
-          return;
-        }
-
-        const cardsHtml = `
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-            ${filtered.map(function (item) {
-              return `
-                <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/90 hover:border-blue-300 transition flex flex-col justify-between gap-3">
-                  <div class="flex items-start justify-between gap-3">
-                    <div class="flex items-start gap-3">
-                      ${getSystemDiagram(item.sistem + " " + item.nama)}
-                      <div>
-                        <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-100 mb-1">${item.sistem}</span>
-                        <h3 class="text-sm font-extrabold text-slate-900 leading-snug">${item.nama}</h3>
-                        <p class="text-xs text-slate-500 mt-0.5">${item.merk}</p>
-                      </div>
-                    </div>
-                    <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">${item.kondisi}</span>
-                  </div>
-                  <div class="grid grid-cols-3 gap-2 pt-2.5 border-t border-slate-100 text-xs">
-                    <div class="bg-amber-50/70 border border-amber-100 p-2 rounded-xl">
-                      <span class="text-[10px] text-amber-800/80 block font-semibold">Kapasitas</span>
-                      <span class="font-extrabold text-amber-950">${item.kapasitas}</span>
-                    </div>
-                    <div class="bg-slate-50 p-2 rounded-xl">
-                      <span class="text-[10px] text-slate-400 block">Jumlah</span>
-                      <span class="font-bold text-slate-800">${item.jumlah}</span>
-                    </div>
-                    <div class="bg-slate-50 p-2 rounded-xl">
-                      <span class="text-[10px] text-slate-400 block">Lokasi</span>
-                      <span class="font-bold text-slate-800 truncate block" title="${item.lokasiGedung} • ${item.ruang}">${item.lokasiGedung}</span>
-                    </div>
+        container.innerHTML = filtered.map(function (item) {
+          return `
+            <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200/80 hover:border-blue-300 transition">
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <div class="flex items-start gap-3">
+                  ${getCategoryIcon(item.sistem)}
+                  <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-lg text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-100 mb-1">${item.sistem}</span>
+                    <h3 class="text-sm sm:text-base font-extrabold text-slate-900">${item.nama}</h3>
+                    <p class="text-xs font-medium text-slate-500 mt-0.5">${item.merk}</p>
                   </div>
                 </div>
-              `;
-            }).join("")}
-          </div>
-        `;
-
-        const tableHtml = `
-          <div class="bg-white rounded-3xl shadow-sm border border-slate-200/90 overflow-hidden">
-            <div class="bg-slate-900 text-white px-5 py-3 flex items-center justify-between">
-              <span class="text-xs font-extrabold uppercase tracking-wider">Tabel Rekapitulasi Utilitas &amp; Kapasitas</span>
-              <span class="text-[11px] text-amber-300 font-semibold">${filtered.length} item</span>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">${item.kondisi}</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-3 border-t border-slate-100 text-xs">
+                <div class="bg-slate-50 p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block">Kapasitas</span><span class="font-bold text-slate-800">${item.kapasitas}</span></div>
+                <div class="bg-slate-50 p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block">Jumlah</span><span class="font-bold text-slate-800">${item.jumlah} Unit</span></div>
+                <div class="bg-slate-50 p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block">Penempatan</span><span class="font-bold text-slate-800">${item.lokasiGedung} &bull; ${item.ruang}</span></div>
+              </div>
             </div>
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                <thead>
-                  <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
-                    <th class="py-3 px-4">Sistem &amp; Peralatan</th>
-                    <th class="py-3 px-3">Kapasitas</th>
-                    <th class="py-3 px-3">Jumlah</th>
-                    <th class="py-3 px-3">Gedung &amp; Ruang</th>
-                    <th class="py-3 px-4 text-right">Status</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                  ${filtered.map(function (item) {
-                    return `
-                      <tr class="hover:bg-slate-50/70 transition">
-                        <td class="py-3 px-4">
-                          <div class="font-bold text-slate-900">${item.nama}</div>
-                          <div class="text-[11px] text-slate-500">${item.sistem} &bull; ${item.merk}</div>
-                        </td>
-                        <td class="py-3 px-3 font-extrabold text-blue-900">${item.kapasitas}</td>
-                        <td class="py-3 px-3 font-semibold text-slate-700">${item.jumlah}</td>
-                        <td class="py-3 px-3 text-xs text-slate-600">${item.lokasiGedung} &mdash; ${item.ruang}</td>
-                        <td class="py-3 px-4 text-right">
-                          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">${item.kondisi}</span>
-                        </td>
-                      </tr>
-                    `;
-                  }).join("")}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        `;
-
-        container.innerHTML = cardsHtml + tableHtml;
+          `;
+        }).join("") || emptyState();
       } else if (currentTab === "telepon") {
         const filtered = (appData.telepon || []).filter(function (item) {
           const matchBld = currentBuilding === "all" || item.gedung === currentBuilding;
           const matchFloor = selectedFloor === "all" || item.lantai === selectedFloor;
-          const matchQ = !q ||
-            String(item.uraian || "").toLowerCase().includes(q) ||
-            String(item.unit || "").toLowerCase().includes(q) ||
-            String(item.lantai || "").toLowerCase().includes(q) ||
-            String(item.intern || "").toLowerCase().includes(q) ||
-            String(item.ekstern || "").toLowerCase().includes(q);
+          const matchQ = !q || item.uraian.toLowerCase().includes(q) || item.unit.toLowerCase().includes(q) || item.lantai.toLowerCase().includes(q) || item.intern.toLowerCase().includes(q) || item.ekstern.toLowerCase().includes(q);
           return matchBld && matchFloor && matchQ;
         });
-
-        if (filtered.length === 0) {
-          container.innerHTML = emptyState("Data telepon dikosongkan sementara karena terhubung ke akun email terpisah.");
-          return;
-        }
-
-        container.innerHTML = `
-          <div class="bg-white rounded-3xl shadow-sm border border-slate-200/90 overflow-hidden">
-            <div class="bg-slate-900 text-white px-5 py-3 flex items-center justify-between">
-              <span class="text-xs font-extrabold uppercase tracking-wider">Direktori Telepon &amp; Ekstensi</span>
-              <span class="text-[11px] text-amber-300 font-semibold">${filtered.length} kontak</span>
+        const grouped = {};
+        filtered.forEach(function (item) {
+          const key = `${item.gedungLabel} • ${item.lantai} — ${item.unit}`;
+          if (!grouped[key]) grouped[key] = [];
+          grouped[key].push(item);
+        });
+        let html = "";
+        Object.keys(grouped).forEach(function (groupTitle) {
+          const items = grouped[groupTitle];
+          html += `
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+              <div class="bg-slate-50/90 px-4 py-3 border-b border-slate-200/80">
+                <h2 class="text-xs font-extrabold uppercase tracking-wider text-djp-navy">${groupTitle}</h2>
+              </div>
+              <div class="divide-y divide-slate-100">
+                ${items.map(function (item) {
+                  return `
+                    <div class="px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-slate-50/50 transition">
+                      <div>
+                        <div class="text-xs sm:text-sm font-semibold text-slate-800">${item.uraian}</div>
+                        ${item.keterangan ? `<div class="text-[11px] text-slate-400 mt-0.5">${item.keterangan}</div>` : ""}
+                      </div>
+                      <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                        ${item.intern !== "-" ? `<button onclick="copyPhone('${item.intern}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200/70 transition cursor-pointer">Ext: ${item.intern}</button>` : ""}
+                        ${item.ekstern !== "-" ? `<button onclick="copyPhone('${item.ekstern}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200/70 transition cursor-pointer">Telp: ${item.ekstern}</button>` : ""}
+                        ${item.fax !== "-" ? `<span class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-100 text-slate-600">Fax: ${item.fax}</span>` : ""}
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
             </div>
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                <thead>
-                  <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
-                    <th class="py-3 px-4">Gedung &amp; Lantai</th>
-                    <th class="py-3 px-4">Unit / Uraian</th>
-                    <th class="py-3 px-4 text-right">Nomor</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                  ${filtered.map(function (item) {
-                    return `
-                      <tr class="hover:bg-slate-50/70 transition">
-                        <td class="py-3 px-4 font-semibold text-slate-700">${item.gedungLabel || "-"} &bull; ${item.lantai || "-"}</td>
-                        <td class="py-3 px-4 font-bold text-slate-900">${item.uraian || item.unit || "-"}</td>
-                        <td class="py-3 px-4 text-right space-x-1.5">
-                          ${item.intern && item.intern !== "-" ? `<button onclick="copyPhone('${item.intern}')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200 cursor-pointer">Ext: ${item.intern}</button>` : ""}
-                          ${item.ekstern && item.ekstern !== "-" ? `<button onclick="copyPhone('${item.ekstern}')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 cursor-pointer">Telp: ${item.ekstern}</button>` : ""}
-                        </td>
-                      </tr>
-                    `;
-                  }).join("")}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        `;
+          `;
+        });
+        container.innerHTML = html || emptyState("Data telepon belum tersedia (sedang dalam penyiapan).");
       } else if (currentTab === "kawasan") {
         const filtered = (appData.kawasan || []).filter(function (item) {
-          const matchChip = activeChip === "all" || item.kategori === activeChip;
-          const matchQ = !q ||
-            item.parameter.toLowerCase().includes(q) ||
-            item.kategori.toLowerCase().includes(q) ||
-            item.isian.toLowerCase().includes(q) ||
-            String(item.satuan || "").toLowerCase().includes(q);
-          return matchChip && matchQ;
+          return item.parameter.toLowerCase().includes(q) || item.kategori.toLowerCase().includes(q) || item.isian.toLowerCase().includes(q);
         });
-
         const grouped = {};
         filtered.forEach(function (item) {
           const cat = item.kategori || "Kawasan";
           if (!grouped[cat]) grouped[cat] = [];
           grouped[cat].push(item);
         });
-
         let html = "";
         Object.keys(grouped).forEach(function (kategori) {
           const items = grouped[kategori];
           html += `
-            <div class="bg-white rounded-3xl shadow-sm border border-slate-200/90 overflow-hidden">
-              <div class="bg-gradient-to-r from-slate-900 to-slate-800 text-white px-5 py-3.5 flex items-center justify-between gap-2">
-                <div class="flex items-center gap-3">
-                  ${getSystemDiagram(kategori)}
-                  <div>
-                    <div class="text-[10px] font-bold uppercase tracking-widest text-amber-300">Slide Kawasan &amp; Utilitas</div>
-                    <h2 class="text-sm font-extrabold uppercase tracking-wide">${kategori}</h2>
-                  </div>
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+              <div class="bg-slate-50/90 px-4 py-3 border-b border-slate-200/80 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  ${getCategoryIcon(kategori)}
+                  <h2 class="text-xs font-extrabold uppercase tracking-wider text-djp-navy">${kategori}</h2>
                 </div>
-                <span class="px-2.5 py-1 rounded-full bg-white/10 text-[11px] font-semibold text-slate-200">${items.length} item</span>
+                <span class="text-[11px] font-semibold text-slate-400">${items.length} item</span>
               </div>
-              <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                  <thead>
-                    <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
-                      <th class="py-3 px-4">Parameter Kawasan</th>
-                      <th class="py-3 px-4">Keterangan / Satuan</th>
-                      <th class="py-3 px-4 text-right">Data / Kapasitas</th>
-                    </tr>
-                  </thead>
-                  <tbody class="divide-y divide-slate-100">
-                    ${items.map(function (item) {
-                      return `
-                        <tr class="hover:bg-slate-50/70 transition">
-                          <td class="py-3.5 px-4 font-bold text-slate-800">
-                            <div class="flex items-center gap-2.5">
-                              ${getSystemDiagram(item.parameter + " " + item.isian)}
-                              <span>${item.parameter}</span>
-                            </div>
-                          </td>
-                          <td class="py-3.5 px-4 text-xs text-slate-500">${item.satuan || "-"}</td>
-                          <td class="py-3.5 px-4 text-right">
-                            <span class="inline-block px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-900 border border-slate-200 whitespace-pre-line">${item.isian}</span>
-                          </td>
-                        </tr>
-                      `;
-                    }).join("")}
-                  </tbody>
-                </table>
+              <div class="divide-y divide-slate-100">
+                ${items.map(function (item) {
+                  return `
+                    <div class="px-4 py-3.5 flex items-start justify-between gap-4 hover:bg-slate-50/50 transition">
+                      <div>
+                        <div class="text-xs sm:text-sm font-semibold text-slate-700">${item.parameter}</div>
+                        ${item.satuan ? `<div class="text-[11px] text-slate-400 mt-0.5">${item.satuan}</div>` : ""}
+                      </div>
+                      <div class="text-xs sm:text-sm font-extrabold text-djp-navy text-right whitespace-pre-line bg-slate-50 border border-slate-100 px-3 py-1.5 rounded-xl">${item.isian}</div>
+                    </div>
+                  `;
+                }).join("")}
               </div>
             </div>
           `;
@@ -1368,18 +855,7 @@
 
     function copyPhone(raw) {
       const clean = raw.replace(/[^0-9]/g, "");
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(clean || raw);
-        } else {
-          const temp = document.createElement("textarea");
-          temp.value = clean || raw;
-          document.body.appendChild(temp);
-          temp.select();
-          document.execCommand("copy");
-          document.body.removeChild(temp);
-        }
-      } catch (e) {}
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(clean || raw);
       showToast("Nomor disalin: " + (clean || raw));
     }
 
@@ -1391,7 +867,7 @@
     }
 
     function emptyState(customText) {
-      return `<div class="bg-white p-10 rounded-3xl text-center border border-slate-200/80"><p class="text-sm font-semibold text-slate-500">${customText || "Data tidak ditemukan untuk filter atau kata kunci ini."}</p></div>`;
+      return `<div class="bg-white p-10 rounded-2xl text-center border border-slate-200/80"><p class="text-sm font-semibold text-slate-500">${customText || "Data tidak ditemukan untuk filter atau kata kunci ini."}</p></div>`;
     }
   </script>
 </body>
