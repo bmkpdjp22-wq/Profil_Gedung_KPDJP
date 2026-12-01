@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Informasi &amp; Profil Gedung KPDJP — Demo</title>
+  <title>Informasi &amp; Profil Gedung KPDJP — Building Management</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+            sans: ['"Inter"', 'sans-serif']
           },
           colors: {
             djp: {
-              navy: '#0B192C',
-              blue: '#1E3E62',
+              navy: '#0F172A',
+              blue: '#1E3A8A',
               gold: '#F59E0B'
             }
           }
@@ -30,62 +30,56 @@
   <style>
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .hero-pattern {
-      background-color: #0B192C;
-      background-image:
-        radial-gradient(at 88% 12%, rgba(30, 64, 175, 0.55) 0px, transparent 55%),
-        radial-gradient(at 12% 85%, rgba(245, 158, 11, 0.2) 0px, transparent 50%);
-    }
-    .slide-card {
-      background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
-    }
-    .cartoon-frame {
-      border: 2.5px solid #0f172a;
-      box-shadow: 3px 3px 0px #0f172a;
+    .cartoon-outline {
+      border: 2px solid #0F172A;
+      box-shadow: 2px 2px 0px #0F172A;
     }
     @media print {
       .no-print { display: none !important; }
       body { background: #ffffff !important; padding: 0 !important; }
-      .qr-card { break-inside: avoid; border: 2px solid #cbd5e1 !important; box-shadow: none !important; }
+      .qr-card { break-inside: avoid; border: 2px solid #CBD5E1 !important; box-shadow: none !important; }
     }
   </style>
 </head>
-<body class="bg-amber-50/30 text-slate-800 antialiased selection:bg-blue-600 selection:text-white pb-24">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-semibold text-amber-300">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          BUILDING MANAGEMENT KPDJP • EXECUTIVE BRIEFING
+<body class="bg-slate-100/90 text-slate-800 antialiased selection:bg-blue-600 selection:text-white pb-20">
+  <!-- Header Atas -->
+  <header class="bg-[#0B192C] text-white border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-amber-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          BUILDING MANAGEMENT KPDJP &bull; JAKARTA
         </div>
         <div class="flex items-center gap-2">
           <span id="sync-badge" class="text-[11px] text-slate-200 bg-white/10 px-2.5 py-1 rounded-full border border-white/15">
             Menyiapkan data...
           </span>
-          <button onclick="forceRefresh()" title="Sinkronkan ulang dari Google Sheets" class="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">
+          <button type="button" onclick="forceRefresh()" title="Sinkronkan ulang dari Google Sheets (?refresh=1)" class="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">
             <svg id="refresh-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
           </button>
-          <button onclick="toggleQrView()" class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 hover:bg-amber-300 text-xs font-extrabold transition cursor-pointer">
+          <button type="button" onclick="toggleQrView()" class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 hover:bg-amber-300 text-xs font-extrabold transition cursor-pointer">
             QR Code
           </button>
         </div>
       </div>
 
-      <h1 id="hero-title" class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+      <h1 id="hero-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
         Kawasan Kompleks KPDJP
       </h1>
-      <p id="hero-subtitle" class="text-slate-300 text-xs sm:text-sm mt-1.5 max-w-2xl">
+      <p id="hero-subtitle" class="text-slate-300 text-xs sm:text-sm mt-1">
         Kantor Pusat Direktorat Jenderal Pajak &bull; Jl. Jend. Gatot Subroto Kav. 40&ndash;42, Jakarta Selatan
       </p>
     </div>
   </header>
 
-  <!-- Bagian Generator QR Code -->
-  <section id="qr-section" class="hidden max-w-5xl mx-auto px-4 sm:px-6 pt-8">
-    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 mb-6 flex flex-wrap items-center justify-between gap-4 no-print">
+  <!-- Tampilan Generator QR Code -->
+  <section id="qr-section" class="hidden max-w-6xl mx-auto px-4 sm:px-6 pt-8">
+    <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200/90 mb-6 flex flex-wrap items-center justify-between gap-4 no-print">
       <div>
-        <button onclick="toggleQrView(false)" class="text-xs font-bold text-blue-700 hover:underline cursor-pointer">
-          &larr; Kembali ke Portal Presentasi Gedung
+        <button type="button" onclick="toggleQrView(false)" class="text-xs font-bold text-blue-700 hover:underline cursor-pointer">
+          &larr; Kembali ke Portal Gedung KPDJP
         </button>
         <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">
           Generator QR Code Profil &amp; Direktori Gedung KPDJP
@@ -94,70 +88,67 @@
           Cetak atau simpan sebagai PDF untuk ditempel di area lobi masing-masing gedung.
         </p>
       </div>
-      <button onclick="window.print()" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs sm:text-sm shadow transition cursor-pointer">
+      <button type="button" onclick="window.print()" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs sm:text-sm shadow transition cursor-pointer">
         Cetak / Simpan PDF
       </button>
     </div>
     <div id="qr-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </section>
 
-  <!-- Konten Utama Portal -->
-  <main id="portal-section" class="max-w-5xl mx-auto px-4 sm:px-6 -mt-8 relative z-20">
-    <!-- Selector Gedung -->
-    <div class="bg-white/95 backdrop-blur-md p-1.5 rounded-2xl shadow-lg border border-slate-200/80 mb-4 overflow-x-auto no-scrollbar">
+  <!-- Konten Utama -->
+  <main id="portal-section" class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 space-y-5">
+    <!-- Pemilih Gedung -->
+    <div class="bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200/90 overflow-x-auto no-scrollbar">
       <div class="flex gap-1.5 min-w-max" id="building-selector">
-        <button onclick="selectBuilding('all')" data-id="all" class="bld-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer">Semua Kawasan</button>
-        <button onclick="selectBuilding('marie')" data-id="marie" class="bld-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer">Gd. Mar'ie Muhammad</button>
-        <button onclick="selectBuilding('cakti')" data-id="cakti" class="bld-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer">Gd. Cakti</button>
-        <button onclick="selectBuilding('buddhi')" data-id="buddhi" class="bld-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer">Gd. Buddhi</button>
-        <button onclick="selectBuilding('bhakti')" data-id="bhakti" class="bld-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer">Gd. Bhakti</button>
+        <button type="button" onclick="selectBuilding('all')" data-id="all" class="bld-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer">Semua Kawasan</button>
+        <button type="button" onclick="selectBuilding('marie')" data-id="marie" class="bld-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer">Gd. Mar'ie Muhammad</button>
+        <button type="button" onclick="selectBuilding('cakti')" data-id="cakti" class="bld-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer">Gd. Cakti</button>
+        <button type="button" onclick="selectBuilding('buddhi')" data-id="buddhi" class="bld-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer">Gd. Buddhi</button>
+        <button type="button" onclick="selectBuilding('bhakti')" data-id="bhakti" class="bld-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer">Gd. Bhakti</button>
       </div>
     </div>
 
-    <!-- Visual Showcase Slide Banner Sistem Gedung -->
-    <section id="visual-showcase" class="mb-4 rounded-3xl overflow-hidden border border-slate-200/90 bg-gradient-to-r from-[#0B192C] via-[#122947] to-[#1E3E62] text-white shadow-lg"></section>
-
-    <!-- Kartu Kapasitas Sistem Utama (Gaya Slide Presentasi) -->
-    <section id="system-capacity-strip" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-5"></section>
-
-    <!-- 4 Kartu Highlight Gedung -->
-    <section id="highlights-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5"></section>
+    <!-- Panel Utama Spesifikasi Kunci (Desain Kartu Bersih Sesuai Tangkapan Layar + Ilustrasi Kartun & Kapasitas) -->
+    <section id="key-specs-panel" class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-200/90"></section>
 
     <!-- Navigasi Tab -->
-    <nav class="bg-white rounded-2xl p-1.5 shadow-sm border border-slate-200/80 mb-4 grid grid-cols-4 gap-1">
-      <button onclick="switchTab('profil')" id="tab-profil" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">Spesifikasi</button>
-      <button onclick="switchTab('peralatan')" id="tab-peralatan" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">Utilitas</button>
-      <button onclick="switchTab('telepon')" id="tab-telepon" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">Telepon</button>
-      <button onclick="switchTab('kawasan')" id="tab-kawasan" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">Kawasan</button>
+    <nav class="bg-white rounded-2xl p-1.5 shadow-sm border border-slate-200/90 grid grid-cols-4 gap-1">
+      <button type="button" onclick="switchTab('profil')" id="tab-profil" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">Spesifikasi</button>
+      <button type="button" onclick="switchTab('peralatan')" id="tab-peralatan" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">Utilitas</button>
+      <button type="button" onclick="switchTab('telepon')" id="tab-telepon" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">Telepon</button>
+      <button type="button" onclick="switchTab('kawasan')" id="tab-kawasan" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">Kawasan</button>
     </nav>
 
-    <!-- Kolom Pencarian, Filter Lantai & Filter Chip Kategori/Sistem -->
-    <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200/80 mb-5 space-y-3">
-      <div class="flex flex-col sm:flex-row gap-2.5">
-        <div class="relative flex-1">
-          <input type="text" id="search-input" onkeyup="renderContent()"
-            placeholder="Cari spesifikasi, genset, trafo, chiller, pompa kebakaran, atau luas lahan..."
-            class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition" />
-          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-        </div>
-        <select id="floor-filter" onchange="renderContent()"
-          class="hidden px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600">
-          <option value="all">Semua Lantai</option>
-        </select>
+    <!-- Pencarian & Filter Lantai -->
+    <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200/90 flex flex-col sm:flex-row gap-2.5">
+      <div class="relative flex-1">
+        <input
+          type="text"
+          id="search-input"
+          oninput="handleSearchDebounced()"
+          placeholder="Cari spesifikasi, genset, trafo, PLN, chiller, ground tank, roof tank, lift, atau fire..."
+          class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+        />
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
       </div>
-      <div id="filter-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5"></div>
+      <select
+        id="floor-filter"
+        onchange="renderContent()"
+        class="hidden px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600"
+      >
+        <option value="all">Semua Lantai</option>
+      </select>
     </div>
 
     <!-- Kotak Info / Peringatan -->
-    <div id="warning-box" class="hidden mb-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs"></div>
+    <div id="warning-box" class="hidden p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 text-xs"></div>
 
     <!-- Skeleton Loader -->
     <div id="loader" class="space-y-3">
-      <div class="h-28 bg-white rounded-2xl animate-pulse border border-slate-200/60"></div>
-      <div class="h-44 bg-white rounded-2xl animate-pulse border border-slate-200/60"></div>
-      <div class="h-44 bg-white rounded-2xl animate-pulse border border-slate-200/60"></div>
+      <div class="h-32 bg-white rounded-3xl animate-pulse border border-slate-200/70"></div>
+      <div class="h-44 bg-white rounded-3xl animate-pulse border border-slate-200/70"></div>
     </div>
 
     <!-- Area Konten Utama -->
@@ -165,35 +156,37 @@
   </main>
 
   <!-- Footer -->
-  <footer class="max-w-5xl mx-auto px-4 sm:px-6 mt-12 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 no-print">
-    <div>&copy; 2026 Building Management KPDJP &bull; PT Provices Indonesia &bull; Jl. Gatot Subroto Kav. 40&ndash;42, Jakarta Selatan</div>
-    <button onclick="toggleQrView(true)" class="text-blue-600 hover:underline font-semibold cursor-pointer">Buka Generator QR Code Gedung &rarr;</button>
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 mt-12 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 no-print">
+    <div>&copy; 2026 Building Management KPDJP &bull; Jl. Jend. Gatot Subroto Kav. 40&ndash;42, Jakarta Selatan</div>
+    <button type="button" onclick="toggleQrView(true)" class="text-blue-700 hover:underline font-semibold cursor-pointer">
+      Buka Generator QR Code Gedung &rarr;
+    </button>
   </footer>
 
-  <!-- Toast Notification -->
+  <!-- Toast Notifikasi -->
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900/95 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-200 z-50">
     Nomor disalin
   </div>
 
   <script>
-    // URL Web App Google Apps Script terhubung ke sheet Profil, Kawasan, Peralatan & Telepon
+    // Konfigurasi endpoint Google Apps Script & cache lokal
     const APPS_SCRIPT_API_URL = "https://script.google.com/macros/s/AKfycbxnKBLke38Z34zYMK3qaw82_hnI4mf3s6g0jNCPk2f4EFpsF_JvPna1DWZ_imhs2vEj/exec";
-    const CACHE_KEY = "kpdjp_building_miniature_v4";
+    const CACHE_KEY = "kpdjp_bm_portal_cache_v1";
 
-    // Dataset lengkap KPDJP (Gd. Mar'ie Muhammad, Gd. Cakti, Gd. Buddhi, Gd. Bhakti, Kawasan KPDJP)
-    const DEMO_FALLBACK_DATA = {
+    // Dataset fallback lengkap dari Form_Pendataan_Profil_Gedung_KPDJP-v2
+    const FALLBACK_DATA = {
       status: "ok",
-      lastUpdated: "01 Des 2026, 13:24 WIB",
-      warnings: ["Direktori Telepon dapat terhubung ke sheet terpisah bila menggunakan akun berbeda."],
+      lastUpdated: "01 Des 2026 • Data Form_Pendataan_Profil_Gedung_KPDJP-v2",
+      warnings: [],
       profil: [
         {
           no: "1",
           kategori: "Fisik & Arsitektural",
           parameter: "Fungsi / Peruntukan Utama",
+          marie: "Perkantoran Utama",
           cakti: "Perkantoran & Pelayanan",
           buddhi: "Perkantoran",
           bhakti: "Perkantoran",
-          marie: "Perkantoran Utama",
           rekap: "Perkantoran Pemerintah",
           keterangan: "Kompleks Kantor Pusat Direktorat Jenderal Pajak"
         },
@@ -201,78 +194,78 @@
           no: "2",
           kategori: "Fisik & Arsitektural",
           parameter: "Jumlah Lantai Atas (Ground s.d. Top)",
-          cakti: "6 Lt",
-          buddhi: "6 Lt",
-          bhakti: "16 Lt",
           marie: "27 Lt + 3 Basement",
-          rekap: "Maks. 27 Lt + 3 Basement",
+          cakti: "6 Lt Atas",
+          buddhi: "6 Lt Atas",
+          bhakti: "16 Lt Atas",
+          rekap: "27 Lt + 3 Basement",
           keterangan: "Zona Low 1-14 & High 15-27 pada Gd. Mar'ie Muhammad"
         },
         {
           no: "3",
           kategori: "Fisik & Arsitektural",
           parameter: "Ketinggian Gedung & GFA",
-          cakti: "28 m • GFA 1.262 m²",
-          buddhi: "28 m • GFA 1.262 m²",
-          bhakti: "71,09 m • GFA 1.038 m²",
-          marie: "140,01 m • GFA 2.190 m²",
+          marie: "Tinggi: 140,01 m • GFA: 2.190 m²",
+          cakti: "Tinggi: 28,00 m • GFA: 1.262 m²",
+          buddhi: "Tinggi: 28,00 m • GFA: 1.262 m²",
+          bhakti: "Tinggi: 71,09 m • GFA: 1.038 m²",
           rekap: "Maks. 140,01 m • Lahan 33.228 m²",
-          keterangan: "Parkir Gd. Mar'ie: 694 SRP mobil & 2.110 SRP motor"
+          keterangan: "Data ketinggian & luas lantai dasar / GFA gedung"
         },
         {
           no: "4",
           kategori: "Kelistrikan & Energi",
           parameter: "Daya Listrik PLN Terpasang",
+          marie: "9.960 kVA",
           cakti: "1.370 kVA",
           buddhi: "3.400 kVA",
-          bhakti: "5.190 kVA",
-          marie: "9.960 kVA (20 kV)",
+          bhakti: "3.400 kVA",
           rekap: "9.960 kVA",
-          keterangan: "Suplai listrik utama gedung & kawasan"
+          keterangan: "Suplai listrik utama tegangan menengah 20 kV"
         },
         {
           no: "5",
           kategori: "Kelistrikan & Energi",
           parameter: "Kapasitas Transformator (Trafo)",
-          cakti: "1.250 kVA",
-          buddhi: "1.250 kVA",
-          bhakti: "2.000 / 1.600 kVA",
-          marie: "3.150 kVA (2 unit)",
-          rekap: "3.150 kVA",
-          keterangan: "Schneider Dry-Type Cast Resin Transformer (Power House)"
+          marie: "3.150 kVA (2 Unit)",
+          cakti: "1.250 kVA (1 Unit)",
+          buddhi: "1.250 kVA (1 Unit)",
+          bhakti: "2.000 kVA (2 Unit)",
+          rekap: "3.150 kVA Utama",
+          keterangan: "Transformator distribusi / step-down gedung"
         },
         {
           no: "6",
           kategori: "Kelistrikan & Energi",
           parameter: "Kapasitas Genset Terpasang",
-          cakti: "Backup Terpusat Kawasan",
-          buddhi: "Backup Terpusat Kawasan",
-          bhakti: "Backup Terpusat Kawasan",
-          marie: "2.500 kVA (2 unit)",
+          marie: "2.500 kVA (2 Unit)",
+          cakti: "1.000 kVA (1 Unit)",
+          buddhi: "1.250 kVA (1 Unit)",
+          bhakti: "1.500 kVA (1 Unit)",
           rekap: "2.500 kVA (Rekap 53.550 kVA)",
-          keterangan: "Caterpillar di Power House dengan sistem AMF/ATS"
+          keterangan: "Generator set cadangan dengan panel AMF/ATS"
         },
         {
           no: "7",
           kategori: "HVAC & Tata Udara",
           parameter: "Kapasitas Chiller & Sistem AC/VRV",
-          cakti: "Daikin VRV (16-32 PK)",
-          buddhi: "VRV / Split Duct (6 Lt)",
-          bhakti: "Chiller / VRV (16 Lt)",
-          marie: "Chiller 675 TR (4x) & 220 TR (2x)",
+          marie: "675 TR (4 Unit) • 220 TR (2 Unit)",
+          cakti: "Daikin VRV (3 Jenis Unit)",
+          buddhi: "Chiller / VRV (2 Jenis Unit)",
+          bhakti: "Chiller / AC VRV (1 Jenis Unit)",
           rekap: "675 TR Utama",
-          keterangan: "McQuay Chiller, ABB Cooling Tower/AHU & Daikin VRV"
+          keterangan: "Sistem pendingin udara sentral & VRV"
         },
         {
           no: "8",
           kategori: "Air Bersih & Tanki",
           parameter: "Kapasitas Ground Tank & Roof Tank",
-          cakti: "GWT / RWT Gedung",
-          buddhi: "GWT / RWT Gedung",
-          bhakti: "GWT / RWT Gedung",
-          marie: "Ground Tank 893 m³ • Roof Tank 2x105 m³",
-          rekap: "GWT 893 m³ • RWT 2x105 m³",
-          keterangan: "Ground Tank di Lt. B2 & Roof Tank di Lt. 29"
+          marie: "GWT 893 m³ • RWT 2 x 105 m³",
+          cakti: "GWT 120 m³ • RWT 2 x 25 m³",
+          buddhi: "GWT 150 m³ • RWT 2 x 30 m³",
+          bhakti: "GWT 240 m³ • RWT 2 x 45 m³",
+          rekap: "GWT 893 m³ • RWT 2 x 105 m³",
+          keterangan: "Reservoir air bersih bawah tanah & tangki atap"
         }
       ],
       peralatan: [
@@ -291,7 +284,7 @@
           no: "2",
           lokasiGedung: "Gd. Mar'ie Muhammad",
           sistem: "Kelistrikan & Energi",
-          nama: "Trafo Genset Schneider Dry-Type",
+          nama: "Trafo Genset Schneider",
           merk: "Schneider Dry-Type Cast Resin",
           kapasitas: "3.150 kVA",
           jumlah: "2 Unit",
@@ -302,143 +295,121 @@
           no: "3",
           lokasiGedung: "Gd. Mar'ie Muhammad",
           sistem: "Kelistrikan & Energi",
-          nama: "Panel Tegangan Menengah Schneider PIX24",
-          merk: "Schneider PIX24 (24 kV)",
-          kapasitas: "24 kV",
-          jumlah: "1 Unit",
-          ruang: "Power House",
+          nama: "Daya Listrik PLN",
+          merk: "PLN 20 kV",
+          kapasitas: "9.960 kVA",
+          jumlah: "1 Suplai Utama",
+          ruang: "Ruang Trafo / Cubicle",
           kondisi: "Baik / Operasi"
         },
         {
           no: "4",
           lokasiGedung: "Gd. Mar'ie Muhammad",
-          sistem: "Kelistrikan & Energi",
-          nama: "Daya Listrik PLN Terpasang",
-          merk: "PLN Tegangan Menengah 20 kV",
-          kapasitas: "9.960 kVA",
-          jumlah: "1 Suplai Utama",
-          ruang: "Cubicle / Ruang Trafo",
+          sistem: "HVAC & Tata Udara",
+          nama: "Chiller McQuay & VRV",
+          merk: "McQuay / Daikin",
+          kapasitas: "675 TR",
+          jumlah: "4 Unit Chiller",
+          ruang: "Lt. 28 & Lt. 4",
           kondisi: "Baik / Operasi"
         },
         {
           no: "5",
-          lokasiGedung: "Gd. Mar'ie Muhammad",
-          sistem: "HVAC & Tata Udara",
-          nama: "Chiller Utama McQuay",
-          merk: "McQuay Chiller Plant",
-          kapasitas: "675 TR",
-          jumlah: "4 Unit",
-          ruang: "Lt. 28 / Ruang Chiller",
-          kondisi: "Baik / Operasi"
-        },
-        {
-          no: "6",
-          lokasiGedung: "Gd. Mar'ie Muhammad",
-          sistem: "HVAC & Tata Udara",
-          nama: "Chiller Podium McQuay",
-          merk: "McQuay Podium Chiller",
-          kapasitas: "220 TR",
-          jumlah: "2 Unit",
-          ruang: "Lt. 4 / Ruang Chiller",
-          kondisi: "Baik / Operasi"
-        },
-        {
-          no: "7",
-          lokasiGedung: "Gd. Mar'ie Muhammad",
-          sistem: "HVAC & Tata Udara",
-          nama: "Cooling Tower, Pompa Chiller, Motor AHU & VRV",
-          merk: "ABB & Daikin (16-32 PK)",
-          kapasitas: "16 - 32 PK / AHU",
-          jumlah: "Multi Unit",
-          ruang: "Lt. 1, 4, 5, 28 & Lt. 1-27",
-          kondisi: "Baik / Operasi"
-        },
-        {
-          no: "8",
           lokasiGedung: "Gd. Mar'ie Muhammad",
           sistem: "Air Bersih & Tanki",
           nama: "Ground Tank Air Bersih",
           merk: "Reservoir Bawah Tanah",
           kapasitas: "893 m³",
           jumlah: "1 Unit",
-          ruang: "Lt. B2 / Ruang Pompa",
+          ruang: "Lt. B2",
           kondisi: "Baik / Operasi"
         },
         {
-          no: "9",
+          no: "6",
           lokasiGedung: "Gd. Mar'ie Muhammad",
           sistem: "Air Bersih & Tanki",
           nama: "Roof Tank Air Bersih",
           merk: "Tangki Atap Gedung",
           kapasitas: "2 x 105 m³",
-          jumlah: "1 Set (2 Tanki)",
-          ruang: "Lt. 29 / Roof Top",
+          jumlah: "2 Tanki",
+          ruang: "Lt. 29 Roof Top",
           kondisi: "Baik / Operasi"
         },
         {
-          no: "10",
+          no: "7",
           lokasiGedung: "Gd. Mar'ie Muhammad",
-          sistem: "Air Bersih & Tanki",
-          nama: "Pompa Transfer (75 kW), Kuras (11 kW), STP & IPAL",
-          merk: "ABB & Ebara",
-          kapasitas: "75 kW / 11 kW",
-          jumlah: "5 Pompa + STP/IPAL",
-          ruang: "Lt. B2 & Lt. 1",
-          kondisi: "Baik / Operasi"
-        },
-        {
-          no: "11",
-          lokasiGedung: "Gd. Mar'ie Muhammad",
-          sistem: "Transportasi Vertikal",
-          nama: "Lift Penumpang & Eskalator Mitsubishi",
-          merk: "Mitsubishi Elevator & Escalator",
-          kapasitas: "1.600 kg / 24 Org & 1.350 kg / 20 Org",
-          jumlah: "Lift 1-6, 11-13 & Eskalator",
-          ruang: "Core Lift & Podium",
-          kondisi: "Baik / Operasi"
-        },
-        {
-          no: "12",
-          lokasiGedung: "Gd. Mar'ie Muhammad",
-          sistem: "Proteksi Kebakaran",
-          nama: "Jockey, Electric & Diesel Pump + Fire Alarm",
-          merk: "Grundfos, Western Electric, Clarke & Esser IQ-8",
-          kapasitas: "335 kW / 244 kW / 200 Addr",
-          jumlah: "Pompa B2 & 28 + 1 Loop",
-          ruang: "Lt. B2, Lt. 28 & Lt. B1 BAS",
+          sistem: "Transportasi Vertikal & Proteksi Fire",
+          nama: "Lift Penumpang & Pompa Kebakaran",
+          merk: "Mitsubishi / Grundfos & Clarke",
+          kapasitas: "1.600 kg / 335 kW",
+          jumlah: "Lift & Fire Pump",
+          ruang: "Core Lift & Lt. B2",
           kondisi: "Baik / Siaga"
         },
         {
-          no: "13",
-          lokasiGedung: "Gd. Bhakti",
-          sistem: "Kelistrikan & Energi",
-          nama: "Transformator & Daya PLN Gd. Bhakti",
-          merk: "Schneider / PLN 20 kV",
-          kapasitas: "2.000 / 1.600 kVA • PLN 5.190 kVA",
-          jumlah: "2 Unit Trafo",
-          ruang: "Ruang Trafo Bhakti",
-          kondisi: "Baik / Operasi"
-        },
-        {
-          no: "14",
+          no: "8",
           lokasiGedung: "Gd. Cakti",
-          sistem: "Kelistrikan & HVAC",
-          nama: "Trafo, Daya PLN & VRV Gd. Cakti",
-          merk: "Schneider / Daikin",
-          kapasitas: "Trafo 1.250 kVA • PLN 1.370 kVA",
-          jumlah: "1 Set (6 Lt)",
+          sistem: "Kelistrikan & Energi",
+          nama: "Genset & Trafo Gd. Cakti",
+          merk: "Caterpillar / Schneider",
+          kapasitas: "Genset 1.000 kVA • Trafo 1.250 kVA",
+          jumlah: "1 Unit",
           ruang: "Ruang Utilitas Cakti",
           kondisi: "Baik / Operasi"
         },
         {
-          no: "15",
+          no: "9",
+          lokasiGedung: "Gd. Cakti",
+          sistem: "HVAC & Air Bersih",
+          nama: "VRV, Ground Tank & Roof Tank Gd. Cakti",
+          merk: "Daikin VRV",
+          kapasitas: "GWT 120 m³ • RWT 2 x 25 m³",
+          jumlah: "3 Jenis AC",
+          ruang: "Lt. 1 - Lt. 6 & Atap",
+          kondisi: "Baik / Operasi"
+        },
+        {
+          no: "10",
           lokasiGedung: "Gd. Buddhi",
-          sistem: "Kelistrikan & HVAC",
-          nama: "Trafo, Daya PLN & VRV Gd. Buddhi",
-          merk: "Schneider / Daikin",
-          kapasitas: "Trafo 1.250 kVA • PLN 3.400 kVA",
-          jumlah: "1 Set (6 Lt)",
+          sistem: "Kelistrikan & Energi",
+          nama: "Genset & Trafo Gd. Buddhi",
+          merk: "Caterpillar / Schneider",
+          kapasitas: "Genset 1.250 kVA • Trafo 1.250 kVA",
+          jumlah: "1 Unit",
           ruang: "Ruang Utilitas Buddhi",
+          kondisi: "Baik / Operasi"
+        },
+        {
+          no: "11",
+          lokasiGedung: "Gd. Buddhi",
+          sistem: "HVAC & Air Bersih",
+          nama: "AC VRV, Ground Tank & Roof Tank Gd. Buddhi",
+          merk: "Daikin / Chiller",
+          kapasitas: "GWT 150 m³ • RWT 2 x 30 m³",
+          jumlah: "2 Jenis AC",
+          ruang: "Lt. 1 - Lt. 6 & Atap",
+          kondisi: "Baik / Operasi"
+        },
+        {
+          no: "12",
+          lokasiGedung: "Gd. Bhakti",
+          sistem: "Kelistrikan & Energi",
+          nama: "Genset & Trafo Gd. Bhakti",
+          merk: "Caterpillar / Schneider",
+          kapasitas: "Genset 1.500 kVA • Trafo 2.000 kVA",
+          jumlah: "1 - 2 Unit",
+          ruang: "Ruang Utilitas Bhakti",
+          kondisi: "Baik / Operasi"
+        },
+        {
+          no: "13",
+          lokasiGedung: "Gd. Bhakti",
+          sistem: "HVAC & Air Bersih",
+          nama: "AC VRV, Ground Tank & Roof Tank Gd. Bhakti",
+          merk: "Daikin VRV",
+          kapasitas: "GWT 240 m³ • RWT 2 x 45 m³",
+          jumlah: "1 Jenis Unit",
+          ruang: "Lt. 1 - Lt. 16 & Atap",
           kondisi: "Baik / Operasi"
         }
       ],
@@ -454,166 +425,197 @@
         {
           no: "2",
           kategori: "Kelistrikan & Energi Kawasan",
-          parameter: "Daya Langganan PLN Kawasan",
-          isian: "9.960 kVA",
-          satuan: "Suplai Tegangan Menengah (20 kV)"
-        },
-        {
-          no: "3",
-          kategori: "Kelistrikan & Energi Kawasan",
-          parameter: "Genset & Trafo Acuan Utama",
-          isian: "Genset 2.500 kVA (Rekap 53.550 kVA) • Trafo 3.150 kVA",
+          parameter: "Daya PLN & Genset Kawasan",
+          isian: "PLN 9.960 kVA • Genset 2.500 kVA (Rekap 53.550 kVA)",
           satuan: "Power House & Distribusi Utama"
         },
         {
-          no: "4",
-          kategori: "Air Bersih & Tanki Kawasan",
+          no: "3",
+          kategori: "Air Bersih & Tangki Kawasan",
           parameter: "Ground Tank & Roof Tank Utama",
           isian: "GWT 893 m³ • Roof Tank 2 x 105 m³",
           satuan: "Lt. B2 & Lt. 29 Roof Top"
         },
         {
-          no: "5",
-          kategori: "HVAC & Proteksi Kebakaran",
-          parameter: "Chiller 675 TR, Lift Mitsubishi & Pompa Fire",
-          isian: "675 TR (4x) • Lift 1.600 kg / 24 Org • Diesel 335 kW",
-          satuan: "Sistem Utilitas & Keselamatan Gedung"
+          no: "4",
+          kategori: "HVAC & Keselamatan Gedung",
+          parameter: "Chiller 675 TR, Lift & Pompa Fire",
+          isian: "675 TR • Lift 1.600 kg • Fire Pump 335 kW",
+          satuan: "MEP & Utilitas Kawasan"
         }
       ]
     };
 
-    // Ilustrasi miniatur industrial SVG detail per sistem (Genset, Trafo, Panel TM, PLN, Chiller, VRV/AHU, Ground/Roof Tank, STP/IPAL, Lift, Fire, Gedung)
-    const MINIATURE_MODELS = {
-      genset: function (capText) {
+    // Ilustrasi kartun karakter peralatan dengan kapasitas jelas pada generator/genset & sistem lainnya
+    function escapeSvgLabel(text) {
+      return String(text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .slice(0, 16);
+    }
+
+    const CARTOON_ILLUSTRATIONS = {
+      genset: function (capacityLabel) {
+        const cap = escapeSvgLabel(capacityLabel || "2.500 kVA");
         return `
-          <svg viewBox="0 0 116 68" class="w-28 h-16 shrink-0 rounded-xl bg-slate-950 p-1.5 border border-slate-700/90 shadow-inner" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6" y="14" width="66" height="38" rx="5" fill="#172554" stroke="#60A5FA" stroke-width="1.8"/>
-            <line x1="12" y1="21" x2="26" y2="21" stroke="#93C5FD" stroke-width="1.6" stroke-linecap="round"/>
-            <line x1="12" y1="26" x2="26" y2="26" stroke="#93C5FD" stroke-width="1.6" stroke-linecap="round"/>
-            <line x1="12" y1="31" x2="26" y2="31" stroke="#93C5FD" stroke-width="1.6" stroke-linecap="round"/>
-            <line x1="12" y1="36" x2="26" y2="36" stroke="#93C5FD" stroke-width="1.6" stroke-linecap="round"/>
-            <circle cx="44" cy="33" r="10" fill="#0F172A" stroke="#FBBF24" stroke-width="1.8"/>
-            <path d="M44 26L39 34H45L42 40L49 32H43L44 26Z" fill="#FBBF24"/>
-            <rect x="76" y="18" width="32" height="34" rx="4" fill="#1E293B" stroke="#34D399" stroke-width="1.8"/>
-            <circle cx="92" cy="29" r="5" stroke="#34D399" stroke-width="1.6"/>
-            <line x1="82" y1="41" x2="102" y2="41" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
-            <rect x="4" y="53" width="108" height="4" rx="2" fill="#475569"/>
-            <text x="58" y="65" text-anchor="middle" fill="#FDE68A" font-size="7.5" font-weight="800">${escapeSvg(capText || "GENSET")}</text>
+          <svg viewBox="0 0 128 74" class="w-28 h-16 shrink-0 rounded-xl bg-amber-50 p-1 cartoon-outline" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="12" width="66" height="38" rx="10" fill="#FACC15" stroke="#0F172A" stroke-width="2.4"/>
+            <rect x="80" y="16" width="24" height="34" rx="7" fill="#FB923C" stroke="#0F172A" stroke-width="2.4"/>
+            <circle cx="28" cy="27" r="3.4" fill="#0F172A"/>
+            <circle cx="46" cy="27" r="3.4" fill="#0F172A"/>
+            <path d="M33 34C35.5 37 38.5 37 41 34" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M92 22L87 31H93L90 40L98 29H92L92 22Z" fill="#FEF08A" stroke="#0F172A" stroke-width="1.3" stroke-linejoin="round"/>
+            <rect x="12" y="54" width="104" height="15" rx="6" fill="#0F172A"/>
+            <text x="64" y="64" text-anchor="middle" fill="#FDE047" font-size="8.5" font-weight="800">${cap}</text>
           </svg>
         `;
       },
-      trafo: function (capText) {
+      trafo: function (capacityLabel) {
+        const cap = escapeSvgLabel(capacityLabel || "3.150 kVA");
         return `
-          <svg viewBox="0 0 116 68" class="w-28 h-16 shrink-0 rounded-xl bg-slate-950 p-1.5 border border-slate-700/90 shadow-inner" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="14" y="10" width="88" height="42" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-width="1.8"/>
-            <circle cx="43" cy="31" r="13" fill="#172554" stroke="#60A5FA" stroke-width="2.2"/>
-            <circle cx="72" cy="31" r="13" fill="#291D08" stroke="#F59E0B" stroke-width="2.2"/>
-            <line x1="22" y1="16" x2="34" y2="16" stroke="#34D399" stroke-width="2" stroke-linecap="round"/>
-            <line x1="82" y1="46" x2="94" y2="46" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/>
-            <text x="58" y="63" text-anchor="middle" fill="#93C5FD" font-size="7.5" font-weight="800">${escapeSvg(capText || "TRAFO")}</text>
+          <svg viewBox="0 0 128 74" class="w-28 h-16 shrink-0 rounded-xl bg-indigo-50 p-1 cartoon-outline" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="44" cy="30" r="16" fill="#818CF8" stroke="#0F172A" stroke-width="2.4"/>
+            <circle cx="76" cy="30" r="16" fill="#38BDF8" stroke="#0F172A" stroke-width="2.4"/>
+            <circle cx="39" cy="28" r="2.8" fill="#0F172A"/>
+            <circle cx="49" cy="28" r="2.8" fill="#0F172A"/>
+            <path d="M41.5 34C43.2 36.2 44.8 36.2 46.5 34" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="71" cy="28" r="2.8" fill="#0F172A"/>
+            <circle cx="81" cy="28" r="2.8" fill="#0F172A"/>
+            <path d="M73.5 34C75.2 36.2 76.8 36.2 78.5 34" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+            <rect x="12" y="54" width="104" height="15" rx="6" fill="#1E1B4B"/>
+            <text x="64" y="64" text-anchor="middle" fill="#C7D2FE" font-size="8.5" font-weight="800">${cap}</text>
           </svg>
         `;
       },
-      panel: function (capText) {
+      pln: function (capacityLabel) {
+        const cap = escapeSvgLabel(capacityLabel || "9.960 kVA");
         return `
-          <svg viewBox="0 0 116 68" class="w-28 h-16 shrink-0 rounded-xl bg-slate-950 p-1.5 border border-slate-700/90 shadow-inner" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="20" y="9" width="34" height="44" rx="3" fill="#1E293B" stroke="#94A3B8" stroke-width="1.8"/>
-            <rect x="58" y="9" width="38" height="44" rx="3" fill="#172554" stroke="#60A5FA" stroke-width="1.8"/>
-            <circle cx="28" cy="17" r="2.2" fill="#EF4444"/>
-            <circle cx="35" cy="17" r="2.2" fill="#22C55E"/>
-            <rect x="65" y="16" width="24" height="10" rx="2" fill="#0F172A" stroke="#FBBF24" stroke-width="1.4"/>
-            <line x1="65" y1="35" x2="89" y2="35" stroke="#38BDF8" stroke-width="2"/>
-            <line x1="65" y1="42" x2="89" y2="42" stroke="#F59E0B" stroke-width="2"/>
-            <text x="58" y="63" text-anchor="middle" fill="#6EE7B7" font-size="7.5" font-weight="800">${escapeSvg(capText || "PANEL TM")}</text>
+          <svg viewBox="0 0 128 74" class="w-28 h-16 shrink-0 rounded-xl bg-amber-50 p-1 cartoon-outline" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="26" y="11" width="68" height="39" rx="11" fill="#FDE047" stroke="#0F172A" stroke-width="2.4"/>
+            <circle cx="45" cy="27" r="3.2" fill="#0F172A"/>
+            <circle cx="75" cy="27" r="3.2" fill="#0F172A"/>
+            <path d="M55 34C58 37.5 62 37.5 65 34" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M61 13L55 24H62L59 32L67 21H61L61 13Z" fill="#EF4444" stroke="#0F172A" stroke-width="1.2" stroke-linejoin="round"/>
+            <rect x="12" y="54" width="104" height="15" rx="6" fill="#451A03"/>
+            <text x="64" y="64" text-anchor="middle" fill="#FDE68A" font-size="8.5" font-weight="800">${cap}</text>
           </svg>
         `;
       },
-      chiller: function (capText) {
+      hvac: function (capacityLabel) {
+        const cap = escapeSvgLabel(capacityLabel || "675 TR");
         return `
-          <svg viewBox="0 0 116 68" class="w-28 h-16 shrink-0 rounded-xl bg-slate-950 p-1.5 border border-slate-700/90 shadow-inner" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="10" y="12" width="96" height="40" rx="6" fill="#0C243C" stroke="#38BDF8" stroke-width="1.8"/>
-            <rect x="17" y="18" width="44" height="28" rx="4" fill="#0F172A" stroke="#0284C7" stroke-width="1.5"/>
-            <line x1="23" y1="24" x2="55" y2="24" stroke="#7DD3FC" stroke-width="1.5"/>
-            <line x1="23" y1="30" x2="55" y2="30" stroke="#7DD3FC" stroke-width="1.5"/>
-            <line x1="23" y1="36" x2="55" y2="36" stroke="#7DD3FC" stroke-width="1.5"/>
-            <circle cx="83" cy="32" r="12" fill="#132A4A" stroke="#34D399" stroke-width="2"/>
-            <path d="M83 25V39M76 32H90" stroke="#34D399" stroke-width="1.8" stroke-linecap="round"/>
-            <text x="58" y="63" text-anchor="middle" fill="#7DD3FC" font-size="7.5" font-weight="800">${escapeSvg(capText || "HVAC / TR")}</text>
+          <svg viewBox="0 0 128 74" class="w-28 h-16 shrink-0 rounded-xl bg-cyan-50 p-1 cartoon-outline" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="18" y="12" width="92" height="38" rx="11" fill="#22D3EE" stroke="#0F172A" stroke-width="2.4"/>
+            <circle cx="34" cy="31" r="8" fill="#ECFEFF" stroke="#0F172A" stroke-width="2"/>
+            <circle cx="94" cy="31" r="8" fill="#ECFEFF" stroke="#0F172A" stroke-width="2"/>
+            <circle cx="57" cy="27" r="3" fill="#0F172A"/>
+            <circle cx="71" cy="27" r="3" fill="#0F172A"/>
+            <path d="M61 34.5C63 37 65 37 67 34.5" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+            <rect x="12" y="54" width="104" height="15" rx="6" fill="#083344"/>
+            <text x="64" y="64" text-anchor="middle" fill="#A5F3FC" font-size="8.5" font-weight="800">${cap}</text>
           </svg>
         `;
       },
-      tank: function (capText, isRoof) {
+      groundTank: function (capacityLabel) {
+        const cap = escapeSvgLabel(capacityLabel || "893 m³");
         return `
-          <svg viewBox="0 0 116 68" class="w-28 h-16 shrink-0 rounded-xl bg-slate-950 p-1.5 border border-slate-700/90 shadow-inner" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="18" y="11" width="80" height="41" rx="8" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-            <path d="M21 29C34 25 46 33 58 29C70 25 82 33 95 29V45C95 47.2 93.2 49 91 49H25C22.8 49 21 47.2 21 45V29Z" fill="#0284C7" fill-opacity="0.55"/>
-            <circle cx="58" cy="20" r="3" fill="${isRoof ? "#FBBF24" : "#34D399"}"/>
-            <text x="58" y="63" text-anchor="middle" fill="#67E8F9" font-size="7.5" font-weight="800">${escapeSvg(capText || (isRoof ? "ROOF TANK" : "GROUND TANK"))}</text>
+          <svg viewBox="0 0 128 74" class="w-28 h-16 shrink-0 rounded-xl bg-emerald-50 p-1 cartoon-outline" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="18" y="13" width="92" height="37" rx="11" fill="#34D399" stroke="#0F172A" stroke-width="2.4"/>
+            <path d="M20 33C35 29 49 37 64 33C79 29 93 37 108 33V40C108 44.5 104 48 99 48H29C24 48 20 44.5 20 40V33Z" fill="#059669"/>
+            <circle cx="53" cy="24" r="3" fill="#0F172A"/>
+            <circle cx="75" cy="24" r="3" fill="#0F172A"/>
+            <path d="M61 30C63 32.5 65 32.5 67 30" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+            <rect x="12" y="54" width="104" height="15" rx="6" fill="#064E3B"/>
+            <text x="64" y="64" text-anchor="middle" fill="#A7F3D0" font-size="8.5" font-weight="800">${cap}</text>
           </svg>
         `;
       },
-      lift: function (capText) {
+      roofTank: function (capacityLabel) {
+        const cap = escapeSvgLabel(capacityLabel || "2 x 105 m³");
         return `
-          <svg viewBox="0 0 116 68" class="w-28 h-16 shrink-0 rounded-xl bg-slate-950 p-1.5 border border-slate-700/90 shadow-inner" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="28" y="8" width="60" height="45" rx="3" fill="#0F172A" stroke="#94A3B8" stroke-width="1.8"/>
-            <line x1="58" y1="8" x2="58" y2="22" stroke="#FBBF24" stroke-width="2"/>
-            <rect x="40" y="22" width="36" height="26" rx="2" fill="#1E3A8A" stroke="#60A5FA" stroke-width="1.8"/>
-            <line x1="58" y1="22" x2="58" y2="48" stroke="#93C5FD" stroke-width="1.4"/>
-            <text x="58" y="63" text-anchor="middle" fill="#FDE68A" font-size="7.2" font-weight="800">${escapeSvg(capText || "LIFT / ESK")}</text>
+          <svg viewBox="0 0 128 74" class="w-28 h-16 shrink-0 rounded-xl bg-teal-50 p-1 cartoon-outline" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="34" y="10" width="60" height="40" rx="12" fill="#2DD4BF" stroke="#0F172A" stroke-width="2.4"/>
+            <circle cx="53" cy="28" r="3" fill="#0F172A"/>
+            <circle cx="75" cy="28" r="3" fill="#0F172A"/>
+            <path d="M61 35C63.5 37.5 65.5 37.5 67 35" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="64" cy="18" r="3.5" fill="#FEF08A" stroke="#0F172A" stroke-width="1.4"/>
+            <rect x="12" y="54" width="104" height="15" rx="6" fill="#134E4A"/>
+            <text x="64" y="64" text-anchor="middle" fill="#99F6E4" font-size="8.5" font-weight="800">${cap}</text>
           </svg>
         `;
       },
-      fire: function (capText) {
+      mep: function (capacityLabel) {
+        const cap = escapeSvgLabel(capacityLabel || "Lift & Fire");
         return `
-          <svg viewBox="0 0 116 68" class="w-28 h-16 shrink-0 rounded-xl bg-slate-950 p-1.5 border border-slate-700/90 shadow-inner" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="14" y="13" width="44" height="39" rx="5" fill="#2A1115" stroke="#F87171" stroke-width="1.8"/>
-            <path d="M36 20C36 20 26 30 26 37C26 42.5 30.5 47 36 47C41.5 47 46 42.5 46 37C46 30 36 20 36 20Z" fill="#EF4444" fill-opacity="0.45" stroke="#FCA5A5" stroke-width="1.6"/>
-            <rect x="65" y="17" width="37" height="35" rx="4" fill="#0F172A" stroke="#FBBF24" stroke-width="1.8"/>
-            <circle cx="83.5" cy="34.5" r="8" stroke="#FBBF24" stroke-width="1.8"/>
-            <text x="58" y="63" text-anchor="middle" fill="#FCA5A5" font-size="7.2" font-weight="800">${escapeSvg(capText || "FIRE PUMP")}</text>
+          <svg viewBox="0 0 128 74" class="w-28 h-16 shrink-0 rounded-xl bg-rose-50 p-1 cartoon-outline" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="12" width="38" height="38" rx="9" fill="#C4B5FD" stroke="#0F172A" stroke-width="2.4"/>
+            <line x1="39" y1="12" x2="39" y2="50" stroke="#0F172A" stroke-width="2"/>
+            <path d="M86 12C86 12 70 25 70 36C70 44.5 77 50 86 50C95 50 102 44.5 102 36C102 25 86 12 86 12Z" fill="#FB7185" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round"/>
+            <circle cx="81" cy="34" r="2.6" fill="#0F172A"/>
+            <circle cx="91" cy="34" r="2.6" fill="#0F172A"/>
+            <path d="M83.5 40C85.2 42 86.8 42 88.5 40" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+            <rect x="12" y="54" width="104" height="15" rx="6" fill="#4C0519"/>
+            <text x="64" y="64" text-anchor="middle" fill="#FECDD3" font-size="8.5" font-weight="800">${cap}</text>
           </svg>
         `;
       },
-      building: function (capText) {
+      building: function (capacityLabel) {
+        const cap = escapeSvgLabel(capacityLabel || "Gedung");
         return `
-          <svg viewBox="0 0 116 68" class="w-28 h-16 shrink-0 rounded-xl bg-slate-950 p-1.5 border border-slate-700/90 shadow-inner" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="24" y="10" width="24" height="42" rx="3" fill="#1E3A8A" stroke="#60A5FA" stroke-width="1.8"/>
-            <rect x="52" y="18" width="20" height="34" rx="3" fill="#1D4ED8" stroke="#93C5FD" stroke-width="1.8"/>
-            <rect x="76" y="26" width="16" height="26" rx="2" fill="#0F172A" stroke="#FBBF24" stroke-width="1.6"/>
-            <line x1="30" y1="17" x2="42" y2="17" stroke="#DBEAFE" stroke-width="1.8" stroke-linecap="round"/>
-            <line x1="30" y1="25" x2="42" y2="25" stroke="#DBEAFE" stroke-width="1.8" stroke-linecap="round"/>
-            <line x1="30" y1="33" x2="42" y2="33" stroke="#DBEAFE" stroke-width="1.8" stroke-linecap="round"/>
-            <text x="58" y="63" text-anchor="middle" fill="#E2E8F0" font-size="7.2" font-weight="800">${escapeSvg(capText || "GEDUNG")}</text>
+          <svg viewBox="0 0 128 74" class="w-28 h-16 shrink-0 rounded-xl bg-blue-50 p-1 cartoon-outline" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="34" y="10" width="30" height="40" rx="8" fill="#60A5FA" stroke="#0F172A" stroke-width="2.4"/>
+            <rect x="68" y="20" width="26" height="30" rx="7" fill="#FBBF24" stroke="#0F172A" stroke-width="2.4"/>
+            <circle cx="43" cy="26" r="2.8" fill="#0F172A"/>
+            <circle cx="55" cy="26" r="2.8" fill="#0F172A"/>
+            <path d="M46.5 33C48.2 35.2 49.8 35.2 51.5 33" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+            <rect x="12" y="54" width="104" height="15" rx="6" fill="#172554"/>
+            <text x="64" y="64" text-anchor="middle" fill="#BFDBFE" font-size="8.5" font-weight="800">${cap}</text>
           </svg>
         `;
       }
     };
 
-    function escapeSvg(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .slice(0, 22);
+    function getCartoonByTopic(topicText, capacityText) {
+      const s = String(topicText || "").toLowerCase();
+      if (s.includes("genset") || s.includes("generator")) return CARTOON_ILLUSTRATIONS.genset(capacityText);
+      if (s.includes("trafo") || s.includes("transformator")) return CARTOON_ILLUSTRATIONS.trafo(capacityText);
+      if (s.includes("pln") || s.includes("listrik") || s.includes("energi")) return CARTOON_ILLUSTRATIONS.pln(capacityText);
+      if (s.includes("chiller") || s.includes("vrv") || s.includes("hvac") || s.includes("ac") || s.includes("udara")) return CARTOON_ILLUSTRATIONS.hvac(capacityText);
+      if (s.includes("roof tank") || s.includes("rwt")) return CARTOON_ILLUSTRATIONS.roofTank(capacityText);
+      if (s.includes("ground tank") || s.includes("gwt") || s.includes("tank") || s.includes("air")) return CARTOON_ILLUSTRATIONS.groundTank(capacityText);
+      if (s.includes("lift") || s.includes("fire") || s.includes("kebakaran") || s.includes("mep")) return CARTOON_ILLUSTRATIONS.mep(capacityText);
+      return CARTOON_ILLUSTRATIONS.building(capacityText);
     }
 
-    function getMiniatureIllustration(label, capText) {
-      const s = String(label || "").toLowerCase();
-      if (s.includes("panel") || s.includes("pix24")) return MINIATURE_MODELS.panel(capText);
-      if (s.includes("trafo") || s.includes("transformator")) return MINIATURE_MODELS.trafo(capText);
-      if (s.includes("genset") || s.includes("generator") || s.includes("pln") || s.includes("listrik") || s.includes("energi")) return MINIATURE_MODELS.genset(capText);
-      if (s.includes("chiller") || s.includes("vrv") || s.includes("ahu") || s.includes("hvac") || s.includes("cooling") || s.includes("udara")) return MINIATURE_MODELS.chiller(capText);
-      if (s.includes("roof tank") || s.includes("rwt")) return MINIATURE_MODELS.tank(capText, true);
-      if (s.includes("ground tank") || s.includes("gwt") || s.includes("tank") || s.includes("stp") || s.includes("ipal") || s.includes("air")) return MINIATURE_MODELS.tank(capText, false);
-      if (s.includes("lift") || s.includes("eskalator") || s.includes("transportasi")) return MINIATURE_MODELS.lift(capText);
-      if (s.includes("fire") || s.includes("kebakaran") || s.includes("jockey") || s.includes("pompa") || s.includes("diesel pump")) return MINIATURE_MODELS.fire(capText);
-      return MINIATURE_MODELS.building(capText);
-    }
-
-    function getCategoryIcon(kategori, capText) {
-      return getMiniatureIllustration(kategori, capText || kategori);
-    }
+    const BUILDING_META = {
+      all: {
+        title: "Kawasan Kompleks KPDJP",
+        subtitle: "Rekapitulasi 4 Gedung Utama • Jl. Jend. Gatot Subroto Kav. 40–42, Jakarta Selatan",
+        matchKeywords: ["kawasan", "terpusat", "semua"]
+      },
+      marie: {
+        title: "Gedung Mar'ie Muhammad",
+        subtitle: "Gedung Perkantoran Utama • 27 Lantai Atas + 3 Basement • Jl. Gatot Subroto Kav. 40–42",
+        matchKeywords: ["marie", "mar'ie", "mm"]
+      },
+      cakti: {
+        title: "Gedung Cakti",
+        subtitle: "Perkantoran & Pelayanan • 6 Lantai Atas • Kompleks KPDJP, Jakarta Selatan",
+        matchKeywords: ["cakti"]
+      },
+      buddhi: {
+        title: "Gedung Buddhi",
+        subtitle: "Perkantoran • 6 Lantai Atas • Kompleks KPDJP, Jakarta Selatan",
+        matchKeywords: ["buddhi"]
+      },
+      bhakti: {
+        title: "Gedung Bhakti",
+        subtitle: "Perkantoran • 16 Lantai Atas • Kompleks KPDJP, Jakarta Selatan",
+        matchKeywords: ["bhakti"]
+      }
+    };
 
     const urlParams = new URLSearchParams(window.location.search);
     const paramGedung = (urlParams.get("gedung") || "all").toLowerCase();
@@ -622,543 +624,189 @@
     let appData = null;
     let currentBuilding = ["all", "marie", "cakti", "buddhi", "bhakti"].includes(paramGedung) ? paramGedung : "all";
     let currentTab = ["profil", "peralatan", "telepon", "kawasan"].includes(paramTab) ? paramTab : "profil";
-    let searchTimer = null;
-
-    const BUILDING_META = {
-      all: {
-        title: "Kawasan Kompleks KPDJP",
-        subtitle: "Rekapitulasi 4 Gedung Utama • Jl. Gatot Subroto Kav. 40–42, Jakarta Selatan",
-        alatFilter: null,
-        badge: "KOMPLEKS TERPADU",
-        floorsInfo: "4 Gedung • Arsitektur, MEP & Utilitas Terpusat",
-        matchKeywords: ["kawasan", "terpusat", "semua"]
-      },
-      marie: {
-        title: "Gedung Mar'ie Muhammad",
-        subtitle: "Gedung Perkantoran Utama • 27 Lantai Atas + 3 Basement • Tinggi 140,01 m",
-        alatFilter: "marie",
-        badge: "HIGH-RISE TOWER",
-        floorsInfo: "27 Lt Atas + 3 Basement • PLN 9.960 kVA • Trafo 3.150 kVA • Genset 2.500 kVA • Chiller 675 TR",
-        matchKeywords: ["marie", "mar'ie", "mm"]
-      },
-      cakti: {
-        title: "Gedung Cakti",
-        subtitle: "Perkantoran & Pelayanan • 6 Lantai • Tinggi 28 m • GFA 1.262 m²",
-        alatFilter: "cakti",
-        badge: "PELAYANAN & KANTOR",
-        floorsInfo: "6 Lantai • PLN 1.370 kVA • Trafo 1.250 kVA • Daikin VRV",
-        matchKeywords: ["cakti"]
-      },
-      buddhi: {
-        title: "Gedung Buddhi",
-        subtitle: "Perkantoran • 6 Lantai • Tinggi 28 m • GFA 1.262 m²",
-        alatFilter: "buddhi",
-        badge: "GEDUNG KANTOR",
-        floorsInfo: "6 Lantai • PLN 3.400 kVA • Trafo 1.250 kVA • VRV / Split Duct",
-        matchKeywords: ["buddhi"]
-      },
-      bhakti: {
-        title: "Gedung Bhakti",
-        subtitle: "Perkantoran • 16 Lantai • Tinggi 71,09 m • GFA 1.038 m²",
-        alatFilter: "bhakti",
-        badge: "MID-HIGH RISE",
-        floorsInfo: "16 Lantai • PLN 5.190 kVA • Trafo 2.000 / 1.600 kVA • Chiller / VRV",
-        matchKeywords: ["bhakti"]
-      }
-    };
-
-    const TAB_VISUALS = {
-      profil: {
-        tag: "ARSITEKTUR & SPESIFIKASI TEKNIS",
-        desc: "Kartu visual karakter gedung, jumlah lantai, ketinggian, daya listrik, trafo, genset & utilitas utama.",
-        svg: `
-          <svg viewBox="0 0 184 108" class="w-40 sm:w-48 h-24 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="92" cy="99" rx="74" ry="6" fill="#0F172A" fill-opacity="0.45"/>
-            <!-- Gedung Kartun Kiri -->
-            <rect x="20" y="28" width="42" height="68" rx="10" fill="#60A5FA" stroke="#0F172A" stroke-width="3"/>
-            <circle cx="34" cy="52" r="3.5" fill="#0F172A"/>
-            <circle cx="48" cy="52" r="3.5" fill="#0F172A"/>
-            <path d="M37 60C39 63 43 63 45 60" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
-            <!-- Menara Kartun Tengah -->
-            <rect x="70" y="12" width="48" height="84" rx="12" fill="#FBBF24" stroke="#0F172A" stroke-width="3"/>
-            <circle cx="85" cy="40" r="4" fill="#0F172A"/>
-            <circle cx="103" cy="40" r="4" fill="#0F172A"/>
-            <circle cx="86.3" cy="38.7" r="1.3" fill="#FFFFFF"/>
-            <circle cx="104.3" cy="38.7" r="1.3" fill="#FFFFFF"/>
-            <path d="M90 49C92.5 53 95.5 53 98 49" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
-            <circle cx="80" cy="47" r="3" fill="#FB7185" fill-opacity="0.65"/>
-            <circle cx="108" cy="47" r="3" fill="#FB7185" fill-opacity="0.65"/>
-            <!-- Mini Gedung Kartun Kanan -->
-            <rect x="126" y="40" width="38" height="56" rx="9" fill="#34D399" stroke="#0F172A" stroke-width="3"/>
-            <circle cx="139" cy="62" r="3" fill="#0F172A"/>
-            <circle cx="151" cy="62" r="3" fill="#0F172A"/>
-            <path d="M142 69C144 71.5 146 71.5 148 69" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
-          </svg>
-        `
-      },
-      peralatan: {
-        tag: "KARAKTER UTILITAS & PERALATAN UTAMA",
-        desc: "Ilustrasi kartun genset, trafo, chiller, pompa kebakaran, tanki & lift lengkap dengan kapasitas & lokasi.",
-        svg: `
-          <svg viewBox="0 0 184 108" class="w-40 sm:w-48 h-24 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="92" cy="99" rx="74" ry="6" fill="#0F172A" fill-opacity="0.45"/>
-            <!-- Genset Kartun Ceria -->
-            <rect x="18" y="26" width="76" height="64" rx="14" fill="#FACC15" stroke="#0F172A" stroke-width="3"/>
-            <rect x="74" y="34" width="14" height="22" rx="4" fill="#FB923C" stroke="#0F172A" stroke-width="2.5"/>
-            <circle cx="42" cy="52" r="4.5" fill="#0F172A"/>
-            <circle cx="60" cy="52" r="4.5" fill="#0F172A"/>
-            <circle cx="43.5" cy="50.5" r="1.5" fill="#FFFFFF"/>
-            <circle cx="61.5" cy="50.5" r="1.5" fill="#FFFFFF"/>
-            <path d="M46 62C49 66 53 66 56 62" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M51 28L45 38H52L49 46L57 35H50L51 28Z" fill="#EF4444" stroke="#0F172A" stroke-width="1.5" stroke-linejoin="round"/>
-            <!-- Trafo / Energi Kartun Kanan -->
-            <circle cx="134" cy="58" r="28" fill="#38BDF8" stroke="#0F172A" stroke-width="3"/>
-            <circle cx="126" cy="54" r="3.8" fill="#0F172A"/>
-            <circle cx="142" cy="54" r="3.8" fill="#0F172A"/>
-            <path d="M129 64C132 68 136 68 139 64" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
-          </svg>
-        `
-      },
-      telepon: {
-        tag: "DIREKTORI KOMUNIKASI & EKSTENSI",
-        desc: "Tabel direktori lantai/direktorat & nomor ekstensi intern maupun telepon ekstern.",
-        svg: `
-          <svg viewBox="0 0 184 108" class="w-40 sm:w-48 h-24 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="92" cy="99" rx="72" ry="6" fill="#0F172A" fill-opacity="0.45"/>
-            <rect x="34" y="20" width="116" height="68" rx="18" fill="#A78BFA" stroke="#0F172A" stroke-width="3"/>
-            <circle cx="72" cy="48" r="4" fill="#0F172A"/>
-            <circle cx="92" cy="48" r="4" fill="#0F172A"/>
-            <path d="M77 58C80 62 84 62 87 58" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
-            <circle cx="122" cy="54" r="12" fill="#FDE047" stroke="#0F172A" stroke-width="2.5"/>
-            <path d="M118 50C118 56 121 59 127 59L129 56L125 54L123 55C121 54 120 53 120 51L122 49L119 46L118 50Z" fill="#0F172A"/>
-          </svg>
-        `
-      },
-      kawasan: {
-        tag: "DATA KAWASAN, LAHAN & UTILITAS TERPUSAT",
-        desc: "Kartu visual luas lahan, daya listrik, tangki air/BBM, pompa kebakaran & operasional kawasan.",
-        svg: `
-          <svg viewBox="0 0 184 108" class="w-40 sm:w-48 h-24 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="92" cy="99" rx="74" ry="6" fill="#0F172A" fill-opacity="0.45"/>
-            <circle cx="56" cy="56" r="28" fill="#4ADE80" stroke="#0F172A" stroke-width="3"/>
-            <circle cx="48" cy="52" r="3.8" fill="#0F172A"/>
-            <circle cx="64" cy="52" r="3.8" fill="#0F172A"/>
-            <path d="M51 62C54 66 58 66 61 62" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
-            <circle cx="136" cy="34" r="14" fill="#FDE047" stroke="#0F172A" stroke-width="3"/>
-            <rect x="104" y="54" width="58" height="36" rx="10" fill="#F472B6" stroke="#0F172A" stroke-width="3"/>
-            <circle cx="125" cy="70" r="3.2" fill="#0F172A"/>
-            <circle cx="141" cy="70" r="3.2" fill="#0F172A"/>
-            <path d="M129 77C131.5 80 134.5 80 137 77" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
-          </svg>
-        `
-      }
-    };
+    let searchDebounceTimer = null;
 
     window.addEventListener("DOMContentLoaded", function () {
       renderQrCards();
-      renderVisualShowcase();
-      renderSystemCapacityStrip();
-      updateBuildingButtons();
-      updateTabButtons();
+      updateBuildingUI();
+      updateTabUI();
       loadData(false);
     });
 
-    function renderVisualShowcase() {
-      const bMeta = BUILDING_META[currentBuilding];
-      const tVis = TAB_VISUALS[currentTab];
-      document.getElementById("visual-showcase").innerHTML = `
-        <div class="p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div class="space-y-1.5 text-center sm:text-left">
-            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-              <span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-300 text-[10px] font-extrabold tracking-wider uppercase">
-                ${bMeta.badge}
-              </span>
-              <span class="text-[11px] font-semibold text-blue-200">${tVis.tag}</span>
-            </div>
-            <h2 class="text-base sm:text-lg font-extrabold text-white">${bMeta.title}</h2>
-            <p class="text-xs text-slate-300 max-w-xl">${tVis.desc}</p>
-            <div class="text-[11px] font-semibold text-emerald-300 pt-0.5">${bMeta.floorsInfo}</div>
-          </div>
-          <div class="bg-white/10 border border-white/20 rounded-2xl px-3 py-1.5 backdrop-blur-sm">
-            ${tVis.svg}
-          </div>
-        </div>
-      `;
+    function handleSearchDebounced() {
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(function () {
+        renderContent();
+      }, 150);
     }
 
-    function getCategoryIcon(kategori) {
-      return getSystemDiagram(kategori);
-    }
-    // Ilustrasi kartun penuh warna berkarakter untuk setiap sistem utilitas & bangunan
-    const SYSTEM_DIAGRAMS = {
-      genset: `
-        <svg viewBox="0 0 92 60" class="w-20 h-14 shrink-0 rounded-2xl bg-amber-100 p-1 cartoon-frame" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="46" cy="54" rx="34" ry="4" fill="#F59E0B" fill-opacity="0.45"/>
-          <!-- Badan Genset Kartun -->
-          <rect x="12" y="14" width="48" height="36" rx="10" fill="#FACC15" stroke="#0F172A" stroke-width="2.6"/>
-          <!-- Tangki Bahan Bakar / Panel Samping -->
-          <rect x="62" y="18" width="18" height="28" rx="6" fill="#FB923C" stroke="#0F172A" stroke-width="2.6"/>
-          <!-- Mata & Senyum Maskot Genset -->
-          <circle cx="27" cy="29" r="3.6" fill="#0F172A"/>
-          <circle cx="45" cy="29" r="3.6" fill="#0F172A"/>
-          <circle cx="28.2" cy="27.8" r="1.2" fill="#FFFFFF"/>
-          <circle cx="46.2" cy="27.8" r="1.2" fill="#FFFFFF"/>
-          <path d="M32 36C34.5 39.5 37.5 39.5 40 36" stroke="#0F172A" stroke-width="2.3" stroke-linecap="round"/>
-          <!-- Petir Energi -->
-          <path d="M71 23L67 32H72L70 40L76 30H71L71 23Z" fill="#EF4444" stroke="#0F172A" stroke-width="1.3" stroke-linejoin="round"/>
-        </svg>
-      `,
-      trafo: `
-        <svg viewBox="0 0 92 60" class="w-20 h-14 shrink-0 rounded-2xl bg-sky-100 p-1 cartoon-frame" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="46" cy="54" rx="34" ry="4" fill="#38BDF8" fill-opacity="0.4"/>
-          <!-- Koil Kartun Kiri & Kanan -->
-          <circle cx="34" cy="31" r="15" fill="#60A5FA" stroke="#0F172A" stroke-width="2.6"/>
-          <circle cx="58" cy="31" r="15" fill="#FBBF24" stroke="#0F172A" stroke-width="2.6"/>
-          <!-- Wajah Ceria pada Trafo -->
-          <circle cx="29" cy="28" r="2.8" fill="#0F172A"/>
-          <circle cx="39" cy="28" r="2.8" fill="#0F172A"/>
-          <path d="M31.5 34.5C33 37 35 37 36.5 34.5" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="53" cy="28" r="2.8" fill="#0F172A"/>
-          <circle cx="63" cy="28" r="2.8" fill="#0F172A"/>
-          <path d="M55.5 34.5C57 37 59 37 60.5 34.5" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
-          <path d="M12 12H24M68 48H80" stroke="#10B981" stroke-width="2.6" stroke-linecap="round"/>
-        </svg>
-      `,
-      panelTm: `
-        <svg viewBox="0 0 92 60" class="w-20 h-14 shrink-0 rounded-2xl bg-indigo-100 p-1 cartoon-frame" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="46" cy="54" rx="32" ry="4" fill="#818CF8" fill-opacity="0.4"/>
-          <rect x="22" y="10" width="48" height="40" rx="9" fill="#818CF8" stroke="#0F172A" stroke-width="2.6"/>
-          <circle cx="38" cy="25" r="3.4" fill="#0F172A"/>
-          <circle cx="54" cy="25" r="3.4" fill="#0F172A"/>
-          <path d="M42 32C44.5 35 47.5 35 50 32" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
-          <circle cx="33" cy="42" r="3" fill="#4ADE80" stroke="#0F172A" stroke-width="1.5"/>
-          <circle cx="46" cy="42" r="3" fill="#FACC15" stroke="#0F172A" stroke-width="1.5"/>
-          <circle cx="59" cy="42" r="3" fill="#FB7185" stroke="#0F172A" stroke-width="1.5"/>
-        </svg>
-      `,
-      pln: `
-        <svg viewBox="0 0 92 60" class="w-20 h-14 shrink-0 rounded-2xl bg-emerald-100 p-1 cartoon-frame" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="46" cy="54" rx="32" ry="4" fill="#34D399" fill-opacity="0.45"/>
-          <rect x="20" y="12" width="52" height="38" rx="11" fill="#34D399" stroke="#0F172A" stroke-width="2.6"/>
-          <circle cx="36" cy="27" r="3.5" fill="#0F172A"/>
-          <circle cx="56" cy="27" r="3.5" fill="#0F172A"/>
-          <path d="M41 35C44 38.5 48 38.5 51 35" stroke="#0F172A" stroke-width="2.3" stroke-linecap="round"/>
-          <path d="M47 14L41 25H48L45 33L53 22H46L47 14Z" fill="#FEF08A" stroke="#0F172A" stroke-width="1.4" stroke-linejoin="round"/>
-        </svg>
-      `,
-      chiller: `
-        <svg viewBox="0 0 92 60" class="w-20 h-14 shrink-0 rounded-2xl bg-cyan-100 p-1 cartoon-frame" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="46" cy="54" rx="34" ry="4" fill="#22D3EE" fill-opacity="0.45"/>
-          <rect x="12" y="14" width="68" height="36" rx="11" fill="#22D3EE" stroke="#0F172A" stroke-width="2.6"/>
-          <circle cx="28" cy="32" r="8" fill="#E0F2FE" stroke="#0F172A" stroke-width="2.2"/>
-          <circle cx="64" cy="32" r="8" fill="#E0F2FE" stroke="#0F172A" stroke-width="2.2"/>
-          <circle cx="41" cy="27" r="3" fill="#0F172A"/>
-          <circle cx="51" cy="27" r="3" fill="#0F172A"/>
-          <path d="M43 35C45 37.5 47 37.5 49 35" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
-        </svg>
-      `,
-      hvacUnit: `
-        <svg viewBox="0 0 92 60" class="w-20 h-14 shrink-0 rounded-2xl bg-teal-100 p-1 cartoon-frame" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="46" cy="54" rx="32" ry="4" fill="#2DD4BF" fill-opacity="0.45"/>
-          <circle cx="46" cy="31" r="19" fill="#5EEAD4" stroke="#0F172A" stroke-width="2.6"/>
-          <circle cx="40" cy="28" r="3" fill="#0F172A"/>
-          <circle cx="52" cy="28" r="3" fill="#0F172A"/>
-          <path d="M42.5 35C44.5 38 47.5 38 49.5 35" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M14 22C18 19 22 25 26 22" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M66 38C70 35 74 41 78 38" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round"/>
-        </svg>
-      `,
-      groundTank: `
-        <svg viewBox="0 0 92 60" class="w-20 h-14 shrink-0 rounded-2xl bg-blue-100 p-1 cartoon-frame" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="46" cy="54" rx="34" ry="4" fill="#3B82F6" fill-opacity="0.4"/>
-          <rect x="14" y="16" width="64" height="34" rx="11" fill="#60A5FA" stroke="#0F172A" stroke-width="2.6"/>
-          <path d="M16 34C26 30 36 38 46 34C56 30 66 38 76 34V39C76 44 71 48 66 48H26C21 48 16 44 16 39V34Z" fill="#2563EB"/>
-          <circle cx="37" cy="26" r="3.2" fill="#0F172A"/>
-          <circle cx="55" cy="26" r="3.2" fill="#0F172A"/>
-          <path d="M42 31C44.5 34 47.5 34 50 31" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
-        </svg>
-      `,
-      roofTank: `
-        <svg viewBox="0 0 92 60" class="w-20 h-14 shrink-0 rounded-2xl bg-sky-100 p-1 cartoon-frame" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="46" cy="54" rx="32" ry="4" fill="#0EA5E9" fill-opacity="0.4"/>
-          <rect x="24" y="11" width="44" height="38" rx="12" fill="#38BDF8" stroke="#0F172A" stroke-width="2.6"/>
-          <path d="M46 16C46 16 41 22 41 25.5C41 28.26 43.24 30.5 46 30.5C48.76 30.5 51 28.26 51 25.5C51 22 46 16 46 16Z" fill="#FEF08A" stroke="#0F172A" stroke-width="1.6"/>
-          <circle cx="38" cy="36" r="3" fill="#0F172A"/>
-          <circle cx="54" cy="36" r="3" fill="#0F172A"/>
-          <path d="M43 42C45 44.5 47 44.5 49 42" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
-        </svg>
-      `,
-      stp: `
-        <svg viewBox="0 0 92 60" class="w-20 h-14 shrink-0 rounded-2xl bg-lime-100 p-1 cartoon-frame" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="46" cy="54" rx="32" ry="4" fill="#84CC16" fill-opacity="0.45"/>
-          <circle cx="46" cy="31" r="19" fill="#A3E635" stroke="#0F172A" stroke-width="2.6"/>
-          <circle cx="39" cy="28" r="3" fill="#0F172A"/>
-          <circle cx="53" cy="28" r="3" fill="#0F172A"/>
-          <path d="M42 35C44.5 38 47.5 38 50 35" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
-          <circle cx="67" cy="16" r="4.5" fill="#E0F2FE" stroke="#0F172A" stroke-width="1.8"/>
-          <circle cx="75" cy="24" r="3" fill="#E0F2FE" stroke="#0F172A" stroke-width="1.6"/>
-        </svg>
-      `,
-      lift: `
-        <svg viewBox="0 0 92 60" class="w-20 h-14 shrink-0 rounded-2xl bg-violet-100 p-1 cartoon-frame" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="46" cy="54" rx="30" ry="4" fill="#A78BFA" fill-opacity="0.45"/>
-          <rect x="24" y="10" width="44" height="40" rx="9" fill="#C4B5FD" stroke="#0F172A" stroke-width="2.6"/>
-          <line x1="46" y1="10" x2="46" y2="50" stroke="#0F172A" stroke-width="2.2"/>
-          <circle cx="35" cy="28" r="2.8" fill="#0F172A"/>
-          <circle cx="57" cy="28" r="2.8" fill="#0F172A"/>
-          <path d="M32.5 34.5C34 37 36 37 37.5 34.5" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
-          <path d="M54.5 34.5C56 37 58 37 59.5 34.5" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      `,
-      fire: `
-        <svg viewBox="0 0 92 60" class="w-20 h-14 shrink-0 rounded-2xl bg-rose-100 p-1 cartoon-frame" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="46" cy="54" rx="30" ry="4" fill="#FB7185" fill-opacity="0.45"/>
-          <path d="M46 9C46 9 25 26 25 38C25 46.84 34.4 51 46 51C57.6 51 67 46.84 67 38C67 26 46 9 46 9Z" fill="#FB7185" stroke="#0F172A" stroke-width="2.6" stroke-linejoin="round"/>
-          <path d="M46 25C46 25 36 34 36 40C36 44.4 40.5 47 46 47C51.5 47 56 44.4 56 40C56 34 46 25 46 25Z" fill="#FDE047"/>
-          <circle cx="40" cy="36" r="2.8" fill="#0F172A"/>
-          <circle cx="52" cy="36" r="2.8" fill="#0F172A"/>
-          <path d="M43 42C45 44.5 47 44.5 49 42" stroke="#0F172A" stroke-width="2.1" stroke-linecap="round"/>
-        </svg>
-      `,
-      fireAlarm: `
-        <svg viewBox="0 0 92 60" class="w-20 h-14 shrink-0 rounded-2xl bg-orange-100 p-1 cartoon-frame" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="46" cy="54" rx="30" ry="4" fill="#FB923C" fill-opacity="0.45"/>
-          <path d="M28 42C28 28 36 18 46 18C56 18 64 28 64 42H28Z" fill="#F97316" stroke="#0F172A" stroke-width="2.6" stroke-linejoin="round"/>
-          <rect x="24" y="42" width="44" height="7" rx="3.5" fill="#FDE047" stroke="#0F172A" stroke-width="2.3"/>
-          <circle cx="40" cy="32" r="2.8" fill="#0F172A"/>
-          <circle cx="52" cy="32" r="2.8" fill="#0F172A"/>
-          <path d="M43.5 37.5C45 39.5 47 39.5 48.5 37.5" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      `,
-      building: `
-        <svg viewBox="0 0 92 60" class="w-20 h-14 shrink-0 rounded-2xl bg-amber-100 p-1 cartoon-frame" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="46" cy="54" rx="34" ry="4" fill="#F59E0B" fill-opacity="0.4"/>
-          <rect x="24" y="10" width="24" height="40" rx="8" fill="#60A5FA" stroke="#0F172A" stroke-width="2.6"/>
-          <rect x="50" y="20" width="20" height="30" rx="7" fill="#FBBF24" stroke="#0F172A" stroke-width="2.6"/>
-          <circle cx="31" cy="25" r="2.6" fill="#0F172A"/>
-          <circle cx="41" cy="25" r="2.6" fill="#0F172A"/>
-          <path d="M33.5 31.5C35 34 37 34 38.5 31.5" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="56" cy="32" r="2.3" fill="#0F172A"/>
-          <circle cx="64" cy="32" r="2.3" fill="#0F172A"/>
-          <path d="M58 37.5C59.3 39.5 60.7 39.5 62 37.5" stroke="#0F172A" stroke-width="1.9" stroke-linecap="round"/>
-        </svg>
-      `,
-      kawasan: `
-        <svg viewBox="0 0 92 60" class="w-20 h-14 shrink-0 rounded-2xl bg-emerald-100 p-1 cartoon-frame" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="46" cy="54" rx="34" ry="4" fill="#10B981" fill-opacity="0.45"/>
-          <circle cx="38" cy="32" r="18" fill="#4ADE80" stroke="#0F172A" stroke-width="2.6"/>
-          <circle cx="32" cy="29" r="2.8" fill="#0F172A"/>
-          <circle cx="44" cy="29" r="2.8" fill="#0F172A"/>
-          <path d="M35 36C37 38.8 39 38.8 41 36" stroke="#0F172A" stroke-width="2.1" stroke-linecap="round"/>
-          <circle cx="68" cy="18" r="9" fill="#FDE047" stroke="#0F172A" stroke-width="2.4"/>
-        </svg>
-      `
-    };
-
-    function getSystemDiagram(label) {
-      const s = String(label || "").toLowerCase();
-      if (s.includes("genset") || s.includes("generator")) return SYSTEM_DIAGRAMS.genset;
-      if (s.includes("trafo") || s.includes("transformator")) return SYSTEM_DIAGRAMS.trafo;
-      if (s.includes("panel") || s.includes("tm") || s.includes("kubikel") || s.includes("lvmdp")) return SYSTEM_DIAGRAMS.panelTm;
-      if (s.includes("pln") || s.includes("listrik") || s.includes("daya") || s.includes("energi")) return SYSTEM_DIAGRAMS.pln;
-      if (s.includes("chiller")) return SYSTEM_DIAGRAMS.chiller;
-      if (s.includes("vrv") || s.includes("ahu") || s.includes("cooling tower") || s.includes("hvac") || s.includes("ac") || s.includes("udara")) return SYSTEM_DIAGRAMS.hvacUnit;
-      if (s.includes("ground tank") || s.includes("gwt") || s.includes("reservoir")) return SYSTEM_DIAGRAMS.groundTank;
-      if (s.includes("roof tank") || s.includes("rwt") || s.includes("tangki atap")) return SYSTEM_DIAGRAMS.roofTank;
-      if (s.includes("stp") || s.includes("ipal") || s.includes("sanitasi") || s.includes("limbah")) return SYSTEM_DIAGRAMS.stp;
-      if (s.includes("lift") || s.includes("eskalator") || s.includes("elevator")) return SYSTEM_DIAGRAMS.lift;
-      if (s.includes("alarm") || s.includes("detektor") || s.includes("sprinkler")) return SYSTEM_DIAGRAMS.fireAlarm;
-      if (s.includes("kebakaran") || s.includes("pompa") || s.includes("hidran") || s.includes("jockey") || s.includes("fire")) return SYSTEM_DIAGRAMS.fire;
-      if (s.includes("kawasan") || s.includes("lahan") || s.includes("rth")) return SYSTEM_DIAGRAMS.kawasan;
-      return SYSTEM_DIAGRAMS.building;
-    }
-
-    function renderVisualShowcase() {
-      const bMeta = BUILDING_META[currentBuilding];
-      const tVis = TAB_VISUALS[currentTab];
-      document.getElementById("visual-showcase").innerHTML = `
-        <div class="p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div class="space-y-1.5 text-center sm:text-left">
-            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-              <span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-300 text-[10px] font-extrabold tracking-wider uppercase">
-                ${bMeta.badge}
-              </span>
-              <span class="text-[11px] font-semibold text-blue-200">${tVis.tag}</span>
-            </div>
-            <h2 class="text-base sm:text-lg font-extrabold text-white">${bMeta.title}</h2>
-            <p class="text-xs text-slate-300 max-w-xl">${tVis.desc}</p>
-            <div class="text-[11px] font-semibold text-emerald-300 pt-0.5">${bMeta.floorsInfo}</div>
-          </div>
-          <div class="bg-white/5 border border-white/10 rounded-2xl p-2 backdrop-blur-sm">
-            ${tVis.svg}
-          </div>
-        </div>
-      `;
-    }
-
-    function findParam(keyword) {
-      if (!appData || !Array.isArray(appData.profil)) return "-";
-      const item = appData.profil.find(function (p) {
-        return String(p.parameter || "").toLowerCase().includes(keyword.toLowerCase());
+    function findProfilValue(keyword) {
+      if (!appData || !Array.isArray(appData.profil)) return "";
+      const kw = String(keyword || "").toLowerCase();
+      const row = appData.profil.find(function (p) {
+        return String(p.parameter || "").toLowerCase().includes(kw) ||
+          String(p.kategori || "").toLowerCase().includes(kw);
       });
-      if (!item) return "-";
-      return currentBuilding === "all" ? (item.rekap || "-") : (item[currentBuilding] || "-");
+      if (!row) return "";
+      if (currentBuilding === "all") return row.rekap || row.marie || "";
+      return row[currentBuilding] || row.rekap || "";
     }
 
-    function findKawasan(keyword) {
-      if (!appData || !Array.isArray(appData.kawasan)) return "-";
-      const item = appData.kawasan.find(function (k) {
-        return String(k.parameter || "").toLowerCase().includes(keyword.toLowerCase());
-      });
-      return item ? (item.isian || "-") : "-";
-    }
-
-    function matchesBuildingEquipment(lokasiGedung) {
-      const loc = String(lokasiGedung || "").toLowerCase();
+    function matchesBuilding(lokasi) {
       if (currentBuilding === "all") return true;
+      const loc = String(lokasi || "").toLowerCase();
       const keywords = BUILDING_META[currentBuilding].matchKeywords || [currentBuilding];
-      return keywords.some(function (kw) { return loc.includes(kw); });
+      return keywords.some(function (k) { return loc.includes(k); });
     }
 
-    function formatEquipSummary(list) {
-      if (!list || list.length === 0) return "Cek tab Utilitas";
-      return list.slice(0, 3).map(function (it) {
-        const cap = it.kapasitas && it.kapasitas !== "-" ? it.kapasitas : "";
-        const qty = it.jumlah && it.jumlah !== "-" ? ` (${it.jumlah})` : "";
-        const merk = it.merk && it.merk !== "-" ? ` • ${it.merk}` : "";
-        return `${it.nama}${cap ? " " + cap : ""}${qty}${merk}`;
-      }).join(" | ");
-    }
-
-    function renderQuickSpecsPanel() {
-      const panel = document.getElementById("quick-specs-panel");
+    function renderKeySpecsPanel() {
+      const panel = document.getElementById("key-specs-panel");
       if (!panel) return;
 
       const meta = BUILDING_META[currentBuilding];
-      const ltAtas = findParam("Jumlah Lantai Atas");
-      const tinggiGfa = findParam("Ketinggian Gedung");
-      const dayaPln = findParam("Daya Listrik") !== "-" ? findParam("Daya Listrik") : findKawasan("Daya Listrik");
-
-      const eqAll = (appData && Array.isArray(appData.peralatan))
-        ? appData.peralatan.filter(function (a) { return matchesBuildingEquipment(a.lokasiGedung); })
+      const eqList = (appData && Array.isArray(appData.peralatan))
+        ? appData.peralatan.filter(function (item) { return matchesBuilding(item.lokasiGedung); })
         : [];
 
-      const gensets = eqAll.filter(function (a) { return /genset/i.test(a.nama + " " + a.sistem); });
-      const trafos = eqAll.filter(function (a) { return /trafo|transformator/i.test(a.nama + " " + a.sistem); });
-      const acs = eqAll.filter(function (a) { return /chiller|vrv|ahu|tata udara|cooling tower/i.test(a.nama + " " + a.sistem); });
-      const groundTanks = eqAll.filter(function (a) { return /ground tank|gwt/i.test(a.nama); });
-      const roofTanks = eqAll.filter(function (a) { return /roof tank|rwt/i.test(a.nama); });
-      const lifts = eqAll.filter(function (a) { return /lift|eskalator|transportasi vertikal/i.test(a.nama + " " + a.sistem); });
-      const fires = eqAll.filter(function (a) { return /jockey|electric pump|diesel pump|fire alarm|kebakaran/i.test(a.nama + " " + a.sistem); });
+      const gensetEq = eqList.find(function (e) { return /genset/i.test(e.nama + " " + e.sistem); });
+      const trafoEq = eqList.find(function (e) { return /trafo|transformator/i.test(e.nama + " " + e.sistem); });
+      const plnEq = eqList.find(function (e) { return /pln|listrik/i.test(e.nama + " " + e.kapasitas); });
+      const hvacEq = eqList.find(function (e) { return /chiller|vrv|hvac|ac/i.test(e.nama + " " + e.sistem); });
+      const gwtEq = eqList.find(function (e) { return /ground tank|gwt/i.test(e.nama + " " + e.kapasitas); });
+      const rwtEq = eqList.find(function (e) { return /roof tank|rwt/i.test(e.nama + " " + e.kapasitas); });
+      const mepEq = eqList.find(function (e) { return /lift|fire|kebakaran|mep/i.test(e.nama + " " + e.sistem); });
 
-      const lantaiVal = ltAtas !== "-" ? ltAtas : "27 Lt + 3 Basement";
-      const plnVal = dayaPln !== "-" ? dayaPln : "9.960 kVA";
-      const trafoVal = trafos.length > 0 ? `${trafos[0].kapasitas} (${trafos[0].jumlah})` : (findParam("Transformator") !== "-" ? findParam("Transformator") : "3.150 kVA");
-      const gensetVal = gensets.length > 0 ? `${gensets[0].kapasitas} (${gensets[0].jumlah})` : (findParam("Genset") !== "-" ? findParam("Genset") : "2.500 kVA");
-      const acVal = acs.length > 0 ? `${acs[0].kapasitas} (${acs.length} jenis)` : (findParam("Chiller") !== "-" ? findParam("Chiller") : "675 TR");
-      const gwtVal = groundTanks.length > 0 ? `${groundTanks[0].kapasitas} (${groundTanks[0].jumlah})` : "893 m³";
-      const rwtVal = roofTanks.length > 0 ? `${roofTanks[0].kapasitas} (${roofTanks[0].jumlah})` : "2 x 105 m³";
-      const liftVal = lifts.length > 0 ? `${lifts[0].kapasitas}` : `${lifts.length} Lift • ${fires.length} Fire`;
+      const lantaiVal = findProfilValue("Jumlah Lantai") || (currentBuilding === "bhakti" ? "16 Lt Atas" : currentBuilding === "cakti" || currentBuilding === "buddhi" ? "6 Lt Atas" : "27 Lt + 3 Bas.");
+      const tinggiSub = findProfilValue("Ketinggian Gedung") || "Tinggi & GFA Terdata";
 
-      const cards = [
+      const plnVal = findProfilValue("Daya Listrik") || (plnEq ? plnEq.kapasitas : "9.960 kVA");
+      const plnSub = plnEq ? `${plnEq.merk} • ${plnEq.ruang}` : "Suplai Daya Utama Gedung";
+
+      const trafoVal = trafoEq ? `${trafoEq.kapasitas}` : (findProfilValue("Transformator") || "3.150 kVA");
+      const trafoSub = trafoEq ? `${trafoEq.jumlah} • ${trafoEq.merk} (${trafoEq.ruang})` : "Transformator Distribusi";
+
+      const gensetVal = gensetEq ? `${gensetEq.kapasitas}` : (findProfilValue("Genset") || "2.500 kVA");
+      const gensetSub = gensetEq ? `${gensetEq.jumlah} • ${gensetEq.merk} (${gensetEq.ruang})` : "Genset Cadangan Utama";
+
+      const hvacVal = hvacEq ? `${hvacEq.kapasitas}` : (findProfilValue("Chiller") || "675 TR");
+      const hvacSub = hvacEq ? `${hvacEq.jumlah} • ${hvacEq.merk} (${hvacEq.ruang})` : "Chiller / AC VRV";
+
+      const gwtVal = gwtEq ? gwtEq.kapasitas : "893 m³";
+      const gwtSub = gwtEq ? `${gwtEq.jumlah} • ${gwtEq.ruang}` : "Ground Water Tank";
+
+      const rwtVal = rwtEq ? rwtEq.kapasitas : "2 x 105 m³";
+      const rwtSub = rwtEq ? `${rwtEq.jumlah} • ${rwtEq.ruang}` : "Roof Water Tank";
+
+      const mepVal = mepEq ? mepEq.kapasitas : "Lift & Fire Pump";
+      const mepSub = mepEq ? `${mepEq.merk} • ${mepEq.ruang}` : "Utilitas Gedung";
+
+      const tiles = [
         {
-          label: "Jumlah Lantai",
+          title: "Jumlah Lantai",
+          tag: "LANTAI",
+          tagClass: "bg-blue-50 text-blue-700 border-blue-200",
           value: lantaiVal,
-          sub: tinggiGfa !== "-" ? tinggiGfa : "Struktur Bangunan",
-          badge: "LANTAI",
-          color: "bg-blue-50 text-blue-700 border-blue-200",
-          miniature: MINIATURE_MODELS.building(lantaiVal),
+          sub: tinggiSub,
+          cartoon: CARTOON_ILLUSTRATIONS.building(lantaiVal),
           onClick: "switchTab('profil')"
         },
         {
-          label: "Listrik PLN",
+          title: "Listrik PLN",
+          tag: "PLN",
+          tagClass: "bg-amber-50 text-amber-800 border-amber-200",
           value: plnVal,
-          sub: "Suplai Daya Utama 20 kV",
-          badge: "PLN",
-          color: "bg-amber-50 text-amber-800 border-amber-200",
-          miniature: MINIATURE_MODELS.genset(plnVal),
-          onClick: "filterQuickSearch('PLN')"
-        },
-        {
-          label: "Transformator",
-          value: trafoVal,
-          sub: trafos.length > 0 ? `${trafos[0].merk} • ${trafos[0].ruang}` : "Dry-Type / Step-Down",
-          badge: "TRAFO",
-          color: "bg-indigo-50 text-indigo-700 border-indigo-200",
-          miniature: MINIATURE_MODELS.trafo(trafoVal),
-          onClick: "filterQuickSearch('Trafo')"
-        },
-        {
-          label: "Genset",
-          value: gensetVal,
-          sub: gensets.length > 0 ? `${gensets[0].merk} • ${gensets[0].ruang}` : "Cadangan Daya AMF/ATS",
-      const items = [
-        {
-          title: "Genset Utama",
-          cap: gensetVal,
-          sub: s.gensetSub,
-          diagram: SYSTEM_DIAGRAMS.genset,
-          badge: "bg-amber-100 text-amber-900 border border-amber-300",
-          filterTerm: "genset"
+          sub: plnSub,
+          cartoon: CARTOON_ILLUSTRATIONS.pln(plnVal),
+          onClick: "filterByKeyword('PLN')"
         },
         {
           title: "Transformator",
-          cap: trafoVal,
-          sub: s.trafoSub,
-          diagram: SYSTEM_DIAGRAMS.trafo,
-          badge: "bg-sky-100 text-sky-900 border border-sky-300",
-          filterTerm: "trafo"
+          tag: "TRAFO",
+          tagClass: "bg-indigo-50 text-indigo-700 border-indigo-200",
+          value: trafoVal,
+          sub: trafoSub,
+          cartoon: CARTOON_ILLUSTRATIONS.trafo(trafoVal),
+          onClick: "filterByKeyword('Trafo')"
         },
         {
-          title: "Chiller / HVAC",
-          cap: chillerVal,
-          sub: s.chillerSub,
-          diagram: SYSTEM_DIAGRAMS.chiller,
-          badge: "bg-cyan-100 text-cyan-900 border border-cyan-300",
-          filterTerm: "chiller"
+          title: "Genset",
+          tag: "GENSET",
+          tagClass: "bg-orange-50 text-orange-800 border-orange-200",
+          value: gensetVal,
+          sub: gensetSub,
+          cartoon: CARTOON_ILLUSTRATIONS.genset(gensetVal),
+          onClick: "filterByKeyword('Genset')"
         },
         {
-          title: "Daya PLN",
-          cap: plnVal,
-          sub: s.plnSub,
-          diagram: SYSTEM_DIAGRAMS.pln,
-          badge: "bg-emerald-100 text-emerald-900 border border-emerald-300",
-          filterTerm: "pln"
+          title: "AC / Chiller / VRV",
+          tag: "HVAC",
+          tagClass: "bg-cyan-50 text-cyan-800 border-cyan-200",
+          value: hvacVal,
+          sub: hvacSub,
+          cartoon: CARTOON_ILLUSTRATIONS.hvac(hvacVal),
+          onClick: "filterByKeyword('Chiller')"
         },
         {
-          title: s.lahanLabel,
-          cap: lahanVal,
-          sub: s.lahanSub,
-          diagram: SYSTEM_DIAGRAMS.building,
-          badge: "bg-violet-100 text-violet-900 border border-violet-300",
-          filterTerm: ""
+          title: "Ground Tank",
+          tag: "GWT",
+          tagClass: "bg-emerald-50 text-emerald-800 border-emerald-200",
+          value: gwtVal,
+          sub: gwtSub,
+          cartoon: CARTOON_ILLUSTRATIONS.groundTank(gwtVal),
+          onClick: "filterByKeyword('Ground Tank')"
+        },
+        {
+          title: "Roof Tank",
+          tag: "RWT",
+          tagClass: "bg-teal-50 text-teal-800 border-teal-200",
+          value: rwtVal,
+          sub: rwtSub,
+          cartoon: CARTOON_ILLUSTRATIONS.roofTank(rwtVal),
+          onClick: "filterByKeyword('Roof Tank')"
+        },
+        {
+          title: "Lift & Proteksi Fire",
+          tag: "MEP",
+          tagClass: "bg-rose-50 text-rose-700 border-rose-200",
+          value: mepVal,
+          sub: mepSub,
+          cartoon: CARTOON_ILLUSTRATIONS.mep(mepVal),
+          onClick: "filterByKeyword('Lift')"
         }
       ];
 
       panel.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
           <div>
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-100">
-              RINGKASAN MINIATUR &amp; KAPASITAS PER GEDUNG
+            <span class="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-[11px] font-extrabold tracking-wider uppercase">
+              RINGKASAN TEKNIS PER GEDUNG
             </span>
-            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mt-1">
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
               Spesifikasi Kunci &mdash; ${meta.title}
-            </h3>
+            </h2>
           </div>
-          <span class="text-[11px] text-slate-400 font-medium">Klik kartu untuk filter detail</span>
+          <span class="text-xs text-slate-400 font-medium">Klik kartu untuk melihat detail</span>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          ${cards.map(function (it) {
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          ${tiles.map(function (t) {
             return `
-              <button type="button" onclick="${it.onClick}" class="text-left p-3.5 rounded-2xl border border-slate-200/80 hover:border-blue-300 bg-slate-50/50 hover:bg-white transition cursor-pointer flex flex-col justify-between gap-2.5">
+              <button
+                type="button"
+                onclick="${t.onClick}"
+                class="text-left p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-blue-400 hover:shadow-md transition-all cursor-pointer flex flex-col justify-between gap-3"
+              >
                 <div class="flex items-start justify-between gap-2">
-                  ${it.miniature}
-                  <span class="px-2 py-0.5 rounded-md text-[9px] font-extrabold border shrink-0 ${it.color}">${it.badge}</span>
+                  <span class="text-xs font-semibold text-slate-500">${t.title}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold border shrink-0 ${t.tagClass}">${t.tag}</span>
                 </div>
-                <div>
-                  <div class="text-[11px] font-bold text-slate-500">${it.label}</div>
-                  <div class="mt-1 inline-block px-2.5 py-0.5 rounded-lg bg-blue-50 text-blue-950 border border-blue-200/80 text-xs sm:text-sm font-extrabold leading-snug">${it.value}</div>
-                  <div class="text-[10px] text-slate-500 line-clamp-2 leading-relaxed mt-1.5">${it.sub}</div>
+
+                <div class="flex items-center gap-3">
+                  ${t.cartoon}
+                  <div class="min-w-0">
+                    <div class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight break-words">${t.value}</div>
+                    <div class="text-[11px] text-slate-500 mt-1 line-clamp-2">${t.sub}</div>
+                  </div>
                 </div>
               </button>
             `;
@@ -1167,7 +815,7 @@
       `;
     }
 
-    function filterQuickSearch(keyword) {
+    function filterByKeyword(keyword) {
       switchTab("peralatan");
       const input = document.getElementById("search-input");
       input.value = keyword;
@@ -1196,11 +844,11 @@
         : "https://profilgedungkpdjp-sage.vercel.app";
       const targets = [
         { id: "all", path: "/", title: "KAWASAN KPDJP", desc: "Profil Lengkap Semua Gedung & Direktori Telepon" },
-        { id: "marie", path: "/?gedung=marie", title: "GD. MAR'IE MUHAMMAD", desc: "Spesifikasi, Peralatan Utama & No. Telepon Gedung" },
-        { id: "cakti", path: "/?gedung=cakti", title: "GEDUNG CAKTI", desc: "Spesifikasi, Peralatan Utama & No. Telepon Gedung" },
-        { id: "buddhi", path: "/?gedung=buddhi", title: "GEDUNG BUDDHI", desc: "Spesifikasi, Peralatan Utama & No. Telepon Gedung" },
-        { id: "bhakti", path: "/?gedung=bhakti", title: "GEDUNG BHAKTI", desc: "Spesifikasi, Peralatan Utama & No. Telepon Gedung" },
-        { id: "telp", path: "/?tab=telepon", title: "DIREKTORI TELEPON", desc: "Pencarian Cepat Ekstensi Intern, Ekstern & Fax" }
+        { id: "marie", path: "/?gedung=marie", title: "GD. MAR'IE MUHAMMAD", desc: "Spesifikasi, Utilitas & No. Telepon Gedung" },
+        { id: "cakti", path: "/?gedung=cakti", title: "GEDUNG CAKTI", desc: "Spesifikasi, Utilitas & No. Telepon Gedung" },
+        { id: "buddhi", path: "/?gedung=buddhi", title: "GEDUNG BUDDHI", desc: "Spesifikasi, Utilitas & No. Telepon Gedung" },
+        { id: "bhakti", path: "/?gedung=bhakti", title: "GEDUNG BHAKTI", desc: "Spesifikasi, Utilitas & No. Telepon Gedung" },
+        { id: "telp", path: "/?tab=telepon", title: "DIREKTORI TELEPON", desc: "Lantai / Direktorat & Nomor Telepon" }
       ];
       targets.forEach(function (t) {
         const fullUrl = origin + t.path;
@@ -1229,39 +877,39 @@
     async function loadData(skipCache) {
       if (!skipCache) {
         try {
-          const cached = localStorage.getItem(CACHE_KEY);
-          if (cached) {
-            const parsed = JSON.parse(cached);
+          const cachedRaw = localStorage.getItem(CACHE_KEY);
+          if (cachedRaw) {
+            const parsed = JSON.parse(cachedRaw);
             if (parsed && parsed.data) applyData(parsed.data, true);
           }
-        } catch (e) {}
+        } catch (err) {}
       }
 
       if (!appData) {
-        applyData(DEMO_FALLBACK_DATA, false);
+        applyData(FALLBACK_DATA, false);
       }
 
       try {
         document.getElementById("refresh-icon").classList.add("animate-spin");
-        const endpoint = skipCache ? `${APPS_SCRIPT_API_URL}?refresh=1` : APPS_SCRIPT_API_URL;
-        const res = await fetch(endpoint);
+        const url = skipCache ? `${APPS_SCRIPT_API_URL}?refresh=1` : APPS_SCRIPT_API_URL;
+        const res = await fetch(url);
         if (!res.ok) throw new Error("HTTP " + res.status);
         const json = await res.json();
         if (json && (Array.isArray(json.profil) || Array.isArray(json.peralatan) || Array.isArray(json.kawasan))) {
           const merged = {
             status: json.status || "ok",
-            lastUpdated: json.lastUpdated || DEMO_FALLBACK_DATA.lastUpdated,
+            lastUpdated: json.lastUpdated || FALLBACK_DATA.lastUpdated,
             warnings: Array.isArray(json.warnings) ? json.warnings : [],
-            profil: (Array.isArray(json.profil) && json.profil.length > 0) ? json.profil : DEMO_FALLBACK_DATA.profil,
-            peralatan: (Array.isArray(json.peralatan) && json.peralatan.length > 0) ? json.peralatan : DEMO_FALLBACK_DATA.peralatan,
-            kawasan: (Array.isArray(json.kawasan) && json.kawasan.length > 0) ? json.kawasan : DEMO_FALLBACK_DATA.kawasan,
+            profil: (Array.isArray(json.profil) && json.profil.length > 0) ? json.profil : FALLBACK_DATA.profil,
+            peralatan: (Array.isArray(json.peralatan) && json.peralatan.length > 0) ? json.peralatan : FALLBACK_DATA.peralatan,
+            kawasan: (Array.isArray(json.kawasan) && json.kawasan.length > 0) ? json.kawasan : FALLBACK_DATA.kawasan,
             telepon: Array.isArray(json.telepon) ? json.telepon : []
           };
           localStorage.setItem(CACHE_KEY, JSON.stringify({ timestamp: Date.now(), data: merged }));
           applyData(merged, false);
         }
       } catch (err) {
-        if (!appData) applyData(DEMO_FALLBACK_DATA, false);
+        if (!appData) applyData(FALLBACK_DATA, false);
       } finally {
         document.getElementById("refresh-icon").classList.remove("animate-spin");
       }
@@ -1269,69 +917,66 @@
 
     function forceRefresh() {
       loadData(true);
-      showToast("Memperbarui data segar dari Google Sheets...");
+      showToast("Sinkronisasi paksa (?refresh=1) dimulai...");
     }
 
     function applyData(data, fromCache) {
       appData = data;
       document.getElementById("sync-badge").innerText = (fromCache ? "Cache • " : "Live • ") + (data.lastUpdated || "");
+      const wb = document.getElementById("warning-box");
       if (data.warnings && data.warnings.length > 0) {
-        const wb = document.getElementById("warning-box");
         wb.classList.remove("hidden");
-        wb.innerText = "Catatan sinkronisasi: " + data.warnings.join(" | ");
+        wb.innerText = "Catatan data: " + data.warnings.join(" | ");
       } else {
-        document.getElementById("warning-box").classList.add("hidden");
+        wb.classList.add("hidden");
       }
       document.getElementById("loader").classList.add("hidden");
       document.getElementById("content-area").classList.remove("hidden");
       populateFloorDropdown();
-      renderAll();
+      renderKeySpecsPanel();
+      renderContent();
     }
 
     function selectBuilding(id) {
       currentBuilding = id;
-      updateBuildingButtons();
-      renderVisualShowcase();
+      updateBuildingUI();
       try {
-        const newUrl = new URL(window.location);
-        if (id === "all") newUrl.searchParams.delete("gedung");
-        else newUrl.searchParams.set("gedung", id);
-        window.history.replaceState({}, "", newUrl);
+        const u = new URL(window.location);
+        if (id === "all") u.searchParams.delete("gedung");
+        else u.searchParams.set("gedung", id);
+        window.history.replaceState({}, "", u);
       } catch (e) {}
       if (appData) {
         populateFloorDropdown();
-        renderAll();
+        renderKeySpecsPanel();
+        renderContent();
       }
     }
 
     function switchTab(tab) {
       currentTab = tab;
-      updateTabButtons();
-      renderVisualShowcase();
+      updateTabUI();
       try {
-        const newUrl = new URL(window.location);
-        if (tab === "profil") newUrl.searchParams.delete("tab");
-        else newUrl.searchParams.set("tab", tab);
-        window.history.replaceState({}, "", newUrl);
+        const u = new URL(window.location);
+        if (tab === "profil") u.searchParams.delete("tab");
+        else u.searchParams.set("tab", tab);
+        window.history.replaceState({}, "", u);
       } catch (e) {}
-      const floorSelect = document.getElementById("floor-filter");
-      if (tab === "telepon") floorSelect.classList.remove("hidden");
-      else floorSelect.classList.add("hidden");
       if (appData) renderContent();
     }
 
-    function updateBuildingButtons() {
+    function updateBuildingUI() {
       const meta = BUILDING_META[currentBuilding];
       document.getElementById("hero-title").innerText = meta.title;
       document.getElementById("hero-subtitle").innerText = meta.subtitle;
       document.querySelectorAll(".bld-btn").forEach(function (btn) {
         btn.className = btn.dataset.id === currentBuilding
-          ? "bld-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all bg-djp-navy text-white shadow-md cursor-pointer"
+          ? "bld-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all bg-slate-900 text-white shadow-sm cursor-pointer"
           : "bld-btn px-4 py-2.5 rounded-xl text-xs font-semibold transition-all text-slate-600 hover:bg-slate-100 cursor-pointer";
       });
     }
 
-    function updateTabButtons() {
+    function updateTabUI() {
       document.querySelectorAll(".tab-btn").forEach(function (btn) {
         btn.className = btn.id === "tab-" + currentTab
           ? "tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-blue-600 text-white shadow-sm cursor-pointer"
@@ -1354,11 +999,6 @@
         floors.map(function (f) { return `<option value="${f}">${f}</option>`; }).join("");
     }
 
-    function renderAll() {
-      renderQuickSpecsPanel();
-      renderContent();
-    }
-
     function renderContent() {
       const q = document.getElementById("search-input").value.toLowerCase().trim();
       const selectedFloor = document.getElementById("floor-filter").value;
@@ -1366,67 +1006,63 @@
 
       if (currentTab === "profil") {
         const filtered = (appData.profil || []).filter(function (item) {
-          return item.parameter.toLowerCase().includes(q) ||
-            item.kategori.toLowerCase().includes(q) ||
+          return !q ||
+            String(item.parameter || "").toLowerCase().includes(q) ||
+            String(item.kategori || "").toLowerCase().includes(q) ||
             String(item.marie || "").toLowerCase().includes(q) ||
             String(item.cakti || "").toLowerCase().includes(q) ||
             String(item.buddhi || "").toLowerCase().includes(q) ||
             String(item.bhakti || "").toLowerCase().includes(q) ||
             String(item.rekap || "").toLowerCase().includes(q);
         });
+
         const grouped = {};
         filtered.forEach(function (item) {
-          const cat = item.kategori || "Umum";
+          const cat = item.kategori || "Spesifikasi Gedung";
           if (!grouped[cat]) grouped[cat] = [];
           grouped[cat].push(item);
         });
+
         let html = "";
         Object.keys(grouped).forEach(function (kategori) {
           const items = grouped[kategori];
           html += `
-            <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
-              <div class="bg-slate-50/90 px-4 py-3.5 border-b border-slate-200/80 flex items-center justify-between gap-2">
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200/90 p-5 sm:p-6">
+              <div class="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
                 <div class="flex items-center gap-3">
-                  ${getCategoryIcon(kategori, kategori)}
-                  <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-djp-navy">${kategori}</h2>
+                  ${getCartoonByTopic(kategori, kategori)}
+                  <div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-extrabold uppercase tracking-wider">RINGKASAN TEKNIS PER GEDUNG</span>
+                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">${kategori}</h3>
+                  </div>
                 </div>
-                <span class="text-[11px] font-semibold text-slate-500 bg-white px-2.5 py-1 rounded-full border border-slate-200">${items.length} parameter</span>
+                <span class="text-xs text-slate-400 font-medium hidden sm:inline">Klik kartu untuk melihat detail</span>
               </div>
-              <div class="p-4 grid grid-cols-1 md:grid-cols-2 gap-3.5">
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 ${items.map(function (item) {
-                  if (currentBuilding === "all") {
-                    return `
-                      <div class="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/40 hover:bg-white hover:border-blue-300 transition flex flex-col justify-between gap-3">
-                        <div class="flex items-start justify-between gap-3">
-                          <div class="flex items-start gap-3">
-                            ${getMiniatureIllustration(item.parameter, item.rekap)}
-                            <div>
-                              <div class="text-xs sm:text-sm font-extrabold text-slate-900">${item.parameter}</div>
-                              ${item.keterangan ? `<div class="text-[11px] text-slate-500 mt-0.5">${item.keterangan}</div>` : ""}
-                            </div>
-                          </div>
-                          <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-950 border border-amber-200 text-[11px] font-extrabold shrink-0">${item.rekap}</span>
-                        </div>
-                        <div class="grid grid-cols-2 gap-2 text-xs pt-2 border-t border-slate-100">
-                          <div class="bg-blue-50/80 border border-blue-100 p-2 rounded-xl"><span class="text-[10px] font-semibold text-blue-700 block">Mar'ie Muhammad</span><span class="font-extrabold text-slate-900">${item.marie}</span></div>
-                          <div class="bg-white border border-slate-200/70 p-2 rounded-xl"><span class="text-[10px] font-semibold text-slate-500 block">Gd. Cakti</span><span class="font-bold text-slate-800">${item.cakti}</span></div>
-                          <div class="bg-white border border-slate-200/70 p-2 rounded-xl"><span class="text-[10px] font-semibold text-slate-500 block">Gd. Buddhi</span><span class="font-bold text-slate-800">${item.buddhi}</span></div>
-                          <div class="bg-white border border-slate-200/70 p-2 rounded-xl"><span class="text-[10px] font-semibold text-slate-500 block">Gd. Bhakti</span><span class="font-bold text-slate-800">${item.bhakti}</span></div>
-                        </div>
-                      </div>
-                    `;
-                  }
-                  const val = item[currentBuilding] || "-";
+                  const mainVal = currentBuilding === "all" ? (item.rekap || item.marie || "-") : (item[currentBuilding] || "-");
                   return `
-                    <div class="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/40 hover:bg-white hover:border-blue-300 transition flex items-start justify-between gap-3">
-                      <div class="flex items-start gap-3">
-                        ${getMiniatureIllustration(item.parameter, val)}
-                        <div>
-                          <div class="text-xs sm:text-sm font-extrabold text-slate-900">${item.parameter}</div>
-                          ${item.keterangan ? `<div class="text-[11px] text-slate-500 mt-0.5">${item.keterangan}</div>` : ""}
-                          <div class="mt-2 inline-block px-3 py-1 rounded-xl bg-blue-50 text-blue-950 border border-blue-200 text-xs font-extrabold">${val}</div>
+                    <div class="p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-blue-300 transition flex flex-col justify-between gap-3">
+                      <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-start gap-3">
+                          ${getCartoonByTopic(item.parameter + " " + mainVal, mainVal)}
+                          <div>
+                            <div class="text-xs font-semibold text-slate-500">${item.parameter}</div>
+                            <div class="text-base font-extrabold text-slate-900 mt-0.5">${mainVal}</div>
+                            ${item.keterangan ? `<div class="text-[11px] text-slate-500 mt-1">${item.keterangan}</div>` : ""}
+                          </div>
                         </div>
+                        <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-slate-100 text-slate-700 border border-slate-200 shrink-0">SPEC</span>
                       </div>
+                      ${currentBuilding === "all" ? `
+                        <div class="grid grid-cols-2 gap-2 pt-2.5 border-t border-slate-100 text-xs">
+                          <div class="bg-slate-50 px-2.5 py-1.5 rounded-xl"><span class="text-[10px] text-slate-400 block">Mar'ie Muhammad</span><span class="font-bold text-slate-800">${item.marie || "-"}</span></div>
+                          <div class="bg-slate-50 px-2.5 py-1.5 rounded-xl"><span class="text-[10px] text-slate-400 block">Gd. Cakti</span><span class="font-bold text-slate-800">${item.cakti || "-"}</span></div>
+                          <div class="bg-slate-50 px-2.5 py-1.5 rounded-xl"><span class="text-[10px] text-slate-400 block">Gd. Buddhi</span><span class="font-bold text-slate-800">${item.buddhi || "-"}</span></div>
+                          <div class="bg-slate-50 px-2.5 py-1.5 rounded-xl"><span class="text-[10px] text-slate-400 block">Gd. Bhakti</span><span class="font-bold text-slate-800">${item.bhakti || "-"}</span></div>
+                        </div>
+                      ` : ""}
                     </div>
                   `;
                 }).join("")}
@@ -1434,49 +1070,56 @@
             </div>
           `;
         });
-        container.innerHTML = html || emptyState();
+        container.innerHTML = html || emptyStateCard();
       } else if (currentTab === "peralatan") {
         const filtered = (appData.peralatan || []).filter(function (item) {
-          const matchBld = currentBuilding === "all" || matchesBuildingEquipment(item.lokasiGedung);
+          const matchBld = matchesBuilding(item.lokasiGedung);
           const matchQ = !q ||
-            item.nama.toLowerCase().includes(q) ||
-            item.merk.toLowerCase().includes(q) ||
-            item.sistem.toLowerCase().includes(q) ||
-            item.kapasitas.toLowerCase().includes(q) ||
-            item.ruang.toLowerCase().includes(q);
+            String(item.nama || "").toLowerCase().includes(q) ||
+            String(item.merk || "").toLowerCase().includes(q) ||
+            String(item.sistem || "").toLowerCase().includes(q) ||
+            String(item.kapasitas || "").toLowerCase().includes(q) ||
+            String(item.ruang || "").toLowerCase().includes(q);
           return matchBld && matchQ;
         });
+
         container.innerHTML = `
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            ${filtered.map(function (item) {
-              return `
-                <div class="bg-white p-4 sm:p-5 rounded-3xl shadow-sm border border-slate-200/80 hover:border-blue-300 transition flex flex-col justify-between gap-3.5">
-                  <div class="flex items-start justify-between gap-3">
-                    <div class="flex items-start gap-3">
-                      ${getMiniatureIllustration(item.sistem + " " + item.nama, item.kapasitas)}
-                      <div>
-                        <span class="inline-block px-2.5 py-0.5 rounded-lg text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-100 mb-1">${item.sistem}</span>
-                        <h3 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">${item.nama}</h3>
-                        <p class="text-xs font-medium text-slate-500 mt-0.5">${item.merk}</p>
-                        <div class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-50 text-amber-950 border border-amber-200 text-xs font-extrabold">
-                          <span>Kapasitas:</span>
-                          <span>${item.kapasitas}</span>
+          <div class="bg-white rounded-3xl shadow-sm border border-slate-200/90 p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 text-[10px] font-extrabold uppercase tracking-wider">RINGKASAN TEKNIS PER GEDUNG</span>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">Utilitas &amp; Peralatan (${BUILDING_META[currentBuilding].title})</h3>
+              </div>
+              <span class="text-xs text-slate-400 font-medium">${filtered.length} item</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${filtered.map(function (item) {
+                return `
+                  <div class="p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-blue-300 transition flex flex-col justify-between gap-3">
+                    <div class="flex items-start justify-between gap-3">
+                      <div class="flex items-start gap-3">
+                        ${getCartoonByTopic(item.sistem + " " + item.nama, item.kapasitas)}
+                        <div>
+                          <div class="text-xs font-semibold text-slate-500">${item.sistem}</div>
+                          <h4 class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">${item.nama}</h4>
+                          <div class="text-xs font-bold text-blue-800 mt-1">Kapasitas: ${item.kapasitas}</div>
+                          <div class="text-[11px] text-slate-500 mt-0.5">${item.merk}</div>
                         </div>
                       </div>
+                      <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">${item.kondisi}</span>
                     </div>
-                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">${item.kondisi}</span>
+                    <div class="grid grid-cols-2 gap-2 pt-2.5 border-t border-slate-100 text-xs">
+                      <div class="bg-slate-50 px-2.5 py-1.5 rounded-xl"><span class="text-[10px] text-slate-400 block">Jumlah Unit</span><span class="font-bold text-slate-800">${item.jumlah}</span></div>
+                      <div class="bg-slate-50 px-2.5 py-1.5 rounded-xl"><span class="text-[10px] text-slate-400 block">Lokasi</span><span class="font-bold text-slate-800">${item.lokasiGedung} &bull; ${item.ruang}</span></div>
+                    </div>
                   </div>
-                  <div class="grid grid-cols-2 gap-2 pt-3 border-t border-slate-100 text-xs">
-                    <div class="bg-slate-50 p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block">Jumlah Unit</span><span class="font-bold text-slate-800">${item.jumlah}</span></div>
-                    <div class="bg-slate-50 p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block">Penempatan</span><span class="font-bold text-slate-800">${item.lokasiGedung} &bull; ${item.ruang}</span></div>
-                  </div>
-                </div>
-              `;
-            }).join("") || emptyState()}
+                `;
+              }).join("") || emptyStateCard()}
+            </div>
           </div>
         `;
       } else if (currentTab === "telepon") {
-        // Format tabel khusus untuk data lantai / unit / direktorat & nomor telepon
+        // Tab Telepon memakai tabel khusus untuk data lantai / direktorat & nomor telepon
         const filtered = (appData.telepon || []).filter(function (item) {
           const matchBld = currentBuilding === "all" || item.gedung === currentBuilding;
           const matchFloor = selectedFloor === "all" || item.lantai === selectedFloor;
@@ -1491,22 +1134,25 @@
         });
 
         if (filtered.length === 0) {
-          container.innerHTML = emptyState("Data lantai / direktorat & nomor telepon belum tersedia pada filter ini.");
+          container.innerHTML = emptyStateCard("Belum ada data lantai / direktorat & nomor telepon untuk filter saat ini.");
           return;
         }
 
         container.innerHTML = `
           <div class="bg-white rounded-3xl shadow-sm border border-slate-200/90 overflow-hidden">
-            <div class="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between">
-              <span class="text-xs font-extrabold uppercase tracking-wider">Tabel Lantai / Direktorat &amp; Nomor Telepon</span>
-              <span class="text-[11px] text-amber-300 font-semibold">${filtered.length} baris</span>
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-extrabold uppercase tracking-wider">DIREKTORI KONTAK</span>
+                <h3 class="text-base font-extrabold text-slate-900 mt-0.5">Lantai / Direktorat &amp; Nomor Telepon</h3>
+              </div>
+              <span class="text-xs font-semibold text-slate-500">${filtered.length} entri</span>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-xs sm:text-sm">
                 <thead>
                   <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
                     <th class="py-3 px-4">Gedung &amp; Lantai</th>
-                    <th class="py-3 px-4">Direktorat / Unit Kerja</th>
+                    <th class="py-3 px-4">Direktorat / Unit</th>
                     <th class="py-3 px-4">Uraian</th>
                     <th class="py-3 px-4 text-right">Telepon / Ekstensi</th>
                   </tr>
@@ -1514,13 +1160,13 @@
                 <tbody class="divide-y divide-slate-100">
                   ${filtered.map(function (item) {
                     return `
-                      <tr class="hover:bg-slate-50/70 transition">
+                      <tr class="hover:bg-slate-50/80 transition">
                         <td class="py-3 px-4 font-bold text-slate-800">${item.gedungLabel || "-"} &bull; ${item.lantai || "-"}</td>
                         <td class="py-3 px-4 font-semibold text-slate-700">${item.direktorat || item.unit || "-"}</td>
                         <td class="py-3 px-4 text-slate-600">${item.uraian || item.unit || "-"}</td>
                         <td class="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">
-                          ${item.intern && item.intern !== "-" ? `<button onclick="copyPhone('${item.intern}')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200 cursor-pointer">Ext: ${item.intern}</button>` : ""}
-                          ${item.ekstern && item.ekstern !== "-" ? `<button onclick="copyPhone('${item.ekstern}')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 cursor-pointer">Telp: ${item.ekstern}</button>` : ""}
+                          ${item.intern && item.intern !== "-" ? `<button type="button" onclick="copyNumber('${item.intern}')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 cursor-pointer">Ext: ${item.intern}</button>` : ""}
+                          ${item.ekstern && item.ekstern !== "-" ? `<button type="button" onclick="copyNumber('${item.ekstern}')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 cursor-pointer">Telp: ${item.ekstern}</button>` : ""}
                           ${item.fax && item.fax !== "-" ? `<span class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-600">Fax: ${item.fax}</span>` : ""}
                         </td>
                       </tr>
@@ -1533,67 +1179,77 @@
         `;
       } else if (currentTab === "kawasan") {
         const filtered = (appData.kawasan || []).filter(function (item) {
-          return item.parameter.toLowerCase().includes(q) ||
-            item.kategori.toLowerCase().includes(q) ||
-            item.isian.toLowerCase().includes(q) ||
+          return !q ||
+            String(item.parameter || "").toLowerCase().includes(q) ||
+            String(item.kategori || "").toLowerCase().includes(q) ||
+            String(item.isian || "").toLowerCase().includes(q) ||
             String(item.satuan || "").toLowerCase().includes(q);
         });
-        const grouped = {};
-        filtered.forEach(function (item) {
-          const cat = item.kategori || "Kawasan";
-          if (!grouped[cat]) grouped[cat] = [];
-          grouped[cat].push(item);
-        });
-        let html = "";
-        Object.keys(grouped).forEach(function (kategori) {
-          const items = grouped[kategori];
-          html += `
-            <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
-              <div class="bg-slate-50/90 px-4 py-3.5 border-b border-slate-200/80 flex items-center justify-between gap-2">
-                <div class="flex items-center gap-3">
-                  ${getCategoryIcon(kategori, kategori)}
-                  <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-djp-navy">${kategori}</h2>
-                </div>
-                <span class="text-[11px] font-semibold text-slate-500 bg-white px-2.5 py-1 rounded-full border border-slate-200">${items.length} item</span>
+
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl shadow-sm border border-slate-200/90 p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[10px] font-extrabold uppercase tracking-wider">RINGKASAN TEKNIS KAWASAN</span>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">Data Kawasan Kompleks KPDJP</h3>
               </div>
-              <div class="p-4 grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                ${items.map(function (item) {
-                  return `
-                    <div class="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/40 hover:bg-white hover:border-blue-300 transition flex items-start justify-between gap-3">
-                      <div class="flex items-start gap-3">
-                        ${getMiniatureIllustration(item.parameter + " " + item.isian, item.isian)}
-                        <div>
-                          <div class="text-xs sm:text-sm font-extrabold text-slate-900">${item.parameter}</div>
-                          ${item.satuan ? `<div class="text-[11px] text-slate-500 mt-0.5">${item.satuan}</div>` : ""}
-                          <div class="mt-2 inline-block px-3 py-1 rounded-xl bg-amber-50 text-amber-950 border border-amber-200 text-xs font-extrabold whitespace-pre-line">${item.isian}</div>
-                        </div>
+              <span class="text-xs text-slate-400 font-medium">${filtered.length} item</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${filtered.map(function (item) {
+                return `
+                  <div class="p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-blue-300 transition flex items-start justify-between gap-3">
+                    <div class="flex items-start gap-3">
+                      ${getCartoonByTopic(item.parameter + " " + item.isian, item.isian)}
+                      <div>
+                        <div class="text-xs font-semibold text-slate-500">${item.kategori || "Kawasan"}</div>
+                        <h4 class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">${item.parameter}</h4>
+                        <div class="text-sm font-extrabold text-blue-900 mt-1">${item.isian}</div>
+                        ${item.satuan ? `<div class="text-[11px] text-slate-500 mt-0.5">${item.satuan}</div>` : ""}
                       </div>
                     </div>
-                  `;
-                }).join("")}
-              </div>
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-slate-100 text-slate-700 border border-slate-200 shrink-0">KAWASAN</span>
+                  </div>
+                `;
+              }).join("") || emptyStateCard()}
             </div>
-          `;
-        });
-        container.innerHTML = html || emptyState();
+          </div>
+        `;
       }
     }
 
-    function copyPhone(raw) {
-      const clean = raw.replace(/[^0-9]/g, "");
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(clean || raw);
-      showToast("Nomor disalin: " + (clean || raw));
+    function copyNumber(raw) {
+      const cleaned = String(raw || "").replace(/[^0-9]/g, "") || String(raw || "");
+      let copied = false;
+      try {
+        const tempInput = document.createElement("input");
+        tempInput.value = cleaned;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        copied = document.execCommand("copy");
+        document.body.removeChild(tempInput);
+      } catch (e) {}
+      if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cleaned).catch(function () {});
+      }
+      showToast("Nomor disalin: " + cleaned);
     }
 
     function showToast(msg) {
       const toast = document.getElementById("toast");
       toast.innerText = msg;
       toast.classList.remove("opacity-0");
-      setTimeout(function () { toast.classList.add("opacity-0"); }, 2000);
+      setTimeout(function () {
+        toast.classList.add("opacity-0");
+      }, 2000);
     }
 
-    function emptyState(customText) {
-      return `<div class="bg-white p-10 rounded-3xl text-center border border-slate-200/80"><p class="text-sm font-semibold text-slate-500">${customText || "Data tidak ditemukan untuk filter atau kata kunci ini."}</p></div>`;
+    function emptyStateCard(message) {
+      return `
+        <div class="bg-white p-8 rounded-2xl text-center border border-slate-200/90 col-span-full">
+          <p class="text-sm font-semibold text-slate-500">${message || "Data tidak ditemukan untuk filter atau kata kunci ini."}</p>
+        </div>
+      `;
     }
   </script>
 </body>
