@@ -1,1312 +1,669 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
-  <!-- Metadata viewport responsif untuk seluruh ukuran layar -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Informasi &amp; Profil Gedung KPDJP</title>
-  <!-- Tailwind CSS & QRCode.js -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <!-- Tipografi Plus Jakarta Sans -->
+  <title>Direktori & Profil Gedung KPDJP</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif']
-          },
-          colors: {
-            djp: {
-              navy: '#0B192C',
-              blue: '#1E3E62',
-              gold: '#F59E0B'
-            }
-          }
-        }
-      }
-    };
-  </script>
   <style>
-    /* Utilitas scrollbar tersembunyi pada selector horizontal */
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    /* Latar gradien hero bertema navy & aksen emas DJP */
-    .hero-pattern {
-      background-color: #0B192C;
-      background-image:
-        radial-gradient(at 88% 12%, rgba(30, 64, 175, 0.5) 0px, transparent 55%),
-        radial-gradient(at 12% 85%, rgba(245, 158, 11, 0.18) 0px, transparent 50%);
+    :root {
+      --bg: #eef2f6;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --navy: #0f2f4a;
+      --blue: #1d5d8f;
+      --teal: #0d9488;
+      --teal-soft: #ccfbf1;
+      --sec-bg: #fff7ed;
+      --sec-line: #fed7aa;
+      --sec-ink: #9a3412;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.09);
+      --r-lg: 18px;
+      --r-md: 13px;
+      --r-sm: 9px;
     }
 
-    /* Gaya cetak QR Code */
-    @media print {
-      .no-print { display: none !important; }
-      body { background: #ffffff !important; padding: 0 !important; }
-      .qr-card { break-inside: avoid; border: 2px solid #cbd5e1 !important; box-shadow: none !important; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #091d2e 0%, var(--navy) 55%, #134e6f 100%);
+      color: #fff;
+      padding: 22px 16px 58px;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .btn-sync {
+      background: #fff;
+      color: var(--navy);
+      border: none;
+      border-radius: var(--r-sm);
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-sync:active { transform: scale(0.97); }
+
+    .topbar h1 {
+      font-size: clamp(1.25rem, 3.2vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-top: 10px;
+    }
+
+    .topbar p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.84);
+      margin-top: 4px;
+      max-width: 720px;
+    }
+
+    .kpi-wrap {
+      margin-top: -38px;
+      padding: 0 16px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 14px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 760px) {
+      .kpi-card {
+        grid-template-columns: repeat(4, 1fr);
+        padding: 16px 20px;
+        gap: 14px;
+      }
+    }
+
+    .kpi-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 12px 14px;
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .kpi-num {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+
+    .filter-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      padding: 14px 16px 0;
+    }
+
+    .filter-box {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-flex {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .input-wrap {
+      position: relative;
+      flex: 1 1 240px;
+    }
+
+    .input-ico {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 15px;
+      pointer-events: none;
+    }
+
+    .search-field {
+      width: 100%;
+      padding: 11px 14px 11px 38px;
+      border-radius: var(--r-sm);
+      border: 1.5px solid var(--line);
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      background: #fff;
+      outline: none;
+    }
+
+    .search-field:focus { border-color: var(--blue); }
+
+    .select-floor {
+      padding: 10px 12px;
+      border-radius: var(--r-sm);
+      border: 1.5px solid var(--line);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      background: #fff;
+      color: var(--ink);
+      min-width: 150px;
+    }
+
+    .chips-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .chips-scroll::-webkit-scrollbar { display: none; }
+
+    .chip-filter {
+      flex: 0 0 auto;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .chip-filter.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+
+    .chip-filter.sec-btn.active {
+      background: #c2410c;
+      border-color: #c2410c;
+      color: #fff;
+    }
+
+    .meta-bar {
+      padding: 14px 16px 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .grid-cards {
+      padding: 6px 16px 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 680px) {
+      .grid-cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .grid-cards {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card.sec-card {
+      background: linear-gradient(180deg, #fffdfb 0%, var(--sec-bg) 100%);
+      border-color: var(--sec-line);
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .b-gedung {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--navy);
+      background: #e0f2fe;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .b-lantai {
+      font-size: 11px;
+      font-weight: 700;
+      color: #334155;
+      background: #f1f5f9;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .b-sec {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--sec-ink);
+      background: #ffedd5;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .card-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .tel-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tel-btn {
+      border: 1px solid #cbd5e1;
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .tel-btn.ext-main {
+      background: var(--teal-soft);
+      border-color: #99f6e4;
+      color: #115e59;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--ink);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      transition: all 0.22s ease;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      background: #fff;
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--r-lg);
+      padding: 34px 18px;
+      text-align: center;
+      color: var(--muted);
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-600 selection:text-white pb-20">
-
-  <!-- Header Utama -->
-  <header class="hero-pattern text-white pt-7 pb-14 px-4 sm:px-6 relative overflow-hidden shadow-xl no-print">
-    <div class="max-w-5xl mx-auto relative z-10">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-semibold text-amber-300">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          BUILDING MANAGEMENT KPDJP
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <span id="source-pill" class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-300/30">
-            DEMO DATA
-          </span>
-          <span id="sync-badge" class="text-[11px] text-slate-300 bg-white/5 px-2.5 py-1 rounded-full border border-white/10">
-            Menghubungkan...
-          </span>
-          <button type="button" onclick="forceRefresh()" title="Perbarui data terbaru dari Google Sheets (?nocache=1)" class="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">
-            <svg id="refresh-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-            </svg>
-          </button>
-          <button type="button" onclick="toggleQrView()" class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 hover:bg-amber-300 text-xs font-extrabold transition cursor-pointer">
-            QR Code
-          </button>
-        </div>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="topbar-row">
+        <span class="pill-badge">KPDJP • GitHub + Google Sheets Live</span>
+        <button class="btn-sync" onclick="loadData(true)">↻ Update / Refresh</button>
       </div>
-
-      <h1 id="hero-title" class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-        Kawasan Kompleks KPDJP
-      </h1>
-      <p id="hero-subtitle" class="text-slate-300 text-xs sm:text-sm mt-1.5 max-w-2xl">
-        Kantor Pusat Direktorat Jenderal Pajak &bull; Jl. Jend. Gatot Subroto Kav. 40&ndash;42, Jakarta Selatan
-      </p>
+      <h1>Direktori Lantai, Unit Kerja & Telepon Security</h1>
+      <p>Terhubung langsung ke Web App Google Sheets Anda. Setiap perubahan data di spreadsheet bisa langsung dimuat ulang kapan saja.</p>
     </div>
   </header>
 
-  <!-- Bagian Generator QR Code -->
-  <section id="qr-section" class="hidden max-w-5xl mx-auto px-4 sm:px-6 pt-8">
-    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 mb-6 flex flex-wrap items-center justify-between gap-4 no-print">
-      <div>
-        <button type="button" onclick="toggleQrView(false)" class="text-xs font-bold text-blue-700 hover:underline cursor-pointer">
-          &larr; Kembali ke Portal Gedung
-        </button>
-        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">
-          Generator QR Code Profil &amp; Direktori Gedung KPDJP
-        </h2>
-        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-          Cetak atau simpan sebagai PDF untuk ditempel di area lobi masing-masing gedung.
-        </p>
+  <section class="kpi-wrap">
+    <div class="container">
+      <div class="kpi-card">
+        <div class="kpi-item">
+          <div class="kpi-label">Total Baris Direktori</div>
+          <div class="kpi-num" id="kpiTotal">-</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-label">Kontak Security / Pos / Resepsionis</div>
+          <div class="kpi-num" id="kpiSec">-</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-label">Gedung Tercakup</div>
+          <div class="kpi-num">4 Gedung</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-label">Sinkronisasi Terakhir</div>
+          <div class="kpi-num" id="kpiSync" style="font-size:13.5px; margin-top:6px;">Memuat...</div>
+        </div>
       </div>
-      <button type="button" onclick="window.print()" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs sm:text-sm shadow transition cursor-pointer">
-        Cetak / Simpan PDF
-      </button>
     </div>
-    <div id="qr-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </section>
 
-  <!-- Konten Utama Portal -->
-  <main id="portal-section" class="max-w-5xl mx-auto px-4 sm:px-6 -mt-8 relative z-20">
-    <!-- Selector Gedung -->
-    <div class="bg-white/95 backdrop-blur-md p-1.5 rounded-2xl shadow-lg border border-slate-200/80 mb-4 overflow-x-auto no-scrollbar">
-      <div class="flex gap-1.5 min-w-max" id="building-selector">
-        <button type="button" onclick="selectBuilding('all')" data-id="all" class="bld-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer">Semua Kawasan</button>
-        <button type="button" onclick="selectBuilding('marie')" data-id="marie" class="bld-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer">Gd. Mar'ie Muhammad</button>
-        <button type="button" onclick="selectBuilding('cakti')" data-id="cakti" class="bld-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer">Gd. Cakti</button>
-        <button type="button" onclick="selectBuilding('buddhi')" data-id="buddhi" class="bld-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer">Gd. Buddhi</button>
-        <button type="button" onclick="selectBuilding('bhakti')" data-id="bhakti" class="bld-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer">Gd. Bhakti</button>
+  <section class="filter-sticky">
+    <div class="container">
+      <div class="filter-box">
+        <div class="search-flex">
+          <div class="input-wrap">
+            <span class="input-ico">🔎</span>
+            <input
+              type="search"
+              id="qInput"
+              class="search-field"
+              placeholder="Cari bagian, lantai (B2, B1, SB, 1–27), atau nomor..."
+              oninput="render()"
+            />
+          </div>
+          <select id="floorSelect" class="select-floor" onchange="render()">
+            <option value="">Semua Lantai</option>
+          </select>
+        </div>
+
+        <div class="chips-scroll" id="gedungChips">
+          <button class="chip-filter active" onclick="pickGedung('', this)">Semua Gedung</button>
+          <button class="chip-filter" onclick="pickGedung(&quot;Gd. Mar'ie Muhammad&quot;, this)">Gd. Mar'ie Muhammad</button>
+          <button class="chip-filter" onclick="pickGedung('Gd. Cakti', this)">Gd. Cakti</button>
+          <button class="chip-filter" onclick="pickGedung('Gd. Buddhi', this)">Gd. Buddhi</button>
+          <button class="chip-filter" onclick="pickGedung('Gd. Bhakti', this)">Gd. Bhakti</button>
+          <button class="chip-filter sec-btn" id="btnSecOnly" onclick="toggleSecOnly(this)">🛡️ Khusus Security / Pos</button>
+        </div>
       </div>
     </div>
+  </section>
 
-    <!-- Visual Showcase Banner Sistem Gedung -->
-    <section id="visual-showcase" class="mb-5 rounded-3xl overflow-hidden border border-slate-200/90 bg-gradient-to-r from-[#0B192C] via-[#132B4A] to-[#1E3E62] text-white shadow-md"></section>
-
-    <!-- Panel Ringkasan Teknis Per Gedung -->
-    <section id="quick-specs-panel" class="mb-6 bg-white rounded-3xl border border-slate-200/90 shadow-sm p-4 sm:p-5"></section>
-
-    <!-- Navigasi 4 Tab -->
-    <nav class="bg-white rounded-2xl p-1.5 shadow-sm border border-slate-200/80 mb-4 grid grid-cols-4 gap-1">
-      <button type="button" onclick="switchTab('profil')" id="tab-profil" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">Spesifikasi</button>
-      <button type="button" onclick="switchTab('peralatan')" id="tab-peralatan" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">Utilitas</button>
-      <button type="button" onclick="switchTab('telepon')" id="tab-telepon" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">Telepon</button>
-      <button type="button" onclick="switchTab('kawasan')" id="tab-kawasan" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">Kawasan</button>
-    </nav>
-
-    <!-- Bilah Pencarian & Filter Lantai -->
-    <div class="flex flex-col sm:flex-row gap-2.5 mb-5">
-      <div class="relative flex-1">
-        <input type="text" id="search-input" oninput="debouncedRender()"
-          placeholder="Cari spesifikasi, merk peralatan, kapasitas, lantai, atau nomor ekstensi..."
-          class="w-full pl-10 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition" />
-        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-        </svg>
-      </div>
-      <select id="floor-filter" onchange="renderContent()"
-        class="hidden px-4 py-3 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
-        <option value="all">Semua Lantai</option>
-      </select>
+  <div class="meta-bar">
+    <div class="container" style="display:flex; justify-content:space-between; width:100%;">
+      <span id="countText">Memuat data...</span>
+      <span>Ketuk nomor untuk salin</span>
     </div>
-
-    <!-- Kotak Peringatan / Info Sinkronisasi -->
-    <div id="warning-box" class="hidden mb-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs"></div>
-
-    <!-- Skeleton Loader -->
-    <div id="loader" class="space-y-3">
-      <div class="h-28 bg-white rounded-2xl animate-pulse border border-slate-200/60"></div>
-      <div class="h-36 bg-white rounded-2xl animate-pulse border border-slate-200/60"></div>
-      <div class="h-36 bg-white rounded-2xl animate-pulse border border-slate-200/60"></div>
-    </div>
-
-    <!-- Area Konten Dinamis -->
-    <div id="content-area" class="space-y-4 hidden"></div>
-  </main>
-
-  <!-- Footer -->
-  <footer class="max-w-5xl mx-auto px-4 sm:px-6 mt-12 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 no-print">
-    <div>&copy; 2026 Building Management KPDJP &bull; PT Provices Indonesia</div>
-    <button type="button" onclick="toggleQrView(true)" class="text-blue-600 hover:underline font-semibold cursor-pointer">Buka Generator QR Code Gedung &rarr;</button>
-  </footer>
-
-  <!-- Toast Notifikasi -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900/95 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-200 z-50">
-    Nomor disalin
   </div>
 
+  <main class="grid-cards" id="cardGrid">
+    <div class="empty">Sedang mengambil data terbaru dari Google Sheets...</div>
+  </main>
+
+  <div class="toast" id="toast">Tersalin</div>
+
   <script>
-    /**
-     * Konfigurasi endpoint Google Apps Script (hasil deploy revisi Kode.gs)
-     * Jika belum dihubungkan atau gagal fetch, aplikasi otomatis memuat DEMO_DATA realistis KPDJP.
-     */
-    const APPS_SCRIPT_API_URL = "https://script.google.com/macros/s/AKfycbxnKBLke38Z34zYMK3qaw82_hnI4mf3s6g0jNCPk2f4EFpsF_JvPna1DWZ_imhs2vEj/exec";
-    const CACHE_KEY = "kpdjp_building_data_v4";
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbw1APsgQSa07w1-IkmQvrA6QStha1xciGEa9f6peXRhNBWwl5fZeyWU0qOB-anVB48a/exec";
+    const CACHE_KEY = "kpdjp_gedung_cache_v1";
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const paramGedung = (urlParams.get("gedung") || "all").toLowerCase();
-    const paramTab = (urlParams.get("tab") || "profil").toLowerCase();
+    let DATA = [];
+    let selectedGedung = "";
+    let onlySec = false;
 
-    let appData = null;
-    let isDemoMode = true;
-    let currentBuilding = ["all", "marie", "cakti", "buddhi", "bhakti"].includes(paramGedung) ? paramGedung : "all";
-    let currentTab = ["profil", "peralatan", "telepon", "kawasan"].includes(paramTab) ? paramTab : "profil";
-    let searchTimer = null;
-
-    /**
-     * Dataset demo / fallback realistis berdasarkan struktur sheet Form_Pendataan_Profil_Gedung_KPDJP-v2
-     */
-    const DEMO_RAW_SHEETS = {
-      "Data Kawasan & Operasional": [
-        { no: "1", kategori: "Identitas & Lahan Kawasan", parameter_item_data: "Nama Kawasan", isian_data: "Kompleks Kantor Pusat Direktorat Jenderal Pajak (KPDJP)", satuan_keterangan: "Jl. Jend. Gatot Subroto Kav. 40-42, Jakarta Selatan" },
-        { no: "2", kategori: "Identitas & Lahan Kawasan", parameter_item_data: "Luas Total Lahan Kawasan", isian_data: "42.850 m²", satuan_keterangan: "Termasuk area jalan kawasan, taman & parkir" },
-        { no: "3", kategori: "Identitas & Lahan Kawasan", parameter_item_data: "Ruang Terbuka Hijau (RTH)", isian_data: "11.420 m² (26,6%)", satuan_keterangan: "Pepohonan pelindung, taman & area resapan" },
-        { no: "4", kategori: "Identitas & Lahan Kawasan", parameter_item_data: "Total Gross Floor Area (GFA)", isian_data: "128.600 m²", satuan_keterangan: "Akumulasi 4 gedung utama di kawasan" },
-        { no: "5", kategori: "Energi & Kelistrikan Kawasan", parameter_item_data: "Daya Listrik PLN Kawasan", isian_data: "18.900 kVA", satuan_keterangan: "Tegangan Menengah 20 kV (Multi-gardu)" },
-        { no: "6", kategori: "Energi & Kelistrikan Kawasan", parameter_item_data: "Kapasitas Tangki BBM Solar Utama", isian_data: "24.000 Liter", satuan_keterangan: "Untuk suplai cadangan genset darurat" },
-        { no: "7", kategori: "Proteksi Kebakaran & Air", parameter_item_data: "Cadangan Air Kebakaran Kawasan", isian_data: "1.200 m³", satuan_keterangan: "Ground Water Tank & pompa kebakaran terintegrasi" },
-        { no: "8", kategori: "Operasional & Sertifikasi", parameter_item_data: "Jam Operasional Gedung", isian_data: "Senin - Jumat (07.00 - 19.00 WIB)", satuan_keterangan: "Penjagaan keamanan & utilitas kritis 24 jam" }
-      ],
-      "Profil Gedung KPDJP": [
-        { no: "1", kategori: "Data Fisik & Struktur", parameter_item_data: "Jumlah Lantai Atas", gd_cakti: "6", gd_buddhi: "6", gd_bhakti: "16", gd_marie_muhammad: "27", total_rekap_kawasan: "55 Lantai Atas", satuan_keterangan_pengisian: "Lantai di atas permukaan tanah" },
-        { no: "2", kategori: "Data Fisik & Struktur", parameter_item_data: "Jumlah Lantai Basement", gd_cakti: "1", gd_buddhi: "1", gd_bhakti: "2", gd_marie_muhammad: "3", total_rekap_kawasan: "7 Basement", satuan_keterangan_pengisian: "Area parkir & ruang utilitas bawah tanah" },
-        { no: "3", kategori: "Data Fisik & Struktur", parameter_item_data: "Ketinggian Gedung", gd_cakti: "28 m", gd_buddhi: "28 m", gd_bhakti: "68 m", gd_marie_muhammad: "118 m", total_rekap_kawasan: "Maks. 118 m", satuan_keterangan_pengisian: "Meter (m)" },
-        { no: "4", kategori: "Data Fisik & Struktur", parameter_item_data: "Gross Floor Area (GFA)", gd_cakti: "14.200 m²", gd_buddhi: "13.800 m²", gd_bhakti: "34.600 m²", gd_marie_muhammad: "66.000 m²", total_rekap_kawasan: "128.600 m²", satuan_keterangan_pengisian: "Luas total lantai bangunan" },
-        { no: "5", kategori: "Kelistrikan & Energi", parameter_item_data: "Daya Listrik PLN", gd_cakti: "1.730 kVA", gd_buddhi: "1.665 kVA", gd_bhakti: "4.150 kVA", gd_marie_muhammad: "11.355 kVA", total_rekap_kawasan: "18.900 kVA", satuan_keterangan_pengisian: "Kapasitas terpasang (kVA)" },
-        { no: "6", kategori: "Kelistrikan & Energi", parameter_item_data: "Kapasitas Genset", gd_cakti: "1 x 1.000 kVA", gd_buddhi: "1 x 1.000 kVA", gd_bhakti: "2 x 1.500 kVA", gd_marie_muhammad: "3 x 2.000 kVA", total_rekap_kawasan: "11.000 kVA", satuan_keterangan_pengisian: "Sistem paralel / AMF-ATS" },
-        { no: "7", kategori: "Tata Udara & Utilitas", parameter_item_data: "Sistem Tata Udara Utama", gd_cakti: "VRV & Split Duct", gd_buddhi: "Chiller & AHU", gd_bhakti: "Chiller & AHU", gd_marie_muhammad: "Water Cooled Chiller", total_rekap_kawasan: "Terpusat & Zona", satuan_keterangan_pengisian: "Pendinginan ruang kerja & server" },
-        { no: "8", kategori: "Parkir & Akses", parameter_item_data: "Kapasitas Parkir Mobil", gd_cakti: "95 Unit", gd_buddhi: "110 Unit", gd_bhakti: "280 Unit", gd_marie_muhammad: "540 Unit", total_rekap_kawasan: "1.025 Mobil", satuan_keterangan_pengisian: "Basement & pelataran kawasan" }
-      ],
-      "Rincian Peralatan Utama": [
-        { no: "1", lokasi_gedung: "Gd. Mar'ie Muhammad", sistem_kategori: "Kelistrikan", nama_peralatan: "Genset Diesel", merk_tipe: "Caterpillar 3516B", kapasitas_spesifikasi: "2.000 kVA", jumlah_unit: "3", lokasi_lantai_ruang: "Basement 2 - Ruang Genset", tahun_kondisi: "2018 • Baik" },
-        { no: "2", lokasi_gedung: "Gd. Mar'ie Muhammad", sistem_kategori: "Kelistrikan", nama_peralatan: "Transformator Step-Down", merk_tipe: "Schneider Trihal 20kV/400V", kapasitas_spesifikasi: "2.500 kVA", jumlah_unit: "4", lokasi_lantai_ruang: "Basement 1 - Ruang Trafo", tahun_kondisi: "2018 • Baik" },
-        { no: "3", lokasi_gedung: "Gd. Mar'ie Muhammad", sistem_kategori: "Tata Udara (HVAC)", nama_peralatan: "Water Cooled Chiller", merk_tipe: "Trane CenTraVac", kapasitas_spesifikasi: "1.200 TR", jumlah_unit: "3", lokasi_lantai_ruang: "Basement 3 - Chiller Plant", tahun_kondisi: "2018 • Baik" },
-        { no: "4", lokasi_gedung: "Gd. Mar'ie Muhammad", sistem_kategori: "Air Bersih & Tanki", nama_peralatan: "Ground Tank (GWT)", merk_tipe: "Panel FRP / Beton", kapasitas_spesifikasi: "450 m³", jumlah_unit: "2", lokasi_lantai_ruang: "Basement 3 - Ruang Pompa", tahun_kondisi: "2018 • Baik" },
-        { no: "5", lokasi_gedung: "Gd. Mar'ie Muhammad", sistem_kategori: "Air Bersih & Tanki", nama_peralatan: "Roof Tank (RWT)", merk_tipe: "FRP Modular", kapasitas_spesifikasi: "80 m³", jumlah_unit: "2", lokasi_lantai_ruang: "Lantai Atap / Roof", tahun_kondisi: "2018 • Baik" },
-        { no: "6", lokasi_gedung: "Gd. Mar'ie Muhammad", sistem_kategori: "Transportasi Vertikal", nama_peralatan: "Lift Penumpang High-Zone", merk_tipe: "Mitsubishi NEXIEZ", kapasitas_spesifikasi: "1.600 kg (24 Org)", jumlah_unit: "6", lokasi_lantai_ruang: "Core Utama Lt. 1-27", tahun_kondisi: "2018 • Baik" },
-        { no: "7", lokasi_gedung: "Gd. Bhakti", sistem_kategori: "Kelistrikan", nama_peralatan: "Genset Diesel", merk_tipe: "Cummins C1500D5", kapasitas_spesifikasi: "1.500 kVA", jumlah_unit: "2", lokasi_lantai_ruang: "Basement 1 - Ruang Genset", tahun_kondisi: "2016 • Baik" },
-        { no: "8", lokasi_gedung: "Gd. Bhakti", sistem_kategori: "Proteksi Kebakaran", nama_peralatan: "Jockey & Electric Fire Pump", merk_tipe: "Grundfos", kapasitas_spesifikasi: "750 GPM @ 10 Bar", jumlah_unit: "2", lokasi_lantai_ruang: "Basement 2 - Fire Pump Room", tahun_kondisi: "2016 • Baik" },
-        { no: "9", lokasi_gedung: "Gd. Cakti", sistem_kategori: "Tata Udara (HVAC)", nama_peralatan: "Sistem AC VRV", merk_tipe: "Daikin VRV IV", kapasitas_spesifikasi: "40 PK", jumlah_unit: "8", lokasi_lantai_ruang: "Lt. 1 - Lt. 6", tahun_kondisi: "2017 • Baik" },
-        { no: "10", lokasi_gedung: "Gd. Buddhi", sistem_kategori: "Kelistrikan", nama_peralatan: "Genset Diesel", merk_tipe: "Perkins Stamford", kapasitas_spesifikasi: "1.000 kVA", jumlah_unit: "1", lokasi_lantai_ruang: "Basement 1", tahun_kondisi: "2016 • Baik" }
-      ],
-      "NO TELP GD MM": [
-        { no: "1", gedung: "GD. MAR'IE MUHAMMAD", seksi_lokasi: "Lobi Utama & Keamanan", lantai: "Lantai 1", uraian_bagian: "Posko Security & Resepsionis Utama", ekstern: "021-5250208", intern: "1001", faximile: "021-5251245", keterangan: "Layanan 24 jam" },
-        { no: "2", gedung: "GD. MAR'IE MUHAMMAD", seksi_lokasi: "Engineering & BM", lantai: "Basement 2", uraian_bagian: "Ruang Kontrol Engineering & Genset", ekstern: "-", intern: "1090", faximile: "-", keterangan: "Gangguan utilitas & AC" }
-      ],
-      "NO TELP GD CAKTI": [
-        { no: "1", gedung: "GD. CAKTI", seksi_lokasi: "Lobi Pelayanan", lantai: "Lantai 1", uraian_bagian: "Resepsionis & Layanan Gedung Cakti", ekstern: "021-5250209", intern: "2101", faximile: "-", keterangan: "Jam kerja" }
-      ],
-      "NO TELP GD BUDDHI": [
-        { no: "1", gedung: "GD. BUDDHI", seksi_lokasi: "Lobi Gedung", lantai: "Lantai 1", uraian_bagian: "Posko Pengamanan Gedung Buddhi", ekstern: "021-5250210", intern: "3101", faximile: "-", keterangan: "Jam kerja & piket" }
-      ],
-      "NO TELP GD BHAKTI": [
-        { no: "1", gedung: "GD. BHAKTI", seksi_lokasi: "Lobi Utama", lantai: "Lantai 1", uraian_bagian: "Resepsionis Gedung Bhakti", ekstern: "021-5250211", intern: "4101", faximile: "021-5251299", keterangan: "Lantai 1 - 16" }
-      ]
-    };
-
-    const BUILDING_META = {
-      all: {
-        title: "Kawasan Kompleks KPDJP",
-        subtitle: "Rekapitulasi 4 Gedung Utama • Jl. Gatot Subroto Kav. 40–42",
-        badge: "KOMPLEKS TERPADU",
-        floorsInfo: "4 Gedung • Arsitektur, MEP & Utilitas Terpusat",
-        matchKeywords: ["kawasan", "terpusat", "semua"]
-      },
-      marie: {
-        title: "Gedung Mar'ie Muhammad",
-        subtitle: "Gedung Perkantoran Utama • 27 Lantai Atas + 3 Basement",
-        badge: "HIGH-RISE TOWER",
-        floorsInfo: "27 Lantai Atas + 3 Basement • Zona Low, Mid & High",
-        matchKeywords: ["marie", "mar'ie", "mm"]
-      },
-      cakti: {
-        title: "Gedung Cakti",
-        subtitle: "Perkantoran & Pelayanan • 6 Lantai",
-        badge: "PELAYANAN & KANTOR",
-        floorsInfo: "6 Lantai • Operasional & Layanan Terpadu",
-        matchKeywords: ["cakti"]
-      },
-      buddhi: {
-        title: "Gedung Buddhi",
-        subtitle: "Perkantoran • 6 Lantai",
-        badge: "GEDUNG KANTOR",
-        floorsInfo: "6 Lantai • Efisiensi Energi & Utilitas",
-        matchKeywords: ["buddhi"]
-      },
-      bhakti: {
-        title: "Gedung Bhakti",
-        subtitle: "Perkantoran • 16 Lantai",
-        badge: "MID-HIGH RISE",
-        floorsInfo: "16 Lantai • Sistem Proteksi & Utilitas Gedung",
-        matchKeywords: ["bhakti"]
-      }
-    };
-
-    const TAB_VISUALS = {
-      profil: {
-        tag: "ARSITEKTUR & SPESIFIKASI TEKNIS",
-        desc: "Struktur bangunan, zonasi lantai, kapasitas parkir, daya listrik, trafo, genset & utilitas utama.",
-        svg: `
-          <svg viewBox="0 0 180 110" class="w-40 sm:w-48 h-24 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="20" y="18" width="44" height="78" rx="6" fill="#1E3A8A" stroke="#60A5FA" stroke-width="2"/>
-            <rect x="70" y="8" width="48" height="88" rx="6" fill="#1D4ED8" stroke="#93C5FD" stroke-width="2"/>
-            <rect x="124" y="34" width="38" height="62" rx="6" fill="#0F172A" stroke="#F59E0B" stroke-width="2"/>
-            <line x1="28" y1="30" x2="56" y2="30" stroke="#BFDBFE" stroke-width="2.5" stroke-linecap="round"/>
-            <line x1="28" y1="42" x2="56" y2="42" stroke="#BFDBFE" stroke-width="2.5" stroke-linecap="round"/>
-            <line x1="28" y1="54" x2="56" y2="54" stroke="#BFDBFE" stroke-width="2.5" stroke-linecap="round"/>
-            <line x1="80" y1="22" x2="108" y2="22" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round"/>
-            <line x1="80" y1="34" x2="108" y2="34" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round"/>
-            <line x1="80" y1="46" x2="108" y2="46" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round"/>
-            <line x1="80" y1="58" x2="108" y2="58" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round"/>
-            <circle cx="143" cy="52" r="9" fill="#F59E0B" fill-opacity="0.25" stroke="#FBBF24" stroke-width="2"/>
-            <path d="M143 47V57M138 52H148" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/>
-            <line x1="12" y1="96" x2="168" y2="96" stroke="#64748B" stroke-width="2.5" stroke-linecap="round"/>
-          </svg>
-        `
-      },
-      peralatan: {
-        tag: "SISTEM UTILITAS & MEKANIKAL ELEKTRIKAL",
-        desc: "Inventaris peralatan utama: genset, trafo, chiller/AC/VRV, pompa air & kebakaran, tanki, serta lift.",
-        svg: `
-          <svg viewBox="0 0 180 110" class="w-40 sm:w-48 h-24 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="62" cy="58" r="24" fill="#1E3A8A" stroke="#60A5FA" stroke-width="2.5"/>
-            <circle cx="62" cy="58" r="9" fill="#0B192C" stroke="#F59E0B" stroke-width="2.5"/>
-            <path d="M62 28V34M62 82V88M32 58H38M86 58H92M41 37L45 41M79 75L83 79M83 37L79 41M45 75L41 79" stroke="#93C5FD" stroke-width="2.5" stroke-linecap="round"/>
-            <rect x="108" y="24" width="54" height="62" rx="8" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
-            <path d="M137 36L125 56H136L133 74L146 53H135L137 36Z" fill="#FBBF24"/>
-          </svg>
-        `
-      },
-      telepon: {
-        tag: "DIREKTORI KOMUNIKASI & EKSTENSI",
-        desc: "Akses cepat pencarian ekstensi intern, nomor telepon ekstern, dan unit layanan per lantai.",
-        svg: `
-          <svg viewBox="0 0 180 110" class="w-40 sm:w-48 h-24 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="34" y="18" width="112" height="74" rx="12" fill="#0F172A" stroke="#60A5FA" stroke-width="2"/>
-            <circle cx="64" cy="55" r="15" fill="#1D4ED8" stroke="#93C5FD" stroke-width="2"/>
-            <path d="M59 50C59 57 62 60 69 60L71 57L67 54L65 56C63 55 62 54 61 52L63 50L60 46L59 50Z" fill="#FBBF24"/>
-            <line x1="90" y1="40" x2="130" y2="40" stroke="#E2E8F0" stroke-width="2.5" stroke-linecap="round"/>
-            <line x1="90" y1="54" x2="122" y2="54" stroke="#34D399" stroke-width="2.5" stroke-linecap="round"/>
-            <line x1="90" y1="68" x2="114" y2="68" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
-          </svg>
-        `
-      },
-      kawasan: {
-        tag: "DATA KAWASAN, LAHAN & OPERASIONAL",
-        desc: "Luas lahan, RTH, GFA, suplai listrik PLN, tangki BBM, hidran/pompa kebakaran & sertifikasi.",
-        svg: `
-          <svg viewBox="0 0 180 110" class="w-40 sm:w-48 h-24 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M22 86L68 24L114 86H22Z" fill="#1E3A8A" stroke="#60A5FA" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M84 86L122 36L160 86H84Z" fill="#065F46" stroke="#34D399" stroke-width="2" stroke-linejoin="round"/>
-            <circle cx="144" cy="28" r="11" fill="#F59E0B" fill-opacity="0.25" stroke="#FBBF24" stroke-width="2"/>
-            <line x1="16" y1="88" x2="166" y2="88" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round"/>
-          </svg>
-        `
-      }
-    };
-
-    window.addEventListener("DOMContentLoaded", function () {
-      renderQrCards();
-      renderVisualShowcase();
-      updateBuildingButtons();
-      updateTabButtons();
-      loadData(false);
-    });
-
-    function debouncedRender() {
-      clearTimeout(searchTimer);
-      searchTimer = setTimeout(function () {
-        renderContent();
-      }, 140);
+    function notify(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.remove("show"), 1800);
     }
 
-    /**
-     * Memuat data dari Google Apps Script (?all=1 / ?nocache=1) dengan fallback ke DEMO_RAW_SHEETS
-     */
-    async function loadData(skipCache) {
-      const refreshIcon = document.getElementById("refresh-icon");
-      const syncBadge = document.getElementById("sync-badge");
-      const sourcePill = document.getElementById("source-pill");
-
-      if (!skipCache) {
-        try {
-          const cached = localStorage.getItem(CACHE_KEY);
-          if (cached) {
-            const parsed = JSON.parse(cached);
-            if (parsed && parsed.normalized) {
-              isDemoMode = Boolean(parsed.isDemo);
-              applyData(parsed.normalized, true);
-            }
-          }
-        } catch (e) {}
+    function copyVal(label, val) {
+      if (!val || val === "-") return;
+      const clean = String(val).replace(/\*+$/, "").trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(clean).then(() => notify(`${label} ${clean} disalin`));
+      } else {
+        const inp = document.createElement("input");
+        inp.value = clean;
+        document.body.appendChild(inp);
+        inp.select();
+        document.execCommand("copy");
+        document.body.removeChild(inp);
+        notify(`${label} ${clean} disalin`);
       }
+    }
 
-      if (!appData && !skipCache) {
-        const initialDemo = normalizeAppsScriptPayload({
-          ok: true,
-          generatedAt: DEMO_RAW_SHEETS.generatedAt || new Date().toISOString(),
-          data: DEMO_RAW_SHEETS
-        });
-        isDemoMode = true;
-        applyData(initialDemo, false);
-      }
+    function esc(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
-      if (!APPS_SCRIPT_API_URL || APPS_SCRIPT_API_URL.indexOf("GANTI_DENGAN_URL") !== -1) {
-        if (syncBadge) syncBadge.innerText = "Demo Mode";
-        if (sourcePill) sourcePill.innerText = "DEMO DATA";
+    function pickGedung(g, btn) {
+      selectedGedung = g;
+      document.querySelectorAll("#gedungChips .chip-filter:not(.sec-btn)").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      fillFloors();
+      render();
+    }
+
+    function toggleSecOnly(btn) {
+      onlySec = !onlySec;
+      btn.classList.toggle("active", onlySec);
+      render();
+    }
+
+    function fillFloors() {
+      const sel = document.getElementById("floorSelect");
+      const prev = sel.value;
+      const src = selectedGedung ? DATA.filter(x => x.gedung === selectedGedung) : DATA;
+      const floors = [...new Set(src.map(x => x.lantai).filter(Boolean))];
+      sel.innerHTML = '<option value="">Semua Lantai</option>' +
+        floors.map(f => `<option value="${esc(f)}">${esc(f)}</option>`).join("");
+      if (floors.includes(prev)) sel.value = prev;
+    }
+
+    function render() {
+      const q = (document.getElementById("qInput").value || "").trim().toLowerCase();
+      const fl = document.getElementById("floorSelect").value || "";
+
+      const rows = DATA.filter(item => {
+        if (selectedGedung && item.gedung !== selectedGedung) return false;
+        if (fl && item.lantai !== fl) return false;
+        if (onlySec && !item.isSecurity) return false;
+        if (!q) return true;
+        const text = [
+          item.gedung, item.lantai, item.bagian,
+          item.ekstern, item.internExt, item.faximile, item.keterangan
+        ].join(" ").toLowerCase();
+        return text.indexOf(q) !== -1;
+      });
+
+      document.getElementById("countText").textContent = `Menampilkan ${rows.length} dari ${DATA.length} data`;
+      const grid = document.getElementById("cardGrid");
+
+      if (!rows.length) {
+        grid.innerHTML = '<div class="empty">Data tidak ditemukan. Coba ubah kata kunci atau filter gedung.</div>';
         return;
       }
 
-      try {
-        if (refreshIcon) refreshIcon.classList.add("animate-spin");
-        const query = skipCache ? "?all=1&nocache=1" : "?all=1";
-        const res = await fetch(APPS_SCRIPT_API_URL + query, { cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const json = await res.json();
-
-        if (json && json.ok === false) {
-          throw new Error(json.error || "Respons API mengembalikan ok: false");
+      grid.innerHTML = rows.map(item => {
+        const btns = [];
+        if (item.internExt && item.internExt !== "-") {
+          btns.push(`<button class="tel-btn ext-main" onclick="copyVal('Ext.', '${esc(item.internExt)}')">📞 Ext: ${esc(item.internExt)}</button>`);
+        }
+        if (item.ekstern && item.ekstern !== "-") {
+          btns.push(`<button class="tel-btn" onclick="copyVal('Ekstern', '${esc(item.ekstern)}')">☎️ Ekstern: ${esc(item.ekstern)}</button>`);
+        }
+        if (item.faximile && item.faximile !== "-") {
+          btns.push(`<button class="tel-btn" onclick="copyVal('Fax', '${esc(item.faximile)}')">📠 Fax: ${esc(item.faximile)}</button>`);
         }
 
-        const normalized = normalizeAppsScriptPayload(json);
-        const totalRecords =
-          (normalized.kawasan ? normalized.kawasan.length : 0) +
-          (normalized.profil ? normalized.profil.length : 0) +
-          (normalized.peralatan ? normalized.peralatan.length : 0) +
-          (normalized.telepon ? normalized.telepon.length : 0);
-
-        if (totalRecords === 0) {
-          const fallbackDemo = normalizeAppsScriptPayload({
-            ok: true,
-            generatedAt: new Date().toISOString(),
-            warnings: ["Data dari spreadsheet masih kosong; menampilkan data demo KPDJP."],
-            data: DEMO_RAW_SHEETS
-          });
-          isDemoMode = true;
-          applyData(fallbackDemo, false);
-          return;
-        }
-
-        isDemoMode = false;
-        try {
-          localStorage.setItem(CACHE_KEY, JSON.stringify({
-            timestamp: Date.now(),
-            isDemo: false,
-            normalized: normalized
-          }));
-        } catch (e) {}
-        applyData(normalized, false);
-      } catch (err) {
-        if (!appData) {
-          const demoNorm = normalizeAppsScriptPayload({
-            ok: true,
-            generatedAt: new Date().toISOString(),
-            warnings: ["Menampilkan data demo (" + (err && err.message ? err.message : "offline") + ")."],
-            data: DEMO_RAW_SHEETS
-          });
-          isDemoMode = true;
-          applyData(demoNorm, false);
-        } else {
-          if (syncBadge) syncBadge.innerText = (isDemoMode ? "Demo • " : "Cache • ") + (appData.lastUpdated || "");
-          if (skipCache) showToast("Gagal sinkronisasi live, memakai data tersedia.");
-        }
-      } finally {
-        if (refreshIcon) refreshIcon.classList.remove("animate-spin");
-      }
+        return `
+          <article class="card ${item.isSecurity ? "sec-card" : ""}">
+            <div>
+              <div class="badge-row">
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <span class="b-gedung">${esc(item.gedung)}</span>
+                  <span class="b-lantai">${esc(item.lantai)}</span>
+                </div>
+                ${item.isSecurity ? '<span class="b-sec">SECURITY / POS</span>' : ""}
+              </div>
+              <div class="card-title">${esc(item.bagian)}</div>
+              ${item.keterangan ? `<div class="card-sub">${esc(item.keterangan)}</div>` : ""}
+            </div>
+            <div class="tel-group">
+              ${btns.length ? btns.join("") : '<span class="card-sub">Belum ada nomor tercatat</span>'}
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
-    function forceRefresh() {
-      loadData(true);
-      showToast("Memperbarui data segar dari Google Sheets...");
+    function onLoaded(payload) {
+      if (!payload || !Array.isArray(payload.items)) return;
+      DATA = payload.items;
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(payload)); } catch (e) {}
+      document.getElementById("kpiTotal").textContent = DATA.length;
+      document.getElementById("kpiSec").textContent = DATA.filter(x => x.isSecurity).length;
+      document.getElementById("kpiSync").textContent = payload.updatedAt || "-";
+      fillFloors();
+      render();
     }
 
-    function applyData(data, fromCache) {
-      appData = data;
-      const syncBadge = document.getElementById("sync-badge");
-      const sourcePill = document.getElementById("source-pill");
-      const wb = document.getElementById("warning-box");
-      const loader = document.getElementById("loader");
-      const contentArea = document.getElementById("content-area");
-
-      if (syncBadge) {
-        const prefix = isDemoMode ? "Demo • " : (fromCache ? "Cache • " : "Live • ");
-        syncBadge.innerText = prefix + (data.lastUpdated || "");
-      }
-      if (sourcePill) {
-        if (isDemoMode) {
-          sourcePill.innerText = "DEMO DATA";
-          sourcePill.className = "text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-300/30";
-        } else {
-          sourcePill.innerText = "LIVE SHEETS";
-          sourcePill.className = "text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-300/30";
+    function fetchJsonp(url) {
+      return new Promise((resolve, reject) => {
+        const cbName = "kpdjp_cb_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+        const script = document.createElement("script");
+        const sep = url.indexOf("?") === -1 ? "?" : "&";
+        window[cbName] = function (data) {
+          cleanup();
+          resolve(data);
+        };
+        function cleanup() {
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
         }
-      }
-      if (wb) {
-        if (data.warnings && data.warnings.length > 0) {
-          wb.classList.remove("hidden");
-          wb.innerText = "Catatan sinkronisasi: " + data.warnings.join(" | ");
-        } else {
-          wb.classList.add("hidden");
-          wb.innerText = "";
-        }
-      }
-      if (loader) loader.classList.add("hidden");
-      if (contentArea) contentArea.classList.remove("hidden");
-
-      populateFloorDropdown();
-      renderAll();
-    }
-
-    /**
-     * Menormalkan payload dari revisi Kode.gs (?all=1 -> { ok: true, data: { ... } })
-     * maupun format legacy agar seragam di seluruh antarmuka.
-     */
-    function normalizeAppsScriptPayload(raw) {
-      const sheetsObj = (raw && raw.ok && raw.data && typeof raw.data === "object")
-        ? raw.data
-        : (raw && typeof raw === "object" ? raw : {});
-
-      const kawasanRaw = Array.isArray(sheetsObj["Data Kawasan & Operasional"]) ? sheetsObj["Data Kawasan & Operasional"] : [];
-      const profilRaw = Array.isArray(sheetsObj["Profil Gedung KPDJP"]) ? sheetsObj["Profil Gedung KPDJP"] : [];
-      const peralatanRaw = Array.isArray(sheetsObj["Rincian Peralatan Utama"]) ? sheetsObj["Rincian Peralatan Utama"] : [];
-
-      const phoneSheetNames = ["NO TELP GD MM", "NO TELP GD CAKTI", "NO TELP GD BUDDHI", "NO TELP GD BHAKTI"];
-      const teleponList = [];
-
-      // Gabungkan seluruh baris dari sheet telepon yang tersedia dan normalisasi variasinya
-      phoneSheetNames.forEach(function (sName) {
-        const rows = Array.isArray(sheetsObj[sName]) ? sheetsObj[sName] : [];
-        rows.forEach(function (r) {
-          if (!r || typeof r !== "object") return;
-          const bldLabel = String(r.gedung || r.nama_gedung || sName.replace(/^NO TELP\s+/i, "")).trim() || sName;
-          const bldKey = detectBuildingKey(bldLabel + " " + sName + " " + (r.seksi_lokasi || "") + " " + (r.uraian_bagian || ""));
-
-          const uraianVal = String(
-            r.uraian_bagian || r.bagian || r.uraian || r.nama_bagian || r.unit_kerja || r.seksi_lokasi || r.unit || ""
-          ).trim();
-          const eksternVal = String(
-            r.ekstern || r.telp_ekstern || r.no_ekstern || r.nomer_telepon || r.telepon || "-"
-          ).trim() || "-";
-          const internVal = String(
-            r.intern || r.telp_intern || r.no_intern || r.ext || r.ekstensi || "-"
-          ).trim() || "-";
-          const faxVal = String(
-            r.faximile || r.fax || r.no_fax || "-"
-          ).trim() || "-";
-          const lantaiVal = String(
-            r.lantai || r.lokasi_lantai || r.floor || "-"
-          ).trim() || "-";
-          const unitVal = String(
-            r.seksi_lokasi || r.unit || r.seksi || r.lokasi || "Umum"
-          ).trim() || "Umum";
-          const ketVal = String(
-            r.keterangan || r.catatan || r.info || ""
-          ).trim();
-
-          const hasAnyData = Boolean(uraianVal) || internVal !== "-" || eksternVal !== "-" || faxVal !== "-";
-          if (!hasAnyData) return;
-
-          teleponList.push({
-            gedung: bldKey,
-            gedungLabel: bldLabel,
-            lantai: lantaiVal,
-            unit: unitVal,
-            uraian: uraianVal || unitVal,
-            ekstern: eksternVal,
-            intern: internVal,
-            fax: faxVal,
-            keterangan: ketVal
-          });
-        });
+        script.onerror = function () {
+          cleanup();
+          reject(new Error("Gagal memuat JSONP dari Apps Script"));
+        };
+        script.src = `${url}${sep}callback=${cbName}&_t=${Date.now()}`;
+        document.body.appendChild(script);
       });
+    }
 
-      // Fallback apabila sheet telepon dikembalikan dalam array terpisah atau nama kunci berbeda
-      if (teleponList.length === 0) {
-        Object.keys(sheetsObj).forEach(function (key) {
-          if (/telp|telepon|kontak|ext|hp/i.test(key) && Array.isArray(sheetsObj[key])) {
-            sheetsObj[key].forEach(function (r) {
-              if (!r || typeof r !== "object") return;
-              const bldLabel = String(r.gedung || key.replace(/^NO TELP\s+/i, "")).trim() || key;
-              const bldKey = detectBuildingKey(bldLabel + " " + key);
-              const uraianVal = String(r.uraian_bagian || r.bagian || r.uraian || r.seksi_lokasi || r.unit || "").trim();
-              const eksternVal = String(r.ekstern || r.nomer_telepon || r.telepon || "-").trim() || "-";
-              const internVal = String(r.intern || r.ext || r.ekstensi || "-").trim() || "-";
-              const faxVal = String(r.faximile || r.fax || "-").trim() || "-";
-              if (uraianVal || internVal !== "-" || eksternVal !== "-" || faxVal !== "-") {
-                teleponList.push({
-                  gedung: bldKey,
-                  gedungLabel: bldLabel,
-                  lantai: String(r.lantai || "-").trim() || "-",
-                  unit: String(r.seksi_lokasi || r.unit || "Umum").trim() || "Umum",
-                  uraian: uraianVal || "Kontak",
-                  ekstern: eksternVal,
-                  intern: internVal,
-                  fax: faxVal,
-                  keterangan: String(r.keterangan || "").trim()
-                });
+    function loadData(manual) {
+      if (manual) notify("Menyinkronkan data terbaru...");
+      const url = `${GAS_WEBAPP_URL}?_t=${Date.now()}`;
+
+      fetch(url, { cache: "no-store" })
+        .then(res => {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(onLoaded)
+        .catch(() => {
+          fetchJsonp(GAS_WEBAPP_URL)
+            .then(onLoaded)
+            .catch(err => {
+              if (!DATA.length) {
+                document.getElementById("cardGrid").innerHTML =
+                  `<div class="empty">Gagal mengambil data: ${esc(err.message || err)}. Pastikan deployment Web App diatur ke <b>Anyone</b>.</div>`;
+              } else {
+                notify("Gagal sinkronisasi baru, menampilkan data tersimpan");
               }
             });
-          }
         });
-      }
-
-      const profilList = profilRaw.map(function (r) {
-        return {
-          kategori: String(r.kategori || "Umum").trim(),
-          parameter: String(r.parameter_item_data || r.parameter || "").trim() || "-",
-          marie: String(r.gd_marie_muhammad || r.marie || "-").trim() || "-",
-          cakti: String(r.gd_cakti || r.cakti || "-").trim() || "-",
-          buddhi: String(r.gd_buddhi || r.buddhi || "-").trim() || "-",
-          bhakti: String(r.gd_bhakti || r.bhakti || "-").trim() || "-",
-          rekap: String(r.total_rekap_kawasan || r.rekap || "-").trim() || "-",
-          keterangan: String(r.satuan_keterangan_pengisian || r.keterangan || "").trim()
-        };
-      });
-
-      const peralatanList = peralatanRaw.map(function (r) {
-        const kondisiRaw = String(r.tahun_kondisi || r.kondisi || "").trim();
-        const kondisiBadge = kondisiRaw.includes("•")
-          ? kondisiRaw.split("•").pop().trim()
-          : (kondisiRaw || "Aktif");
-        return {
-          lokasiGedung: String(r.lokasi_gedung || r.lokasiGedung || "Kawasan").trim() || "Kawasan",
-          sistem: String(r.sistem_kategori || r.sistem || "Utilitas").trim() || "Utilitas",
-          nama: String(r.nama_peralatan || r.nama || "").trim() || "-",
-          merk: String(r.merk_tipe || r.merk || "-").trim() || "-",
-          kapasitas: String(r.kapasitas_spesifikasi || r.kapasitas || "-").trim() || "-",
-          jumlah: String(r.jumlah_unit || r.jumlah || "-").trim() || "-",
-          ruang: String(r.lokasi_lantai_ruang || r.ruang || "-").trim() || "-",
-          kondisi: kondisiBadge
-        };
-      });
-
-      const kawasanList = kawasanRaw.map(function (r) {
-        return {
-          kategori: String(r.kategori || "Kawasan").trim(),
-          parameter: String(r.parameter_item_data || r.parameter || "").trim() || "-",
-          isian: String(r.isian_data || r.isian || "-").trim() || "-",
-          satuan: String(r.satuan_keterangan || r.satuan || "").trim()
-        };
-      });
-
-      return {
-        lastUpdated: raw && raw.generatedAt
-          ? new Date(raw.generatedAt).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) + " WIB"
-          : new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) + " WIB",
-        warnings: Array.isArray(raw && raw.warnings) ? raw.warnings : [],
-        profil: profilList,
-        peralatan: peralatanList,
-        telepon: teleponList,
-        kawasan: kawasanList
-      };
     }
 
-    function detectBuildingKey(text) {
-      const t = String(text || "").toLowerCase();
-      if (t.includes("kawasan") || t.includes("terpusat")) return "kawasan";
-      if (t.includes("marie") || t.includes("mar'ie") || t.includes("gd mm") || /\bmm\b/.test(t)) return "marie";
-      if (t.includes("cakti") || /\ba1\b/.test(t)) return "cakti";
-      if (t.includes("buddhi") || t.includes("budi")) return "buddhi";
-      if (t.includes("bhakti")) return "bhakti";
-      return "all";
-    }
-
-    /**
-     * Memastikan saat satu gedung dipilih (bukan 'all'), hanya data khusus gedung tersebut
-     * yang tampil dan tidak bercampur dengan gedung lain maupun item 'Kawasan / Terpusat'.
-     */
-    function isStrictBuildingMatch(labelOrText) {
-      if (currentBuilding === "all") return true;
-      const detected = detectBuildingKey(labelOrText);
-      if (detected === "kawasan") return false;
-      if (detected === currentBuilding) return true;
-      const t = String(labelOrText || "").toLowerCase();
-      if (t.includes("kawasan") || t.includes("terpusat")) return false;
-      const keywords = BUILDING_META[currentBuilding].matchKeywords || [currentBuilding];
-      return keywords.some(function (kw) {
-        if (!kw) return false;
-        if (kw === "mm") return /\bmm\b/.test(t);
-        return t.includes(kw);
-      });
-    }
-
-    function parseUnitCount(val) {
-      const m = String(val || "").match(/\d+/);
-      return m ? parseInt(m[0], 10) : 0;
-    }
-
-    function summarizeEquipmentGroup(list, emptySub) {
-      if (!list || list.length === 0) {
-        return { value: "-", sub: emptySub || "Belum tercatat untuk gedung ini" };
-      }
-      const totalUnits = list.reduce(function (sum, item) {
-        return sum + parseUnitCount(item.jumlah);
-      }, 0);
-      const first = list[0];
-      const capText = first.kapasitas && first.kapasitas !== "-" ? first.kapasitas : "";
-      const primaryValue = totalUnits > 0
-        ? (capText ? `${capText} (${totalUnits} unit)` : `${totalUnits} unit`)
-        : (capText || `${list.length} item`);
-
-      const detailParts = list.slice(0, 2).map(function (it) {
-        const u = parseUnitCount(it.jumlah);
-        const uTxt = u > 0 ? `${u} unit` : "";
-        const mTxt = it.merk && it.merk !== "-" ? it.merk : "";
-        return [it.nama, uTxt, mTxt].filter(Boolean).join(" • ");
-      });
-
-      return {
-        value: primaryValue,
-        sub: detailParts.join(" | ") || (first.ruang && first.ruang !== "-" ? first.ruang : "Data peralatan gedung")
-      };
-    }
-
-    function renderQuickSpecsPanel() {
-      const panel = document.getElementById("quick-specs-panel");
-      if (!panel) return;
-
-      const meta = BUILDING_META[currentBuilding];
-      const ltAtas = findParam("Jumlah Lantai Atas");
-      const ltBase = findParam("Jumlah Lantai Basement");
-      const tinggi = findParam("Ketinggian Gedung");
-      const gfa = findParam("Gross Floor Area") !== "-" ? findParam("Gross Floor Area") : findKawasan("Gross Floor Area");
-      const dayaPln = findParam("Daya Listrik") !== "-" ? findParam("Daya Listrik") : findKawasan("Daya Listrik PLN");
-
-      // Filter ketat: hanya peralatan milik gedung terpilih (atau seluruh peralatan jika currentBuilding === 'all')
-      const eqAll = (appData && Array.isArray(appData.peralatan))
-        ? appData.peralatan.filter(function (a) {
-            return currentBuilding === "all" ? true : isStrictBuildingMatch(a.lokasiGedung);
-          })
-        : [];
-
-      const gensets = eqAll.filter(function (a) {
-        return /\bgenset\b/i.test(a.nama || "");
-      });
-
-      const trafos = eqAll.filter(function (a) {
-        return /\b(trafo|transformator)\b/i.test(a.nama || "") && !/\bgenset\b/i.test(a.nama || "");
-      });
-
-      // Hanya peralatan pendingin/tata udara (AC, Chiller, VRV, AHU, Cooling Tower), bukan pompa primer/lainnya
-      const acs = eqAll.filter(function (a) {
-        const text = `${a.nama || ""} ${a.sistem || ""}`;
-        return /\b(chiller|vrv|ahu|cooling\s*tower|ac\b|tata\s*udara)\b/i.test(text) && !/\bpompa\b/i.test(a.nama || "");
-      });
-
-      const groundTanks = eqAll.filter(function (a) {
-        return /\b(ground\s*tank|gwt)\b/i.test(a.nama || "");
-      });
-
-      const roofTanks = eqAll.filter(function (a) {
-        return /\b(roof\s*tank|rwt)\b/i.test(a.nama || "");
-      });
-
-      const lifts = eqAll.filter(function (a) {
-        return /\b(lift|eskalator)\b/i.test(`${a.nama || ""} ${a.sistem || ""}`);
-      });
-
-      const fires = eqAll.filter(function (a) {
-        return /\b(jockey|fire\s*pump|pompa\s*kebakaran|hydrant|sprinkler|fire\s*alarm|kebakaran)\b/i.test(`${a.nama || ""} ${a.sistem || ""}`);
-      });
-
-      const lantaiText = currentBuilding === "all"
-        ? `${ltAtas} (Base: ${ltBase})`
-        : `${ltAtas} Lt Atas${ltBase && ltBase !== "-" ? " + " + ltBase + " Lt Base" : ""}`;
-
-      const plnText = dayaPln !== "-" ? (String(dayaPln).includes("kVA") ? dayaPln : `${dayaPln} kVA`) : "-";
-      const tinggiText = tinggi !== "-" ? (String(tinggi).includes("m") ? tinggi : `${tinggi} m`) : "-";
-
-      const trafoSum = summarizeEquipmentGroup(trafos, "Belum ada data trafo khusus gedung ini");
-      const gensetSum = summarizeEquipmentGroup(gensets, "Belum ada data genset khusus gedung ini");
-      const acSum = summarizeEquipmentGroup(acs, "Belum ada data AC/Chiller/VRV khusus gedung ini");
-      const gwtSum = summarizeEquipmentGroup(groundTanks, "Belum ada data Ground Tank khusus gedung ini");
-      const rwtSum = summarizeEquipmentGroup(roofTanks, "Belum ada data Roof Tank khusus gedung ini");
-
-      const liftUnits = lifts.reduce(function (s, x) { return s + parseUnitCount(x.jumlah); }, 0);
-      const fireUnits = fires.reduce(function (s, x) { return s + parseUnitCount(x.jumlah); }, 0);
-      const mepValue = (liftUnits > 0 || fireUnits > 0)
-        ? `${liftUnits} Lift • ${fireUnits} Fire`
-        : (lifts.length > 0 || fires.length > 0 ? `${lifts.length} Lift • ${fires.length} Fire` : "-");
-      const mepSub = [
-        lifts.length > 0 ? `Lift: ${lifts[0].merk !== "-" ? lifts[0].merk : lifts[0].nama}` : "",
-        fires.length > 0 ? `Fire: ${fires[0].nama}` : ""
-      ].filter(Boolean).join(" | ") || "Belum ada data lift/proteksi kebakaran gedung ini";
-
-      const items = [
-        {
-          label: "Jumlah Lantai",
-          value: lantaiText,
-          sub: tinggiText !== "-" ? `Tinggi: ${tinggiText}` : "Struktur Bangunan",
-          badge: "LANTAI",
-          color: "bg-blue-50 text-blue-700 border-blue-200",
-          onClick: "switchTab('profil')"
-        },
-        {
-          label: "Listrik PLN",
-          value: plnText,
-          sub: gfa !== "-" ? `GFA: ${gfa}` : "Suplai Daya Utama",
-          badge: "PLN",
-          color: "bg-amber-50 text-amber-800 border-amber-200",
-          onClick: "filterQuickSearch('PLN')"
-        },
-        {
-          label: "Transformator",
-          value: trafoSum.value,
-          sub: trafoSum.sub,
-          badge: "TRAFO",
-          color: "bg-indigo-50 text-indigo-700 border-indigo-200",
-          onClick: "filterQuickSearch('Trafo')"
-        },
-        {
-          label: "Genset",
-          value: gensetSum.value,
-          sub: gensetSum.sub,
-          badge: "GENSET",
-          color: "bg-orange-50 text-orange-800 border-orange-200",
-          onClick: "filterQuickSearch('Genset')"
-        },
-        {
-          label: "AC / Chiller / VRV",
-          value: acSum.value,
-          sub: acSum.sub,
-          badge: "HVAC",
-          color: "bg-cyan-50 text-cyan-800 border-cyan-200",
-          onClick: "filterQuickSearch('Chiller')"
-        },
-        {
-          label: "Ground Tank",
-          value: gwtSum.value,
-          sub: gwtSum.sub,
-          badge: "GWT",
-          color: "bg-emerald-50 text-emerald-800 border-emerald-200",
-          onClick: "filterQuickSearch('Ground Tank')"
-        },
-        {
-          label: "Roof Tank",
-          value: rwtSum.value,
-          sub: rwtSum.sub,
-          badge: "RWT",
-          color: "bg-teal-50 text-teal-800 border-teal-200",
-          onClick: "filterQuickSearch('Roof Tank')"
-        },
-        {
-          label: "Lift & Proteksi Fire",
-          value: mepValue,
-          sub: mepSub,
-          badge: "MEP",
-          color: "bg-rose-50 text-rose-800 border-rose-200",
-          onClick: "switchTab('peralatan')"
-        }
-      ];
-
-      panel.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
-          <div>
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-100">
-              RINGKASAN TEKNIS PER GEDUNG
-            </span>
-            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mt-1">
-              Spesifikasi Kunci &mdash; ${meta.title}
-            </h3>
-          </div>
-          <span class="text-[11px] text-slate-400 font-medium">Klik kartu untuk melihat detail</span>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-          ${items.map(function (it) {
-            return `
-              <button type="button" onclick="${it.onClick}" class="text-left p-3 rounded-2xl border border-slate-200/80 hover:border-blue-300 bg-slate-50/50 hover:bg-white transition cursor-pointer flex flex-col justify-between gap-1.5">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[11px] font-bold text-slate-500">${it.label}</span>
-                  <span class="px-2 py-0.5 rounded-md text-[9px] font-extrabold border ${it.color}">${it.badge}</span>
-                </div>
-                <div class="text-xs sm:text-sm font-extrabold text-slate-900 leading-snug">${it.value}</div>
-                <div class="text-[10px] text-slate-500 line-clamp-2 leading-relaxed">${it.sub}</div>
-              </button>
-            `;
-          }).join("")}
-        </div>
-      `;
-    }
-
-    function filterQuickSearch(keyword) {
-      switchTab("peralatan");
-      const input = document.getElementById("search-input");
-      input.value = keyword;
-      renderContent();
-      input.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-
-    /**
-     * Merender banner ilustrasi & ringkasan visual berdasarkan gedung dan tab aktif
-     */
-    function renderVisualShowcase() {
-      const showcase = document.getElementById("visual-showcase");
-      if (!showcase) return;
-      const bMeta = BUILDING_META[currentBuilding] || BUILDING_META.all;
-      const tVis = TAB_VISUALS[currentTab] || TAB_VISUALS.profil;
-
-      showcase.innerHTML = `
-        <div class="p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div class="space-y-1.5 text-center sm:text-left">
-            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-              <span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-300 text-[10px] font-extrabold tracking-wider uppercase">
-                ${bMeta.badge}
-              </span>
-              <span class="text-[11px] font-semibold text-blue-200">${tVis.tag}</span>
-            </div>
-            <h2 class="text-base sm:text-lg font-extrabold text-white">${bMeta.title}</h2>
-            <p class="text-xs text-slate-300 max-w-xl">${tVis.desc}</p>
-            <div class="text-[11px] font-semibold text-emerald-300 pt-0.5">${bMeta.floorsInfo}</div>
-          </div>
-          <div class="bg-white/5 border border-white/10 rounded-2xl px-3 py-1.5 backdrop-blur-sm">
-            ${tVis.svg}
-          </div>
-        </div>
-      `;
-    }
-
-    /**
-     * Mengembalikan ikon SVG sesuai kategori atau sistem utilitas
-     */
-    function getCategoryIcon(kategori) {
-      const k = String(kategori || "").toLowerCase();
-      if (k.includes("fisik") || k.includes("arsitektur") || k.includes("lahan") || k.includes("kawasan") || k.includes("struktur")) {
-        return `<span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 inline-flex items-center justify-center shrink-0">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
-        </span>`;
-      }
-      if (k.includes("listrik") || k.includes("energi") || k.includes("utilitas")) {
-        return `<span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 inline-flex items-center justify-center shrink-0">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-        </span>`;
-      }
-      if (k.includes("hvac") || k.includes("udara") || k.includes("ac") || k.includes("lingkungan") || k.includes("sertifikasi")) {
-        return `<span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 inline-flex items-center justify-center shrink-0">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg>
-        </span>`;
-      }
-      return `<span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 inline-flex items-center justify-center shrink-0">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-      </span>`;
-    }
-
-    /**
-     * Mencari nilai parameter pada sheet Profil Gedung KPDJP
-     */
-    function findParam(keyword) {
-      if (!appData || !Array.isArray(appData.profil)) return "-";
-      const item = appData.profil.find(function (p) {
-        return String(p.parameter || "").toLowerCase().includes(String(keyword || "").toLowerCase());
-      });
-      if (!item) return "-";
-      return currentBuilding === "all" ? (item.rekap || "-") : (item[currentBuilding] || "-");
-    }
-
-    /**
-     * Mencari nilai parameter pada sheet Data Kawasan & Operasional
-     */
-    function findKawasan(keyword) {
-      if (!appData || !Array.isArray(appData.kawasan)) return "-";
-      const item = appData.kawasan.find(function (k) {
-        return String(k.parameter || "").toLowerCase().includes(String(keyword || "").toLowerCase());
-      });
-      return item ? (item.isian || "-") : "-";
-    }
-
-    /**
-     * Memeriksa kesesuaian lokasi peralatan dengan gedung aktif
-     */
-    function matchesBuildingEquipment(lokasiGedung) {
-      if (currentBuilding === "all") return true;
-      return isStrictBuildingMatch(lokasiGedung);
-    }
-
-    function toggleQrView(forceState) {
-      const qrSec = document.getElementById("qr-section");
-      const portalSec = document.getElementById("portal-section");
-      const showQr = typeof forceState === "boolean" ? forceState : qrSec.classList.contains("hidden");
-      if (showQr) {
-        qrSec.classList.remove("hidden");
-        portalSec.classList.add("hidden");
-      } else {
-        qrSec.classList.add("hidden");
-        portalSec.classList.remove("hidden");
-      }
-    }
-
-    function renderQrCards() {
-      const grid = document.getElementById("qr-grid");
-      if (!grid || grid.children.length > 0) return;
-      const origin = window.location.origin || "https://kpdjp-building.vercel.app";
-      const targets = [
-        { id: "all", path: "/", title: "KAWASAN KPDJP", desc: "Profil Lengkap Semua Gedung & Direktori Telepon" },
-        { id: "marie", path: "/?gedung=marie", title: "GD. MAR'IE MUHAMMAD", desc: "Spesifikasi, Peralatan Utama & No. Telepon Gedung" },
-        { id: "cakti", path: "/?gedung=cakti", title: "GEDUNG CAKTI", desc: "Spesifikasi, Peralatan Utama & No. Telepon Gedung" },
-        { id: "buddhi", path: "/?gedung=buddhi", title: "GEDUNG BUDDHI", desc: "Spesifikasi, Peralatan Utama & No. Telepon Gedung" },
-        { id: "bhakti", path: "/?gedung=bhakti", title: "GEDUNG BHAKTI", desc: "Spesifikasi, Peralatan Utama & No. Telepon Gedung" },
-        { id: "telp", path: "/?tab=telepon", title: "DIREKTORI TELEPON", desc: "Pencarian Cepat Ekstensi Intern, Ekstern & Fax" }
-      ];
-      targets.forEach(function (t) {
-        const fullUrl = origin + t.path;
-        const card = document.createElement("div");
-        card.className = "qr-card bg-white p-7 rounded-3xl border border-slate-200 flex flex-col items-center text-center shadow-sm";
-        card.innerHTML = `
-          <span class="px-3 py-1 rounded-full bg-slate-900 text-amber-400 text-[10px] font-extrabold tracking-widest uppercase mb-3">BUILDING MANAGEMENT KPDJP</span>
-          <h3 class="text-lg font-extrabold text-slate-900 leading-snug">${t.title}</h3>
-          <p class="text-xs text-slate-500 mt-1 mb-5 max-w-[230px]">${t.desc}</p>
-          <div id="qr-${t.id}" class="p-3.5 bg-white border-2 border-slate-900 rounded-2xl mb-4"></div>
-          <div class="text-xs font-bold text-slate-800">Scan QR dengan Kamera HP</div>
-          <div class="text-[10px] text-slate-400 mt-1 break-all">${fullUrl}</div>
-        `;
-        grid.appendChild(card);
-        if (typeof QRCode !== "undefined") {
-          new QRCode(document.getElementById("qr-" + t.id), {
-            text: fullUrl,
-            width: 170,
-            height: 170,
-            colorDark: "#0B192C",
-            colorLight: "#ffffff",
-            correctLevel: QRCode.CorrectLevel.H
-          });
-        }
-      });
-    }
-
-    function selectBuilding(id) {
-      currentBuilding = id;
-      updateBuildingButtons();
-      renderVisualShowcase();
+    window.addEventListener("DOMContentLoaded", () => {
       try {
-        const newUrl = new URL(window.location);
-        if (id === "all") newUrl.searchParams.delete("gedung");
-        else newUrl.searchParams.set("gedung", id);
-        window.history.replaceState({}, "", newUrl);
-      } catch (e) {}
-      if (appData) {
-        populateFloorDropdown();
-        renderAll();
-      }
-    }
-
-    function switchTab(tab) {
-      currentTab = tab;
-      updateTabButtons();
-      renderVisualShowcase();
-      try {
-        const newUrl = new URL(window.location);
-        if (tab === "profil") newUrl.searchParams.delete("tab");
-        else newUrl.searchParams.set("tab", tab);
-        window.history.replaceState({}, "", newUrl);
-      } catch (e) {}
-      const floorSelect = document.getElementById("floor-filter");
-      if (tab === "telepon") floorSelect.classList.remove("hidden");
-      else floorSelect.classList.add("hidden");
-      if (appData) renderContent();
-    }
-
-    function updateBuildingButtons() {
-      const meta = BUILDING_META[currentBuilding];
-      document.getElementById("hero-title").innerText = meta.title;
-      document.getElementById("hero-subtitle").innerText = meta.subtitle;
-      document.querySelectorAll(".bld-btn").forEach(function (btn) {
-        btn.className = btn.dataset.id === currentBuilding
-          ? "bld-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all bg-djp-navy text-white shadow-md cursor-pointer"
-          : "bld-btn px-4 py-2.5 rounded-xl text-xs font-semibold transition-all text-slate-600 hover:bg-slate-100 cursor-pointer";
-      });
-    }
-
-    function updateTabButtons() {
-      document.querySelectorAll(".tab-btn").forEach(function (btn) {
-        btn.className = btn.id === "tab-" + currentTab
-          ? "tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-blue-600 text-white shadow-sm cursor-pointer"
-          : "tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-slate-100 cursor-pointer";
-      });
-      const floorSelect = document.getElementById("floor-filter");
-      if (currentTab === "telepon") floorSelect.classList.remove("hidden");
-      else floorSelect.classList.add("hidden");
-    }
-
-    function populateFloorDropdown() {
-      const select = document.getElementById("floor-filter");
-      const floors = Array.from(new Set(
-        (appData.telepon || [])
-          .filter(function (t) {
-            return currentBuilding === "all" || t.gedung === currentBuilding || isStrictBuildingMatch(t.gedungLabel);
-          })
-          .map(function (t) { return t.lantai; })
-          .filter(function (l) { return l && l !== "-"; })
-      ));
-      select.innerHTML = '<option value="all">Semua Lantai</option>' +
-        floors.map(function (f) { return `<option value="${f}">${f}</option>`; }).join("");
-    }
-
-    function renderAll() {
-      renderQuickSpecsPanel();
-      renderContent();
-    }
-
-    function renderContent() {
-      const q = document.getElementById("search-input").value.toLowerCase().trim();
-      const selectedFloor = document.getElementById("floor-filter").value;
-      const container = document.getElementById("content-area");
-
-      if (currentTab === "profil") {
-        const filtered = (appData.profil || []).filter(function (item) {
-          const valBld = currentBuilding === "all" ? item.rekap : item[currentBuilding];
-          const matchQ = !q ||
-            item.parameter.toLowerCase().includes(q) ||
-            item.kategori.toLowerCase().includes(q) ||
-            String(valBld || "").toLowerCase().includes(q);
-          return matchQ;
-        });
-        const grouped = {};
-        filtered.forEach(function (item) {
-          const cat = item.kategori || "Umum";
-          if (!grouped[cat]) grouped[cat] = [];
-          grouped[cat].push(item);
-        });
-        let html = "";
-        Object.keys(grouped).forEach(function (kategori) {
-          const items = grouped[kategori];
-          html += `
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
-              <div class="bg-slate-50/90 px-4 py-3 border-b border-slate-200/80 flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5">
-                  ${getCategoryIcon(kategori)}
-                  <h2 class="text-xs font-extrabold uppercase tracking-wider text-djp-navy">${kategori}</h2>
-                </div>
-                <span class="text-[11px] font-semibold text-slate-400">${items.length} parameter</span>
-              </div>
-              <div class="divide-y divide-slate-100">
-                ${items.map(function (item) {
-                  if (currentBuilding === "all") {
-                    return `
-                      <div class="p-4 hover:bg-slate-50/50 transition">
-                        <div class="text-xs sm:text-sm font-bold text-slate-800 mb-2.5">${item.parameter}</div>
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                          <div class="bg-blue-50/70 border border-blue-100 p-2.5 rounded-xl"><span class="text-[10px] font-semibold text-blue-700 block">Mar'ie Muhammad</span><span class="font-extrabold text-slate-900">${item.marie}</span></div>
-                          <div class="bg-slate-50 border border-slate-100 p-2.5 rounded-xl"><span class="text-[10px] font-semibold text-slate-500 block">Gd. Cakti</span><span class="font-bold text-slate-800">${item.cakti}</span></div>
-                          <div class="bg-slate-50 border border-slate-100 p-2.5 rounded-xl"><span class="text-[10px] font-semibold text-slate-500 block">Gd. Buddhi</span><span class="font-bold text-slate-800">${item.buddhi}</span></div>
-                          <div class="bg-slate-50 border border-slate-100 p-2.5 rounded-xl"><span class="text-[10px] font-semibold text-slate-500 block">Gd. Bhakti</span><span class="font-bold text-slate-800">${item.bhakti}</span></div>
-                        </div>
-                      </div>
-                    `;
-                  }
-                  const val = (item[currentBuilding] && String(item[currentBuilding]).trim() !== "")
-                    ? item[currentBuilding]
-                    : "-";
-                  return `
-                    <div class="px-4 py-3.5 flex items-center justify-between gap-4 hover:bg-slate-50/50 transition">
-                      <div>
-                        <div class="text-xs sm:text-sm font-semibold text-slate-700">${item.parameter}</div>
-                        ${item.keterangan ? `<div class="text-[11px] text-slate-400 mt-0.5">${item.keterangan}</div>` : ""}
-                      </div>
-                      <div class="text-xs sm:text-sm font-extrabold text-djp-navy text-right shrink-0 bg-slate-100/80 px-3 py-1.5 rounded-xl">${val}</div>
-                    </div>
-                  `;
-                }).join("")}
-              </div>
-            </div>
-          `;
-        });
-        container.innerHTML = html || emptyState();
-      } else if (currentTab === "peralatan") {
-        const filtered = (appData.peralatan || []).filter(function (item) {
-          const matchBld = currentBuilding === "all" || matchesBuildingEquipment(item.lokasiGedung);
-          const matchQ = !q ||
-            item.nama.toLowerCase().includes(q) ||
-            item.merk.toLowerCase().includes(q) ||
-            item.sistem.toLowerCase().includes(q) ||
-            item.kapasitas.toLowerCase().includes(q) ||
-            item.ruang.toLowerCase().includes(q) ||
-            item.lokasiGedung.toLowerCase().includes(q);
-          return matchBld && matchQ;
-        });
-        container.innerHTML = filtered.map(function (item) {
-          return `
-            <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200/80 hover:border-blue-300 transition">
-              <div class="flex items-start justify-between gap-3 mb-3">
-                <div class="flex items-start gap-3">
-                  ${getCategoryIcon(item.sistem)}
-                  <div>
-                    <span class="inline-block px-2.5 py-0.5 rounded-lg text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-100 mb-1">${item.sistem}</span>
-                    <h3 class="text-sm sm:text-base font-extrabold text-slate-900">${item.nama}</h3>
-                    <p class="text-xs font-medium text-slate-500 mt-0.5">${item.merk}</p>
-                  </div>
-                </div>
-                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">${item.kondisi}</span>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-3 border-t border-slate-100 text-xs">
-                <div class="bg-slate-50 p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block">Kapasitas</span><span class="font-bold text-slate-800">${item.kapasitas}</span></div>
-                <div class="bg-slate-50 p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block">Jumlah</span><span class="font-bold text-slate-800">${item.jumlah} Unit</span></div>
-                <div class="bg-slate-50 p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block">Penempatan</span><span class="font-bold text-slate-800">${item.lokasiGedung} &bull; ${item.ruang}</span></div>
-              </div>
-            </div>
-          `;
-        }).join("") || emptyState("Belum ada data utilitas/peralatan khusus untuk gedung ini.");
-      } else if (currentTab === "telepon") {
-        const filtered = (appData.telepon || []).filter(function (item) {
-          const matchBld = currentBuilding === "all" || item.gedung === currentBuilding || isStrictBuildingMatch(item.gedungLabel);
-          const matchFloor = selectedFloor === "all" || item.lantai === selectedFloor;
-          const matchQ = !q ||
-            item.uraian.toLowerCase().includes(q) ||
-            item.unit.toLowerCase().includes(q) ||
-            item.lantai.toLowerCase().includes(q) ||
-            item.intern.toLowerCase().includes(q) ||
-            item.ekstern.toLowerCase().includes(q) ||
-            item.gedungLabel.toLowerCase().includes(q);
-          return matchBld && matchFloor && matchQ;
-        });
-        const grouped = {};
-        filtered.forEach(function (item) {
-          const key = `${item.gedungLabel} • ${item.lantai} — ${item.unit}`;
-          if (!grouped[key]) grouped[key] = [];
-          grouped[key].push(item);
-        });
-        let html = "";
-        Object.keys(grouped).forEach(function (groupTitle) {
-          const items = grouped[groupTitle];
-          html += `
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
-              <div class="bg-slate-50/90 px-4 py-3 border-b border-slate-200/80">
-                <h2 class="text-xs font-extrabold uppercase tracking-wider text-djp-navy">${groupTitle}</h2>
-              </div>
-              <div class="divide-y divide-slate-100">
-                ${items.map(function (item) {
-                  return `
-                    <div class="px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-slate-50/50 transition">
-                      <div>
-                        <div class="text-xs sm:text-sm font-semibold text-slate-800">${item.uraian}</div>
-                        ${item.keterangan ? `<div class="text-[11px] text-slate-400 mt-0.5">${item.keterangan}</div>` : ""}
-                      </div>
-                      <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-                        ${item.intern !== "-" ? `<button onclick="copyPhone('${item.intern}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200/70 transition cursor-pointer">Ext: ${item.intern}</button>` : ""}
-                        ${item.ekstern !== "-" ? `<button onclick="copyPhone('${item.ekstern}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200/70 transition cursor-pointer">Telp: ${item.ekstern}</button>` : ""}
-                        ${item.fax !== "-" ? `<span class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-100 text-slate-600">Fax: ${item.fax}</span>` : ""}
-                      </div>
-                    </div>
-                  `;
-                }).join("")}
-              </div>
-            </div>
-          `;
-        });
-        container.innerHTML = html || emptyState("Data telepon belum tersedia untuk gedung/filter ini.");
-      } else if (currentTab === "kawasan") {
-        const filtered = (appData.kawasan || []).filter(function (item) {
-          return item.parameter.toLowerCase().includes(q)
-            || item.kategori.toLowerCase().includes(q)
-            || item.isian.toLowerCase().includes(q)
-            || item.satuan.toLowerCase().includes(q);
-        });
-        const grouped = {};
-        filtered.forEach(function (item) {
-          const cat = item.kategori || "Kawasan";
-          if (!grouped[cat]) grouped[cat] = [];
-          grouped[cat].push(item);
-        });
-        let html = "";
-        Object.keys(grouped).forEach(function (kategori) {
-          const items = grouped[kategori];
-          html += `
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
-              <div class="bg-slate-50/90 px-4 py-3 border-b border-slate-200/80 flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5">
-                  ${getCategoryIcon(kategori)}
-                  <h2 class="text-xs font-extrabold uppercase tracking-wider text-djp-navy">${kategori}</h2>
-                </div>
-                <span class="text-[11px] font-semibold text-slate-400">${items.length} item</span>
-              </div>
-              <div class="divide-y divide-slate-100">
-                ${items.map(function (item) {
-                  return `
-                    <div class="px-4 py-3.5 flex items-start justify-between gap-4 hover:bg-slate-50/50 transition">
-                      <div>
-                        <div class="text-xs sm:text-sm font-semibold text-slate-700">${item.parameter}</div>
-                        ${item.satuan ? `<div class="text-[11px] text-slate-400 mt-0.5">${item.satuan}</div>` : ""}
-                      </div>
-                      <div class="text-xs sm:text-sm font-extrabold text-djp-navy text-right whitespace-pre-line bg-slate-50 border border-slate-100 px-3 py-1.5 rounded-xl">${item.isian}</div>
-                    </div>
-                  `;
-                }).join("")}
-              </div>
-            </div>
-          `;
-        });
-        container.innerHTML = html || emptyState();
-      }
-    }
-
-    function copyPhone(raw) {
-      const clean = String(raw || "").replace(/[^0-9-]/g, "");
-      const textToCopy = clean || raw;
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(textToCopy).catch(function () {});
-        } else {
-          const ta = document.createElement("textarea");
-          ta.value = textToCopy;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          document.body.removeChild(ta);
+        const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+        if (cached && Array.isArray(cached.items) && cached.items.length) {
+          onLoaded(cached);
         }
       } catch (e) {}
-      showToast("Nomor disalin: " + textToCopy);
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById("toast");
-      toast.innerText = msg;
-      toast.classList.remove("opacity-0");
-      setTimeout(function () { toast.classList.add("opacity-0"); }, 2000);
-    }
-
-    function emptyState(customText) {
-      return `<div class="bg-white p-10 rounded-2xl text-center border border-slate-200/80"><p class="text-sm font-semibold text-slate-500">${customText || "Data tidak ditemukan untuk filter atau kata kunci ini."}</p></div>`;
-    }
+      loadData(false);
+    });
   </script>
 </body>
 </html>
