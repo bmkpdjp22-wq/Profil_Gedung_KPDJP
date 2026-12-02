@@ -1,841 +1,1690 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal Multi-Sheet Gedung KPDJP</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Panduan Pengunjung &amp; Direktori Kompleks Gedung KPDJP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: {
+              950: '#0b1120',
+              900: '#111827',
+              850: '#162033',
+              800: '#1e293b',
+              700: '#334155',
+            },
+            gold: {
+              300: '#fcd34d',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            },
+            emeraldacc: {
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+            }
+          },
+          boxShadow: {
+            glow: '0 12px 32px -12px rgba(245, 158, 11, 0.2)',
+            soft: '0 8px 24px -8px rgba(15, 23, 42, 0.12)',
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    :root {
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --soft: #f8fafc;
-      --ink: #0f172a;
-      --muted: #64748b;
-      --line: #e2e8f0;
-      --navy: #0b2545;
-      --blue: #134074;
-      --teal: #0d9488;
-      --teal-bg: #ccfbf1;
-      --teal-ink: #0f766e;
-      --sec-bg: #fff7ed;
-      --sec-line: #fdba74;
-      --sec-ink: #9a3412;
-      --shadow: 0 10px 26px -6px rgba(15, 23, 42, 0.08);
-      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.04);
-      --r-xl: 20px;
-      --r-lg: 16px;
-      --r-md: 12px;
-      --r-sm: 9px;
+    *, *::before, *::after {
+      box-sizing: border-box;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.45;
-      padding-bottom: 56px;
-    }
-
-    .wrap { max-width: 1220px; margin: 0 auto; }
-
-    /* Header */
-    .hero {
-      background:
-        radial-gradient(circle at 90% 18%, rgba(45, 212, 191, 0.25), transparent 42%),
-        radial-gradient(circle at 10% 85%, rgba(56, 189, 248, 0.22), transparent 45%),
-        linear-gradient(135deg, var(--navy) 0%, var(--blue) 58%, #0e7490 100%);
-      color: #fff;
-      padding: 22px 16px 60px;
-    }
-
-    .hero-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .live-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25);
-    }
-
-    .dot.warn {
-      background: #fbbf24;
-      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.25);
-    }
-
-    .btn-sync {
-      background: #fff;
-      color: var(--navy);
-      border: none;
-      border-radius: var(--r-sm);
-      padding: 9px 14px;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .hero h1 {
-      font-size: clamp(1.25rem, 3.2vw, 1.9rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-top: 10px;
-    }
-
-    .hero p {
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.85);
-      margin-top: 4px;
-      max-width: 740px;
-    }
-
-    /* Sheet Tabs Bar */
-    .sheets-zone {
-      margin-top: -38px;
-      padding: 0 16px;
-    }
-
-    .sheets-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--r-xl);
-      box-shadow: var(--shadow);
-      padding: 12px;
-    }
-
-    .sheets-title {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 8px;
-      padding: 0 4px;
-    }
-
-    .sheet-buttons {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: thin;
-    }
-
-    .sheet-btn {
-      flex: 0 0 auto;
-      border: 1.5px solid var(--line);
-      background: var(--soft);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 8px 13px;
-      border-radius: var(--r-sm);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.14s ease;
-    }
-
-    .sheet-btn .cnt {
-      font-size: 11px;
-      background: #e2e8f0;
-      color: #334155;
-      padding: 1px 7px;
-      border-radius: 999px;
-      font-weight: 800;
-    }
-
-    .sheet-btn.active {
-      background: var(--navy);
-      border-color: var(--navy);
-      color: #fff;
-    }
-
-    .sheet-btn.active .cnt {
-      background: rgba(255, 255, 255, 0.22);
-      color: #fff;
-    }
-
-    /* Sticky Filter Panel */
-    .filter-sticky {
-      position: sticky;
-      top: 0;
-      z-index: 25;
-      padding: 12px 16px 0;
-    }
-
-    .filter-panel {
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--line);
-      border-radius: var(--r-lg);
-      box-shadow: var(--shadow);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .search-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .search-wrap {
-      position: relative;
-      flex: 1 1 240px;
-    }
-
-    .search-ico {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      pointer-events: none;
-    }
-
-    .search-input {
+    html, body {
+      margin: 0;
+      padding: 0;
       width: 100%;
-      padding: 10px 14px 10px 38px;
-      border-radius: var(--r-sm);
-      border: 1.5px solid var(--line);
-      font-family: inherit;
-      font-size: 14px;
-      color: var(--ink);
-      background: #fff;
-      outline: none;
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .search-input:focus { border-color: var(--blue); }
-
-    .select-ctrl {
-      padding: 10px 12px;
-      border-radius: var(--r-sm);
-      border: 1.5px solid var(--line);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink);
-      background: #fff;
-      min-width: 150px;
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
     }
-
-    .gedung-row {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      padding-bottom: 2px;
+    .no-scrollbar {
+      -ms-overflow-style: none;
       scrollbar-width: none;
     }
 
-    .gedung-row::-webkit-scrollbar { display: none; }
-
-    .g-chip {
-      flex: 0 0 auto;
-      border: 1.5px solid var(--line);
-      background: #fff;
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
+    .custom-scroll::-webkit-scrollbar {
+      height: 7px;
+      width: 7px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(148, 163, 184, 0.12);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(245, 158, 11, 0.6);
     }
 
-    .g-chip.active {
-      background: var(--blue);
-      border-color: var(--blue);
-      color: #fff;
+    .safe-bottom {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
     }
 
-    .g-chip.sec-chip.active {
-      background: #c2410c;
-      border-color: #c2410c;
-      color: #fff;
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
-
-    /* Section Banner */
-    .sec-banner {
-      padding: 14px 16px 6px;
-    }
-
-    .banner-box {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--r-md);
-      padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .banner-title { font-size: 14px; font-weight: 800; color: var(--navy); }
-    .banner-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .banner-meta { font-size: 12px; font-weight: 700; color: var(--muted); }
-
-    /* Cards Grid */
-    .cards-grid {
-      padding: 8px 16px 0;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    @media (min-width: 680px) {
-      .cards-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-      }
-    }
-
-    @media (min-width: 1040px) {
-      .cards-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 14px;
-      }
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-left: 4px solid var(--blue);
-      border-radius: var(--r-md);
-      padding: 14px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .card.is-sec {
-      background: linear-gradient(180deg, #fffdfb 0%, var(--sec-bg) 100%);
-      border-color: var(--sec-line);
-      border-left-color: #ea580c;
-    }
-
-    .badges {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .b-sheet {
-      font-size: 10.5px;
-      font-weight: 800;
-      color: var(--navy);
-      background: #e0f2fe;
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-
-    .b-floor {
-      font-size: 11px;
-      font-weight: 700;
-      color: #334155;
-      background: #f1f5f9;
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-
-    .b-sec {
-      font-size: 10.5px;
-      font-weight: 800;
-      color: var(--sec-ink);
-      background: #ffedd5;
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-
-    .c-title {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-top: 6px;
-    }
-
-    .c-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    .kv-list {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      margin-top: 6px;
-      font-size: 12px;
-    }
-
-    .kv-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 4px 8px;
-      background: var(--soft);
-      border-radius: 7px;
-      border: 1px solid #edf2f7;
-    }
-
-    .kv-k { color: var(--muted); font-weight: 600; }
-    .kv-v { color: var(--ink); font-weight: 700; text-align: right; }
-
-    .tel-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .tel-btn {
-      border: 1px solid #cbd5e1;
-      background: var(--soft);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .tel-btn.ext {
-      background: var(--teal-bg);
-      border-color: #99f6e4;
-      color: var(--teal-ink);
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      background: var(--navy);
-      color: #fff;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 10px 16px;
-      border-radius: 999px;
-      opacity: 0;
-      transition: all 0.22s ease;
-      pointer-events: none;
-      z-index: 120;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .empty {
-      grid-column: 1 / -1;
-      background: #fff;
-      border: 1px dashed #cbd5e1;
-      border-radius: var(--r-lg);
-      padding: 34px 18px;
-      text-align: center;
-      color: var(--muted);
+    .toast-anim {
+      animation: toastSlide 0.18s ease-out;
     }
   </style>
 </head>
-<body>
-  <header class="hero">
-    <div class="wrap">
-      <div class="hero-top">
-        <span class="live-pill">
-          <span class="dot" id="statusDot"></span>
-          <span id="statusText">KPDJP • Memuat Semua Sheet...</span>
-        </span>
-        <button class="btn-sync" onclick="loadFromSheets(true)">↻ Update / Refresh</button>
+<body class="min-h-screen flex flex-col pb-20 lg:pb-12 bg-slate-50 text-slate-900 dark:bg-obsidian-950 dark:text-slate-100 transition-colors duration-200 antialiased">
+
+  <!-- Toast Notification -->
+  <div
+    id="copyToast"
+    role="status"
+    aria-live="polite"
+    class="fixed top-20 right-4 left-4 sm:left-auto z-50 hidden items-center justify-between sm:justify-start gap-3 px-4 py-3 rounded-xl bg-obsidian-900 text-white border border-gold-400/50 shadow-xl max-w-md ml-auto toast-anim"
+  >
+    <div class="flex items-center gap-2.5 min-w-0">
+      <span class="w-6 h-6 rounded-lg bg-emeraldacc-500/20 border border-emeraldacc-400/40 text-emeraldacc-400 text-xs font-bold flex items-center justify-center shrink-0">✓</span>
+      <span id="copyToastText" class="text-xs sm:text-sm font-medium truncate">Nomor disalin</span>
+    </div>
+    <button type="button" onclick="closeToast()" class="text-xs font-semibold text-slate-300 hover:text-gold-300 shrink-0 px-1.5 py-0.5 rounded">Tutup</button>
+  </div>
+
+  <!-- HEADER & STATUS LIVE SYNC GOOGLE SHEETS -->
+  <header class="sticky top-0 z-40 w-full bg-white/95 dark:bg-obsidian-950/95 backdrop-blur-md border-b border-slate-200 dark:border-obsidian-800 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="py-3 sm:py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand & Title -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-gold-400 via-gold-500 to-emeraldacc-500 p-[1.5px] shrink-0 shadow-glow">
+            <div class="w-full h-full rounded-[10px] bg-obsidian-900 flex items-center justify-center font-display font-extrabold text-xs text-gold-300 tracking-wider">
+              KPDJP
+            </div>
+          </div>
+          <div class="min-w-0">
+            <h1 class="font-display text-sm sm:text-lg lg:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white truncate">
+              Panduan Pengunjung &amp; Direktori Kompleks Gedung KPDJP
+            </h1>
+            <p class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 truncate">
+              Jl. Gatot Subroto Kav. 40–42, Jakarta Selatan • Terhubung 11 Sheet Google Sheets
+            </p>
+          </div>
+        </div>
+
+        <!-- Controls: Status Sync, Resync Button & Theme Switcher -->
+        <div class="flex items-center gap-2 shrink-0">
+          <div id="syncStatusPill" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-amber-500/15 text-amber-600 dark:text-gold-300 border border-amber-500/30">
+            <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+            <span id="syncStatusText">Menghubungkan Sheets...</span>
+          </div>
+
+          <button
+            type="button"
+            id="resyncBtn"
+            onclick="syncAllSheets(true)"
+            title="Tarik ulang data terbaru dari Google Sheets"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-emeraldacc-500/15 hover:bg-emeraldacc-500/25 text-emeraldacc-600 dark:text-emeraldacc-400 border border-emeraldacc-500/35 transition"
+          >
+            <span id="resyncIcon" class="leading-none">↻</span>
+            <span class="hidden sm:inline">Sinkronisasi Ulang Data</span>
+          </button>
+
+          <button
+            type="button"
+            id="themeToggleBtn"
+            onclick="toggleTheme()"
+            aria-label="Ganti Mode Gelap atau Terang"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-slate-300 dark:border-obsidian-700 bg-slate-100 hover:bg-slate-200 dark:bg-obsidian-850 dark:hover:bg-obsidian-800 text-slate-800 dark:text-gold-300 transition"
+          >
+            <span id="themeIcon" class="text-sm leading-none">☀️</span>
+            <span id="themeLabel" class="hidden md:inline">Mode Terang</span>
+          </button>
+        </div>
       </div>
-      <h1>Direktori & Profil Lengkap Gedung KPDJP</h1>
-      <p>Pilih tombol sheet untuk melihat Direktori Lantai, Info Umum, Lift, MEP/Utilitas, Fasilitas Umum, Keselamatan Darurat, maupun Daftar Telepon Security tiap gedung.</p>
+
+      <!-- Navigasi 8 Modul Terintegrasi (Semua 11 Sheet) -->
+      <nav aria-label="Navigasi Modul KPDJP" class="flex items-center gap-1.5 py-2 border-t border-slate-200/70 dark:border-obsidian-800 overflow-x-auto no-scrollbar">
+        <button type="button" data-tab="tab-info" onclick="switchMainTab('tab-info')" class="main-tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-gold-400 text-obsidian-950 transition">
+          1. Profil 4 Gedung
+        </button>
+        <button type="button" data-tab="tab-direktori" onclick="switchMainTab('tab-direktori')" class="main-tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-obsidian-850 transition">
+          2. Direktori Lantai &amp; Unit
+        </button>
+        <button type="button" data-tab="tab-lift" onclick="switchMainTab('tab-lift')" class="main-tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-obsidian-850 transition">
+          3. Transportasi Lift
+        </button>
+        <button type="button" data-tab="tab-mep" onclick="switchMainTab('tab-mep')" class="main-tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-obsidian-850 transition">
+          4. Utilitas MEP
+        </button>
+        <button type="button" data-tab="tab-fasilitas" onclick="switchMainTab('tab-fasilitas')" class="main-tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-obsidian-850 transition">
+          5. Fasilitas Umum
+        </button>
+        <button type="button" data-tab="tab-darurat" onclick="switchMainTab('tab-darurat')" class="main-tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-obsidian-850 transition">
+          6. Keselamatan &amp; Darurat
+        </button>
+        <button type="button" data-tab="tab-security" onclick="switchMainTab('tab-security')" class="main-tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-obsidian-850 transition">
+          7. Direktori Security (4 Gd)
+        </button>
+        <button type="button" data-tab="tab-raw" onclick="switchMainTab('tab-raw')" class="main-tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-obsidian-850 transition">
+          8. Penjelajah 11 Sheet Raw
+        </button>
+      </nav>
     </div>
   </header>
 
-  <section class="sheets-zone">
-    <div class="wrap">
-      <div class="sheets-card">
-        <div class="sheets-title">Pilih Sheet (Klik Tombol untuk Berpindah Sheet)</div>
-        <div class="sheet-buttons" id="sheetButtons"></div>
-      </div>
-    </div>
-  </section>
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 space-y-6">
 
-  <section class="filter-sticky">
-    <div class="wrap">
-      <div class="filter-panel">
-        <div class="search-row">
-          <div class="search-wrap">
-            <span class="search-ico">🔍</span>
+    <!-- Banner Panduan jika Google Sheets masih Restricted / Offline -->
+    <div id="offlineBanner" class="hidden rounded-2xl bg-amber-500/10 border border-gold-400/40 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="space-y-1 text-xs sm:text-sm">
+        <div class="font-bold text-gold-600 dark:text-gold-300">
+          Mode Cadangan Lokal Aktif — Google Sheets Belum Terbuka Secara Publik
+        </div>
+        <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+          Data lengkap KPDJP tetap tampil dari penyimpanan bawaan. Agar sinkronisasi real-time langsung menarik pembaruan dari spreadsheet Anda, buka Google Sheets → klik <strong>Bagikan (Share)</strong> → ubah Akses Umum menjadi <strong>Siapa saja yang memiliki link (Pengakses lihat saja)</strong>, lalu klik <strong>Sinkronisasi Ulang Data</strong>.
+        </p>
+      </div>
+      <a
+        href="https://docs.google.com/spreadsheets/d/1jEA6YPtAjC1ewU-3HBE-6r7Keob8P462QYSlfl0EgQk/edit"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="shrink-0 px-3.5 py-2 rounded-xl bg-gold-400 hover:bg-gold-300 text-obsidian-950 text-xs font-bold text-center transition"
+      >
+        Buka Google Sheets ↗
+      </a>
+    </div>
+
+    <!-- HERO & RINGKASAN KPI KOMPLEKS -->
+    <section class="rounded-2xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-800 shadow-soft dark:shadow-glow p-5 sm:p-6 space-y-5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-200/80 dark:border-obsidian-800">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-gold-400/15 text-gold-600 dark:text-gold-300 border border-gold-400/30">
+              Database_Profil_Gedung_KPDJP-v13_Lengkap_4Gedung
+            </span>
+            <span id="lastSyncTimestamp" class="text-[11px] text-slate-500 dark:text-slate-400">
+              Terakhir diperbarui: Memuat...
+            </span>
+          </div>
+          <h2 class="font-display text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+            Informasi Terpadu Kompleks Kantor Pusat Direktorat Jenderal Pajak
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+            Mencakup <strong>Gd. Mar’ie Muhammad</strong> (27 Lt + 3B), <strong>Gd. Cakti</strong> (6 Lt • Pusat BAS), <strong>Gd. Buddhi</strong> (6 Lt), dan <strong>Gd. Bhakti</strong> (16 Lt).
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button type="button" onclick="switchMainTab('tab-direktori')" class="px-3.5 py-2 rounded-xl bg-gold-400 hover:bg-gold-300 text-obsidian-950 text-xs font-bold transition">
+            Cari Lantai &amp; Ekstensi
+          </button>
+          <button type="button" onclick="switchMainTab('tab-security')" class="px-3.5 py-2 rounded-xl bg-emeraldacc-500/15 hover:bg-emeraldacc-500/25 text-emeraldacc-600 dark:text-emeraldacc-400 border border-emeraldacc-500/35 text-xs font-bold transition">
+            No. Security 4 Gedung
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 KPI Utama Kawasan -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-obsidian-850 border border-slate-200/80 dark:border-obsidian-700/70">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Luas Lahan</div>
+          <div id="kpiLuasLahan" class="font-display text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">33.228 m²</div>
+          <div class="text-[11px] text-emeraldacc-600 dark:text-emeraldacc-400 font-medium mt-0.5">RTH 4.308 m² • GFA 5.752 m²</div>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-obsidian-850 border border-slate-200/80 dark:border-obsidian-700/70">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Daya PLN</div>
+          <div id="kpiDayaPln" class="font-display text-lg sm:text-xl font-extrabold text-gold-600 dark:text-gold-300 mt-0.5">9.960 kVA</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Genset 53.550 kVA • PLTS 210 kWp</div>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-obsidian-850 border border-slate-200/80 dark:border-obsidian-700/70">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Lift &amp; Eskalator</div>
+          <div id="kpiLiftTotal" class="font-display text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">29 Lift + 4 Esk.</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">MM 15 • Bhakti 6 • Cakti 4 • Buddhi 4</div>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-obsidian-850 border border-slate-200/80 dark:border-obsidian-700/70">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total APAR</div>
+          <div id="kpiAparTotal" class="font-display text-lg sm:text-xl font-extrabold text-emeraldacc-600 dark:text-emeraldacc-400 mt-0.5">604 Tabung</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">168 Hydrant • 8 Tangga Darurat</div>
+        </div>
+
+        <div class="col-span-2 sm:col-span-1 p-3.5 rounded-xl bg-slate-50 dark:bg-obsidian-850 border border-slate-200/80 dark:border-obsidian-700/70">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Unit Kerja &amp; Ekstensi</div>
+          <div id="kpiDirectoryTotal" class="font-display text-lg sm:text-xl font-extrabold text-gold-600 dark:text-gold-300 mt-0.5">630+ Baris</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Terintegrasi 11 Sheet KPDJP</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODUL 1: PROFIL 4 GEDUNG & SPESIFIKASI (1_Info_Umum)                  -->
+    <!-- ===================================================================== -->
+    <section id="tab-info" class="tab-panel space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <!-- Kartu 1: Gd. Mar'ie Muhammad -->
+        <article class="rounded-2xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-800 shadow-soft p-5 flex flex-col justify-between gap-4 hover:border-gold-400/60 transition">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-gold-400/20 text-gold-600 dark:text-gold-300 border border-gold-400/40">
+                  Menara Utama • Low Zone 1–14 &amp; High Zone 15–27
+                </span>
+                <h3 class="font-display text-lg font-extrabold text-slate-900 dark:text-white mt-1.5">Gd. Mar’ie Muhammad (MM)</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-obsidian-850 text-slate-800 dark:text-gold-300 border border-slate-200 dark:border-obsidian-700 shrink-0">
+                27 Lt + 3B • 140,01 m
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Gedung tertinggi kawasan (GFA 2.190 m²) dengan pembagian <strong>Low Zone (Lt. 1–14)</strong> dan <strong>High Zone Express (Lt. 15–27)</strong>, Auditorium CBB (Lt. 2), Perpustakaan (Lt. 3), serta Aula Nagara Dana Rakca (Lt. 27).
+            </p>
+            <div class="grid grid-cols-2 gap-2 text-xs pt-2 border-t border-slate-200/70 dark:border-obsidian-800">
+              <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-obsidian-850">
+                <span class="text-slate-500 dark:text-slate-400 block">Parkir Kendaraan</span>
+                <strong class="text-slate-900 dark:text-white">694 Mobil • 2.110 Motor</strong>
+              </div>
+              <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-obsidian-850">
+                <span class="text-slate-500 dark:text-slate-400 block">HVAC &amp; Lift</span>
+                <strong class="text-gold-600 dark:text-gold-300">6 Chiller (2.640 TR) • 15 Lift</strong>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-slate-200/70 dark:border-obsidian-800 text-xs">
+            <span class="text-slate-500 dark:text-slate-400">Posko Security B1: Ext. 3318 / 50001</span>
+            <button type="button" onclick="openDirectoryForBuilding('MM')" class="font-bold text-gold-600 dark:text-gold-300 hover:underline">
+              Lihat Direktori Lantai MM →
+            </button>
+          </div>
+        </article>
+
+        <!-- Kartu 2: Gd. Cakti -->
+        <article class="rounded-2xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-800 shadow-soft p-5 flex flex-col justify-between gap-4 hover:border-gold-400/60 transition">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-emeraldacc-500/15 text-emeraldacc-600 dark:text-emeraldacc-400 border border-emeraldacc-500/30">
+                  Pusat BAS Terpadu • Dibangun 2018
+                </span>
+                <h3 class="font-display text-lg font-extrabold text-slate-900 dark:text-white mt-1.5">Gd. Cakti</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-obsidian-850 text-slate-800 dark:text-gold-300 border border-slate-200 dark:border-obsidian-700 shrink-0">
+                6 Lt • 28 m
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Pusat kendali terpadu kawasan (<strong>Ruang BAS / Control Room Lt. 1 Ext. 20101</strong>), ruang pimpinan Kemenkeu &amp; Pushaka (Lt. 2), Dirjen Pajak &amp; Sesditjen (Lt. 3), Staf Ahli (Lt. 4–5), serta Sarpras &amp; Protokol (Lt. 6).
+            </p>
+            <div class="grid grid-cols-2 gap-2 text-xs pt-2 border-t border-slate-200/70 dark:border-obsidian-800">
+              <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-obsidian-850">
+                <span class="text-slate-500 dark:text-slate-400 block">GFA &amp; Parkir</span>
+                <strong class="text-slate-900 dark:text-white">1.262 m² • 38 SRP Mobil</strong>
+              </div>
+              <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-obsidian-850">
+                <span class="text-slate-500 dark:text-slate-400 block">PLTS &amp; HVAC</span>
+                <strong class="text-gold-600 dark:text-gold-300">PLTS 100 kWp • 43 VRV</strong>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-slate-200/70 dark:border-obsidian-800 text-xs">
+            <span class="text-slate-500 dark:text-slate-400">4 Lift (2 Passenger, 1 Service, 1 VIP)</span>
+            <button type="button" onclick="openDirectoryForBuilding('Cakti')" class="font-bold text-gold-600 dark:text-gold-300 hover:underline">
+              Lihat Direktori Lantai Cakti →
+            </button>
+          </div>
+        </article>
+
+        <!-- Kartu 3: Gd. Buddhi -->
+        <article class="rounded-2xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-800 shadow-soft p-5 flex flex-col justify-between gap-4 hover:border-gold-400/60 transition">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-gold-400/15 text-gold-600 dark:text-gold-300 border border-gold-400/30">
+                  Poliklinik &amp; KLIP DJP • Dibangun 2021
+                </span>
+                <h3 class="font-display text-lg font-extrabold text-slate-900 dark:text-white mt-1.5">Gd. Buddhi</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-obsidian-850 text-slate-800 dark:text-gold-300 border border-slate-200 dark:border-obsidian-700 shrink-0">
+                6 Lt • 28 m
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Menempatkan <strong>Poliklinik Kesehatan (Lt. 1 Ext. 70112)</strong> &amp; Resepsionis (70111), Direktorat Penegakan Hukum (Lt. 2), Direktorat Pemeriksaan &amp; Penagihan (Lt. 3), serta Layanan Informasi &amp; Pengaduan / KLIP DJP (Lt. 4–6).
+            </p>
+            <div class="grid grid-cols-2 gap-2 text-xs pt-2 border-t border-slate-200/70 dark:border-obsidian-800">
+              <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-obsidian-850">
+                <span class="text-slate-500 dark:text-slate-400 block">GFA &amp; Parkir</span>
+                <strong class="text-slate-900 dark:text-white">1.262 m² • 5 SRP Mobil</strong>
+              </div>
+              <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-obsidian-850">
+                <span class="text-slate-500 dark:text-slate-400 block">PLTS &amp; HVAC</span>
+                <strong class="text-gold-600 dark:text-gold-300">PLTS 40 kWp • 50 VRV</strong>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-slate-200/70 dark:border-obsidian-800 text-xs">
+            <span class="text-slate-500 dark:text-slate-400">4 Lift (3 Passenger, 1 Service)</span>
+            <button type="button" onclick="openDirectoryForBuilding('Buddhi')" class="font-bold text-gold-600 dark:text-gold-300 hover:underline">
+              Lihat Direktori Lantai Buddhi →
+            </button>
+          </div>
+        </article>
+
+        <!-- Kartu 4: Gd. Bhakti -->
+        <article class="rounded-2xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-800 shadow-soft p-5 flex flex-col justify-between gap-4 hover:border-gold-400/60 transition">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-sky-500/15 text-sky-600 dark:text-sky-300 border border-sky-500/30">
+                  Data Center &amp; TIK • Dibangun 2016
+                </span>
+                <h3 class="font-display text-lg font-extrabold text-slate-900 dark:text-white mt-1.5">Gd. Bhakti</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-obsidian-850 text-slate-800 dark:text-gold-300 border border-slate-200 dark:border-obsidian-700 shrink-0">
+                16 Lt • 71,09 m
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Menempatkan Resepsionis, CCTV &amp; UPS (Lt. 1), <strong>Data Center DJP (Lt. 2 Ext. 3434)</strong>, Direktorat DIP (Lt. 3, 5, 10, 13–15), Direktorat TIK (Lt. 4, 6–9, 12), serta unit kerja KITSDA (Lt. 11).
+            </p>
+            <div class="grid grid-cols-2 gap-2 text-xs pt-2 border-t border-slate-200/70 dark:border-obsidian-800">
+              <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-obsidian-850">
+                <span class="text-slate-500 dark:text-slate-400 block">GFA &amp; Lift</span>
+                <strong class="text-slate-900 dark:text-white">1.038 m² • 6 Lift</strong>
+              </div>
+              <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-obsidian-850">
+                <span class="text-slate-500 dark:text-slate-400 block">PLTS &amp; HVAC</span>
+                <strong class="text-gold-600 dark:text-gold-300">PLTS 70 kWp • 79 VRV</strong>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-slate-200/70 dark:border-obsidian-800 text-xs">
+            <span class="text-slate-500 dark:text-slate-400">6 Lift (4 Passenger, 1 Service, 1 VIP)</span>
+            <button type="button" onclick="openDirectoryForBuilding('Bhakti')" class="font-bold text-gold-600 dark:text-gold-300 hover:underline">
+              Lihat Direktori Lantai Bhakti →
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Tabel Lengkap dari Sheet 1_Info_Umum -->
+      <div class="rounded-2xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-800 shadow-soft overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200 dark:border-obsidian-800 flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600 dark:text-gold-300">Sheet: 1_Info_Umum</span>
+            <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+              Tabel Spesifikasi Fisik &amp; Umum Kompleks Gedung KPDJP
+            </h3>
+          </div>
+          <span id="infoUmumCountBadge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-obsidian-850 text-slate-600 dark:text-slate-300">
+            0 baris
+          </span>
+        </div>
+        <div id="infoUmumTableWrapper" class="overflow-x-auto custom-scroll"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODUL 2: DIREKTORI LANTAI & UNIT KERJA (2_Direktori_Lantai & 7_Web)   -->
+    <!-- ===================================================================== -->
+    <section id="tab-direktori" class="tab-panel hidden space-y-5">
+      <div class="rounded-2xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-800 shadow-soft p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-200/80 dark:border-obsidian-800">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600 dark:text-gold-300">
+              Sheet: 2_Direktori_Lantai &amp; 7_Web_Sync_JSON
+            </span>
+            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+              Direktori Lantai, Unit Kerja &amp; Ekstensi Telepon
+            </h2>
+          </div>
+          <div id="dirSummaryBadge" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-obsidian-850 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-obsidian-700 shrink-0">
+            Memuat direktori...
+          </div>
+        </div>
+
+        <!-- Filter Gedung + Dropdown Pilihan Lantai Dinamis + Pencarian Cepat -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <div class="md:col-span-4">
+            <label for="dirBuildingSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              1. Pilih Gedung
+            </label>
+            <select
+              id="dirBuildingSelect"
+              onchange="onDirBuildingChange()"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-obsidian-850 border border-slate-300 dark:border-obsidian-700 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-gold-400"
+            >
+              <option value="all">Semua Gedung (MM, Cakti, Buddhi, Bhakti)</option>
+              <option value="MM">Gd. Mar’ie Muhammad (B2 – Lt. 27)</option>
+              <option value="Cakti">Gd. Cakti (Lt. 1 – Lt. 6)</option>
+              <option value="Buddhi">Gd. Buddhi (Lt. 1 – Lt. 6)</option>
+              <option value="Bhakti">Gd. Bhakti (Lt. 1 – Lt. 16)</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-4">
+            <label for="dirFloorSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              2. Pilih Lantai (Dropdown Dinamis)
+            </label>
+            <select
+              id="dirFloorSelect"
+              onchange="renderDirectoryView()"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-obsidian-850 border border-gold-400/70 text-xs sm:text-sm font-semibold text-slate-900 dark:text-gold-300 focus:outline-none focus:border-gold-400"
+            >
+              <option value="all">Semua Lantai</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-4">
+            <label for="dirSearchInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              3. Cari Unit Kerja / Jabatan / Ext / No. Telp
+            </label>
+            <div class="relative">
+              <input
+                type="text"
+                id="dirSearchInput"
+                oninput="renderDirectoryView()"
+                placeholder="Ketik unit, subdit, jabatan, atau nomor..."
+                class="w-full pl-3.5 pr-16 py-2.5 rounded-xl bg-slate-50 dark:bg-obsidian-850 border border-slate-300 dark:border-obsidian-700 text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-gold-400"
+              />
+              <button
+                type="button"
+                id="dirResetBtn"
+                onclick="resetDirectoryControls()"
+                class="hidden absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 rounded-md bg-slate-200 dark:bg-obsidian-700 text-[11px] font-bold text-slate-700 dark:text-slate-200"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Container Hasil Direktori Lantai -->
+      <div id="dirCardsList" class="space-y-4"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODUL 3: TRANSPORTASI VERTIKAL (3_Transportasi_Lift)                  -->
+    <!-- ===================================================================== -->
+    <section id="tab-lift" class="tab-panel hidden space-y-5">
+      <!-- Kartu Panduan Low Zone vs High Zone -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-2xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-800 shadow-soft p-5 space-y-2">
+          <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-emeraldacc-500/15 text-emeraldacc-600 dark:text-emeraldacc-400 border border-emeraldacc-500/30">
+            Zona Lift 7 – 10 • Gd. Mar’ie Muhammad
+          </span>
+          <h3 class="font-display text-lg font-extrabold text-slate-900 dark:text-white">
+            Passenger Lift — Low Zone (Lantai 1 – 14)
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Gunakan kelompok <strong>Lift 7–10 (4 Unit @ 1.600 kg / 24 orang)</strong> di sisi Low Zone Lobby untuk menuju <strong>Lantai 1 hingga Lantai 14</strong> (Perpustakaan, Kepegawaian, Setditjen, Keuangan, Organta, PKP, PP I &amp; II, Intelijen, Pengawasan, Gakum).
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-800 shadow-soft p-5 space-y-2">
+          <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-gold-400/20 text-gold-600 dark:text-gold-300 border border-gold-400/40">
+            Zona Lift 1 – 6 • Gd. Mar’ie Muhammad
+          </span>
+          <h3 class="font-display text-lg font-extrabold text-slate-900 dark:text-white">
+            Passenger Lift — High Zone Express (Lantai 15 – 27)
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Gunakan kelompok <strong>Lift 1–6 (6 Unit @ 1.600 kg / 24 orang)</strong> di sisi High Zone Lobby untuk menuju <strong>Lantai 15 hingga Lantai 27</strong> (P2, P2Humas, TPB, Keberatan &amp; Banding, KITSDA, Perpajakan Internasional, Aula Nagara Dana Rakca).
+          </p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-800 shadow-soft overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200 dark:border-obsidian-800 flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600 dark:text-gold-300">Sheet: 3_Transportasi_Lift</span>
+            <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+              Daftar Sistem Transportasi Vertikal (Lift &amp; Eskalator)
+            </h3>
+          </div>
+          <span id="liftCountBadge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-obsidian-850 text-slate-600 dark:text-slate-300">0 baris</span>
+        </div>
+        <div id="liftTableWrapper" class="overflow-x-auto custom-scroll"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODUL 4: INFRASTRUKTUR & UTILITAS MEP (4_Utilitas_MEP)                -->
+    <!-- ===================================================================== -->
+    <section id="tab-mep" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="rounded-2xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-800 p-4 space-y-1">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600 dark:text-gold-300">Kelistrikan &amp; Daya</span>
+          <div class="font-display text-lg font-extrabold text-slate-900 dark:text-white">PLN 9.960 kVA</div>
+          <p class="text-xs text-slate-600 dark:text-slate-300">9 Trafo Schneider • 4 Genset Caterpillar 53.550 kVA • PLTS Atap 210 kWp</p>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-800 p-4 space-y-1">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emeraldacc-600 dark:text-emeraldacc-400">Tata Udara / HVAC</span>
+          <div class="font-display text-lg font-extrabold text-slate-900 dark:text-white">2.640 TR + 208 VRV</div>
+          <p class="text-xs text-slate-600 dark:text-slate-300">6 Chiller McQuay (MM) + 36 VRV MM + 43 VRV Cakti + 50 VRV Buddhi + 79 VRV Bhakti</p>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-800 p-4 space-y-1">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-300">Air Bersih &amp; STP</span>
+          <div class="font-display text-lg font-extrabold text-slate-900 dark:text-white">GWT 1.447 m³</div>
+          <p class="text-xs text-slate-600 dark:text-slate-300">RWT Total 294 m³ • Air Daur Ulang 7 m³ • 9 Pompa Transfer/Booster + STP</p>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-800 p-4 space-y-1">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600 dark:text-gold-300">Pusat Otomasi Gedung</span>
+          <div class="font-display text-lg font-extrabold text-slate-900 dark:text-white">BAS Gd. Cakti Lt. 1</div>
+          <p class="text-xs text-slate-600 dark:text-slate-300">Kontrol terintegrasi 4 gedung (Ext. 20101) • Suhu ruangan dijaga 24–25°C</p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-800 shadow-soft overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200 dark:border-obsidian-800 flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600 dark:text-gold-300">Sheet: 4_Utilitas_MEP</span>
+            <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+              Infrastruktur Mekanikal, Elektrikal &amp; Utilitas (MEP)
+            </h3>
+          </div>
+          <span id="mepCountBadge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-obsidian-850 text-slate-600 dark:text-slate-300">0 baris</span>
+        </div>
+        <div id="mepTableWrapper" class="overflow-x-auto custom-scroll"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODUL 5: FASILITAS UMUM PENGUNJUNG (5_Fasilitas_Umum)                 -->
+    <!-- ===================================================================== -->
+    <section id="tab-fasilitas" class="tab-panel hidden space-y-5">
+      <div class="rounded-2xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-800 shadow-soft overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200 dark:border-obsidian-800 flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emeraldacc-600 dark:text-emeraldacc-400">Sheet: 5_Fasilitas_Umum</span>
+            <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+              Fasilitas Umum &amp; Area Khusus Pengunjung KPDJP
+            </h3>
+          </div>
+          <span id="fasilitasCountBadge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-obsidian-850 text-slate-600 dark:text-slate-300">0 baris</span>
+        </div>
+        <div id="fasilitasTableWrapper" class="overflow-x-auto custom-scroll"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODUL 6: KESELAMATAN & TANGGAP DARURAT (6_Keselamatan_Darurat)        -->
+    <!-- ===================================================================== -->
+    <section id="tab-darurat" class="tab-panel hidden space-y-5">
+      <!-- Kartu Kontak Darurat Cepat -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="rounded-2xl bg-white dark:bg-obsidian-900 border border-rose-500/40 p-4 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-rose-500">Posko Security Utama</div>
+            <div class="font-display text-lg font-extrabold text-slate-900 dark:text-white">Ext. 3318 / 50001</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Basement 1 Gd. MM (24 Jam)</div>
+          </div>
+          <button type="button" onclick="copyText('3318', 'Posko Security Utama')" class="px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-500 text-xs font-bold hover:bg-rose-500/25">Salin</button>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-obsidian-900 border border-gold-400/40 p-4 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-gold-600 dark:text-gold-300">Ruang BAS / Control Room</div>
+            <div class="font-display text-lg font-extrabold text-slate-900 dark:text-white">Ext. 20101</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Gd. Cakti Lantai 1 (24 Jam)</div>
+          </div>
+          <button type="button" onclick="copyText('20101', 'Ruang BAS Gd. Cakti Lt. 1')" class="px-3 py-1.5 rounded-lg bg-gold-400/15 text-gold-600 dark:text-gold-300 text-xs font-bold hover:bg-gold-400/25">Salin</button>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-obsidian-900 border border-emeraldacc-500/40 p-4 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emeraldacc-600 dark:text-emeraldacc-400">Poliklinik Kesehatan</div>
+            <div class="font-display text-lg font-extrabold text-slate-900 dark:text-white">Ext. 70112</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Gd. Buddhi Lantai 1</div>
+          </div>
+          <button type="button" onclick="copyText('70112', 'Poliklinik Kesehatan Buddhi Lt. 1')" class="px-3 py-1.5 rounded-lg bg-emeraldacc-500/15 text-emeraldacc-600 dark:text-emeraldacc-400 text-xs font-bold hover:bg-emeraldacc-500/25">Salin</button>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-obsidian-900 border border-sky-500/40 p-4 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-300">Data Center &amp; CCTV Bhakti</div>
+            <div class="font-display text-lg font-extrabold text-slate-900 dark:text-white">Ext. 3434 / 2125</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Gd. Bhakti Lt. 1–2</div>
+          </div>
+          <button type="button" onclick="copyText('3434', 'Data Center Gd. Bhakti')" class="px-3 py-1.5 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-300 text-xs font-bold hover:bg-sky-500/25">Salin</button>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-800 shadow-soft overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200 dark:border-obsidian-800 flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-rose-500">Sheet: 6_Keselamatan_Darurat</span>
+            <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+              Sistem Proteksi Kebakaran, Titik Kumpul &amp; Prosedur Tanggap Darurat
+            </h3>
+          </div>
+          <span id="daruratCountBadge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-obsidian-850 text-slate-600 dark:text-slate-300">0 baris</span>
+        </div>
+        <div id="daruratTableWrapper" class="overflow-x-auto custom-scroll"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODUL 7: DIREKTORI SECURITY & POS KEAMANAN 4 GEDUNG (Sheet 8 - 11)    -->
+    <!-- ===================================================================== -->
+    <section id="tab-security" class="tab-panel hidden space-y-5">
+      <div class="rounded-2xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-800 shadow-soft p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-200/80 dark:border-obsidian-800">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emeraldacc-600 dark:text-emeraldacc-400">
+              Sheet 8 – 11: Direktori Security &amp; Pos Keamanan Per Gedung
+            </span>
+            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+              Nomor Telepon / Ekstensi Security &amp; Pos Jaga Per Lantai
+            </h2>
+          </div>
+          <span id="securityCountBadge" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-obsidian-850 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-obsidian-700">
+            0 pos keamanan
+          </span>
+        </div>
+
+        <!-- Sub-Tab 4 Gedung Security + Search -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-sec-sheet="8_Telp_Security_MM" onclick="switchSecuritySubTab('8_Telp_Security_MM')" class="sec-sub-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-gold-400 text-obsidian-950 transition">
+              Gd. Mar’ie Muhammad (Sheet 8)
+            </button>
+            <button type="button" data-sec-sheet="9_Telp_Security_Cakti" onclick="switchSecuritySubTab('9_Telp_Security_Cakti')" class="sec-sub-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-obsidian-850 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-obsidian-700 transition">
+              Gd. Cakti (Sheet 9)
+            </button>
+            <button type="button" data-sec-sheet="10_Telp_Security_Buddhi" onclick="switchSecuritySubTab('10_Telp_Security_Buddhi')" class="sec-sub-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-obsidian-850 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-obsidian-700 transition">
+              Gd. Buddhi (Sheet 10)
+            </button>
+            <button type="button" data-sec-sheet="11_Telp_Security_Bhakti" onclick="switchSecuritySubTab('11_Telp_Security_Bhakti')" class="sec-sub-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-obsidian-850 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-obsidian-700 transition">
+              Gd. Bhakti (Sheet 11)
+            </button>
+          </div>
+
+          <div class="w-full lg:w-80">
             <input
-              type="search"
-              id="searchBox"
-              class="search-input"
-              placeholder="Cari bagian, lantai, spesifikasi, atau nomor telepon/ext..."
-              oninput="renderCurrentSheet()"
+              type="text"
+              id="securitySearchInput"
+              oninput="renderSecurityView()"
+              placeholder="Cari lantai, pos jaga, atau nomor ekstensi..."
+              class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-obsidian-850 border border-slate-300 dark:border-obsidian-700 text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-gold-400"
             />
           </div>
-          <select id="floorSelect" class="select-ctrl" onchange="renderCurrentSheet()">
-            <option value="">Semua Lantai</option>
-          </select>
         </div>
 
-        <div class="gedung-row" id="gedungFilterRow">
-          <button class="g-chip active" onclick="pickGedung('', this)">Semua Gedung</button>
-          <button class="g-chip" onclick="pickGedung(&quot;Gd. Mar'ie Muhammad&quot;, this)">Gd. Mar'ie Muhammad</button>
-          <button class="g-chip" onclick="pickGedung('Gd. Cakti', this)">Gd. Cakti</button>
-          <button class="g-chip" onclick="pickGedung('Gd. Buddhi', this)">Gd. Buddhi</button>
-          <button class="g-chip" onclick="pickGedung('Gd. Bhakti', this)">Gd. Bhakti</button>
-          <button class="g-chip sec-chip" id="secFilterBtn" onclick="toggleSecFilter(this)">🛡️ Khusus Security / Pos</button>
+        <div id="securityTableWrapper" class="overflow-x-auto custom-scroll rounded-xl border border-slate-200 dark:border-obsidian-800"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODUL 8: PENJELAJAH SEMUA SHEET RAW (1_Info_Umum s.d. 11_Telp_Security)-->
+    <!-- ===================================================================== -->
+    <section id="tab-raw" class="tab-panel hidden space-y-5">
+      <div class="rounded-2xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-800 shadow-soft p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-200/80 dark:border-obsidian-800">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600 dark:text-gold-300">
+              Verifikasi Langsung Isi Spreadsheet
+            </span>
+            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+              Penjelajah Seluruh 11 Sheet Google Sheets
+            </h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="rawSheetRowBadge" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-obsidian-850 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-obsidian-700">
+              0 baris
+            </span>
+            <button
+              type="button"
+              onclick="exportCurrentRawSheetCsv()"
+              class="px-3.5 py-2 rounded-xl bg-emeraldacc-500/15 hover:bg-emeraldacc-500/25 text-emeraldacc-600 dark:text-emeraldacc-400 border border-emeraldacc-500/35 text-xs font-bold transition"
+            >
+              Unduh CSV Sheet Ini
+            </button>
+          </div>
         </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <div class="md:col-span-5">
+            <label for="rawSheetSelector" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              Pilih Nama Sheet (1 s.d. 11)
+            </label>
+            <select
+              id="rawSheetSelector"
+              onchange="renderRawSheetView()"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-obsidian-850 border border-gold-400/70 text-xs sm:text-sm font-semibold text-slate-900 dark:text-gold-300 focus:outline-none focus:border-gold-400"
+            >
+              <option value="1_Info_Umum">1. 1_Info_Umum (Spesifikasi Fisik 4 Gedung)</option>
+              <option value="2_Direktori_Lantai">2. 2_Direktori_Lantai (Direktori Lantai &amp; Unit Kerja)</option>
+              <option value="3_Transportasi_Lift">3. 3_Transportasi_Lift (Sistem Lift &amp; Eskalator)</option>
+              <option value="4_Utilitas_MEP">4. 4_Utilitas_MEP (PLN, Genset, Chiller, VRV, Air)</option>
+              <option value="5_Fasilitas_Umum">5. 5_Fasilitas_Umum (Fasilitas Pengunjung)</option>
+              <option value="6_Keselamatan_Darurat">6. 6_Keselamatan_Darurat (Proteksi Kebakaran &amp; Evakuasi)</option>
+              <option value="7_Web_Sync_JSON">7. 7_Web_Sync_JSON (Tabel Flat Sinkronisasi Web)</option>
+              <option value="8_Telp_Security_MM">8. 8_Telp_Security_MM (Security Gd. Mar’ie Muhammad)</option>
+              <option value="9_Telp_Security_Cakti">9. 9_Telp_Security_Cakti (Security Gd. Cakti)</option>
+              <option value="10_Telp_Security_Buddhi">10. 10_Telp_Security_Buddhi (Security Gd. Buddhi)</option>
+              <option value="11_Telp_Security_Bhakti">11. 11_Telp_Security_Bhakti (Security Gd. Bhakti)</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-7">
+            <label for="rawSheetSearchInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              Filter / Cari Isi Baris pada Sheet Terpilih
+            </label>
+            <input
+              type="text"
+              id="rawSheetSearchInput"
+              oninput="renderRawSheetView()"
+              placeholder="Ketik kata kunci apa pun untuk menyaring baris di sheet ini..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-obsidian-850 border border-slate-300 dark:border-obsidian-700 text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-gold-400"
+            />
+          </div>
+        </div>
+
+        <div id="rawSheetTableWrapper" class="overflow-x-auto custom-scroll rounded-xl border border-slate-200 dark:border-obsidian-800 max-h-[620px]"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white dark:bg-obsidian-900 border-t border-slate-200 dark:border-obsidian-800 py-5 px-4 sm:px-6 lg:px-8 mt-10">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <div>
+        <strong class="text-slate-800 dark:text-slate-200">Kompleks Gedung Kantor Pusat Direktorat Jenderal Pajak (KPDJP)</strong>
+        <span class="block sm:inline sm:ml-2">Jl. Gatot Subroto Kav. 40–42, Jakarta Selatan</span>
+      </div>
+      <div>
+        ID Spreadsheet: <code class="text-gold-600 dark:text-gold-300 font-mono">1jEA6YPtAjC1ewU-3HBE-6r7Keob8P462QYSlfl0EgQk</code>
       </div>
     </div>
-  </section>
+  </footer>
 
-  <div class="sec-banner">
-    <div class="wrap">
-      <div class="banner-box">
-        <div>
-          <div class="banner-title" id="activeSheetTitle">Memuat sheet...</div>
-          <div class="banner-sub" id="activeSheetSub"></div>
-        </div>
-        <div class="banner-meta" id="activeMeta">-</div>
-      </div>
+  <!-- BOTTOM BAR MOBILE -->
+  <nav aria-label="Navigasi Cepat Mobile" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-obsidian-950/95 backdrop-blur border-t border-slate-200 dark:border-obsidian-800 safe-bottom">
+    <div class="grid grid-cols-4 text-[11px] font-semibold">
+      <button type="button" onclick="switchMainTab('tab-info')" class="py-2.5 text-slate-700 dark:text-slate-200 hover:text-gold-400">4 Gedung</button>
+      <button type="button" onclick="switchMainTab('tab-direktori')" class="py-2.5 text-gold-600 dark:text-gold-300 font-bold">Lantai &amp; Unit</button>
+      <button type="button" onclick="switchMainTab('tab-security')" class="py-2.5 text-slate-700 dark:text-slate-200 hover:text-gold-400">Security</button>
+      <button type="button" onclick="switchMainTab('tab-raw')" class="py-2.5 text-slate-700 dark:text-slate-200 hover:text-gold-400">11 Sheet</button>
     </div>
-  </div>
-
-  <main class="cards-grid" id="cardsGrid"></main>
-
-  <div class="toast" id="toast">Tersalin</div>
+  </nav>
 
   <script>
-    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbw1APsgQSa07w1-IkmQvrA6QStha1xciGEa9f6peXRhNBWwl5fZeyWU0qOB-anVB48a/exec";
-    const CACHE_KEY = "kpdjp_multisheet_cache_v1";
-
-    const DEFAULT_SHEETS_ORDER = [
-      { name: "7_Web_Sync_JSON", label: "Semua Direktori (JSON)" },
-      { name: "2_Direktori_Lantai", label: "Direktori Lantai" },
-      { name: "1_Info_Umum", label: "Info Umum" },
-      { name: "3_Transportasi_Lift", label: "Transportasi & Lift" },
-      { name: "4_Utilitas_MEP", label: "Utilitas & MEP" },
-      { name: "5_Fasilitas_Umum", label: "Fasilitas Umum" },
-      { name: "6_Keselamatan_Darurat", label: "Keselamatan & Darurat" },
-      { name: "8_Telp_Security_MM", label: "Security Gd. MM" },
-      { name: "9_Telp_Security_Cakti", label: "Security Gd. Cakti" },
-      { name: "10_Telp_Security_Buddhi", label: "Security Gd. Buddhi" },
-      { name: "11_Telp_Security_Bhakti", label: "Security Gd. Bhakti" }
+    // =========================================================================
+    // KONFIGURASI GOOGLE SHEETS (11 SHEET LENGKAP)
+    // =========================================================================
+    const SPREADSHEET_ID = '1jEA6YPtAjC1ewU-3HBE-6r7Keob8P462QYSlfl0EgQk';
+    const SHEET_NAMES = [
+      '1_Info_Umum',
+      '2_Direktori_Lantai',
+      '3_Transportasi_Lift',
+      '4_Utilitas_MEP',
+      '5_Fasilitas_Umum',
+      '6_Keselamatan_Darurat',
+      '7_Web_Sync_JSON',
+      '8_Telp_Security_MM',
+      '9_Telp_Security_Cakti',
+      '10_Telp_Security_Buddhi',
+      '11_Telp_Security_Bhakti'
     ];
 
-    let PORTAL = { sheetList: [], sheets: {}, updatedAt: "-" };
-    let activeSheet = "7_Web_Sync_JSON";
-    let activeGedung = "";
-    let onlySec = false;
+    // Penyimpanan state terpusat untuk semua 11 sheet
+    const sheetStore = {};
+    let currentSecuritySheet = '8_Telp_Security_MM';
+    let isLiveConnected = false;
 
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+    // =========================================================================
+    // BUILT-IN FALLBACK DATASET (LENGKAP UNTUK SEMUA 11 SHEET)
+    // =========================================================================
+    const FALLBACK_SHEETS = {
+      '1_Info_Umum': {
+        headers: ['Parameter / Spesifikasi', 'Gd. Mar’ie Muhammad (MM)', 'Gd. Cakti', 'Gd. Buddhi', 'Gd. Bhakti', 'Total / Keterangan Kawasan'],
+        rows: [
+          ['Jumlah Lantai', '27 Lantai + 3 Basement', '6 Lantai', '6 Lantai', '16 Lantai', '4 Gedung Utama Terintegrasi'],
+          ['Ketinggian Gedung', '140,01 meter', '28,00 meter', '28,00 meter', '71,09 meter', 'Menara Utama: Gd. MM'],
+          ['Tahun Beroperasi / Renovasi', '2008 / Terawat', '2018', '2021', '2016', 'Kawasan KPDJP Gatot Subroto'],
+          ['Luas Lahan (Site Area)', 'Bagian Kawasan', 'Bagian Kawasan', 'Bagian Kawasan', 'Bagian Kawasan', '33.228 m² (RTH 4.308 m²)'],
+          ['Luas Lantai Dasar / GFA', '2.190 m²', '1.262 m²', '1.262 m²', '1.038 m²', 'Total GFA 5.752 m²'],
+          ['Kapasitas Parkir Mobil', '694 SRP', '38 SRP', '5 SRP', 'Terintegrasi MM', 'Total 737 SRP Mobil'],
+          ['Kapasitas Parkir Motor', '2.110 SRP', 'Terintegrasi MM', 'Terintegrasi MM', 'Terintegrasi MM', 'Total 2.110 SRP Motor'],
+          ['Sistem Tata Udara (HVAC)', '4 Water-Cooled + 2 Air-Cooled Chiller McQuay (2.640 TR) + 36 VRV', '43 Unit AC VRV', '50 Unit AC VRV', '79 Unit AC VRV', 'Dikendalikan BAS Cakti Lt. 1'],
+          ['Suplai Listrik & PLTS', '9 Trafo Schneider (PLN 9.960 kVA) & 4 Genset Cat (53.550 kVA)', 'Trafo 1.250 kVA + PLTS 100 kWp', 'PLTS Atap 40 kWp', 'PLTS Atap 70 kWp + UPS DC', 'Total PLTS Atap 210 kWp'],
+          ['Kapasitas Tangki Air', 'GWT 1.447 m³ • RWT 210 m³ (2×105 m³) • Daur Ulang 7 m³', 'Terhubung RWT Kawasan', 'Terhubung RWT Kawasan', 'Terhubung RWT Kawasan', 'Total RWT Kawasan 294 m³'],
+          ['Jam Operasional Standar', '07.30 – 17.00 WIB', '07.30 – 17.00 WIB', '07.30 – 17.00 WIB', '07.30 – 17.00 WIB', 'Senin – Jumat (Keamanan 24 Jam)']
+        ]
+      },
+      '2_Direktori_Lantai': {
+        headers: ['Gedung', 'Lantai', 'Zona / Kategori', 'Unit Kerja / Bagian / Layanan', 'No. Telp Ekstern', 'No. Ext / Intern', 'Faksimile', 'Keterangan'],
+        rows: [
+          ['Gd. Mar’ie Muhammad', 'Basement 2', 'Parkir & Utilitas', 'Parkir Motor & Gudang Spare Part KDO', '-', '50105 / 50009', '-', 'Akses Basement 2'],
+          ['Gd. Mar’ie Muhammad', 'Basement 1', 'Utilitas & Keamanan', 'BAS / Engineering MM & Posko Security Utama', '-', '50001 / 3318', '-', 'Siaga 24 Jam'],
+          ['Gd. Mar’ie Muhammad', 'Basement 1', 'Ritel & Logistik', 'Gudang BMN, Indomaret & CBB Mart', '-', '50002 / 2274 / 50107', '-', 'Fasilitas Pegawai & Tamu'],
+          ['Gd. Mar’ie Muhammad', 'Semi Basement', 'Pengelola & Kantin', 'Building Management / Tenant Relation & Tiki', '-', '50016 / 50000 / 50043', '-', 'Area Kantin & Pengelola'],
+          ['Gd. Mar’ie Muhammad', 'Lantai 1', 'Lobby Utama', 'Resepsionis Lobby Galeri 1 & 2, Media Centre, PRISMA', '-', '50024 / 50025 / 50032 / 20103', '-', 'Registrasi Pengunjung'],
+          ['Gd. Mar’ie Muhammad', 'Lantai 2', 'Auditorium', 'Auditorium CBB (Banquet & Audio Visual)', '-', '50222 / 50200', '-', 'Aula Pertemuan'],
+          ['Gd. Mar’ie Muhammad', 'Lantai 3', 'Literasi', 'Perpustakaan DJP & Ruang Theater', '-', '50302', '-', 'Layanan Pustaka'],
+          ['Gd. Mar’ie Muhammad', 'Lantai 4', 'Low Zone', 'Tenaga Pengkaji & Bagian Kepegawaian', '-', '50418 / 50427', '-', 'Lift Low Zone 7–10'],
+          ['Gd. Mar’ie Muhammad', 'Lantai 5', 'Low Zone', 'Direktur Jenderal Pajak & Sekretariat DJP', '-', '50550 / 50506', '-', 'Lift Low Zone 7–10'],
+          ['Gd. Mar’ie Muhammad', 'Lantai 6', 'Low Zone', 'Bagian Keuangan & Bagian Organta', '-', '50621 / 50611', '-', 'Lift Low Zone 7–10'],
+          ['Gd. Mar’ie Muhammad', 'Lantai 7', 'Low Zone', 'Bagian Mupang & Bagian Perlengkapan (BMN)', '-', '50744 / 50737', '-', 'Lift Low Zone 7–10'],
+          ['Gd. Mar’ie Muhammad', 'Lantai 8', 'Low Zone', 'Direktorat Potensi, Kepatuhan, dan Penerimaan (PKP)', '-', '50832', '-', 'Lift Low Zone 7–10'],
+          ['Gd. Mar’ie Muhammad', 'Lantai 9', 'Low Zone', 'Direktorat Peraturan Perpajakan I', '-', '50948', '-', 'Lift Low Zone 7–10'],
+          ['Gd. Mar’ie Muhammad', 'Lantai 10', 'Low Zone', 'Direktorat Intelijen Perpajakan', '-', '51046', '-', 'Lift Low Zone 7–10'],
+          ['Gd. Mar’ie Muhammad', 'Lantai 11', 'Low Zone', 'Direktorat Peraturan Perpajakan II', '-', '51133', '-', 'Lift Low Zone 7–10'],
+          ['Gd. Mar’ie Muhammad', 'Lantai 12', 'Low Zone', 'Direktorat Pengawasan Perpajakan', '-', '51261', '-', 'Lift Low Zone 7–10'],
+          ['Gd. Mar’ie Muhammad', 'Lantai 13', 'Low Zone', 'Direktorat Penegakan Hukum (Gakum)', '-', '51355', '-', 'Lift Low Zone 7–10'],
+          ['Gd. Mar’ie Muhammad', 'Lantai 14', 'Low Zone', 'Direktorat Penegakan Hukum & Intelijen Perpajakan', '-', '51424', '-', 'Lift Low Zone 7–10'],
+          ['Gd. Mar’ie Muhammad', 'Lantai 15', 'High Zone', 'Direktorat Pemeriksaan dan Penagihan (P2)', '-', '51508', '-', 'Lift High Zone 1–6'],
+          ['Gd. Mar’ie Muhammad', 'Lantai 16', 'High Zone', 'Direktorat Penyuluhan, Pelayanan, dan Hubungan Masyarakat (P2Humas)', '-', '51658', '-', 'Lift High Zone 1–6'],
+          ['Gd. Mar’ie Muhammad', 'Lantai 17', 'High Zone', 'Direktorat Transformasi Proses Bisnis (TPB)', '-', '51756', '-', 'Lift High Zone 1–6'],
+          ['Gd. Mar’ie Muhammad', 'Lantai 18', 'High Zone', 'Direktorat Keberatan dan Banding', '-', '51845', '-', 'Lift High Zone 1–6'],
+          ['Gd. Mar’ie Muhammad', 'Lantai 19', 'High Zone', 'Direktorat Keberatan dan Banding', '-', '51845', '-', 'Lift High Zone 1–6'],
+          ['Gd. Mar’ie Muhammad', 'Lantai 20', 'High Zone', 'Direktorat KITSDA', '-', '52003', '-', 'Lift High Zone 1–6'],
+          ['Gd. Mar’ie Muhammad', 'Lantai 21', 'High Zone', 'Sekretariat Lantai 21', '-', '52155', '-', 'Lift High Zone 1–6'],
+          ['Gd. Mar’ie Muhammad', 'Lantai 22', 'High Zone', 'Sekretariat Lantai 22', '-', '52228', '-', 'Lift High Zone 1–6'],
+          ['Gd. Mar’ie Muhammad', 'Lantai 23', 'High Zone', 'Sekretariat Lantai 23', '-', '52340', '-', 'Lift High Zone 1–6'],
+          ['Gd. Mar’ie Muhammad', 'Lantai 24', 'High Zone', 'Pelaksana Direktorat Keberatan dan Banding', '-', '52404', '-', 'Lift High Zone 1–6'],
+          ['Gd. Mar’ie Muhammad', 'Lantai 25', 'High Zone', 'Direktorat KITSDA (Lantai 25)', '-', '52003', '-', 'Lift High Zone 1–6'],
+          ['Gd. Mar’ie Muhammad', 'Lantai 26', 'High Zone', 'Direktorat Perpajakan Internasional', '-', '52645', '-', 'Lift High Zone 1–6'],
+          ['Gd. Mar’ie Muhammad', 'Lantai 27', 'High Zone', 'Aula Nagara Dana Rakca & Dharma Wanita Persatuan (DWP)', '-', '52746 / 52726', '-', 'Lift High Zone 1–6'],
+          ['Gd. Cakti', 'Lantai 1', 'Pusat Kontrol BAS', 'Ruang BAS / Control Room Terpadu & Resepsionis Cakti', '-', '20101 / 20100', '-', 'Kendali 4 Gedung'],
+          ['Gd. Cakti', 'Lantai 2', 'Pimpinan Kemenkeu', 'Ruang Menteri Keuangan, Wamenkeu, Sekjen & Pushaka', '-', '20201 / 20202 / 20203 / 20205', '-', 'Akses Terbatas'],
+          ['Gd. Cakti', 'Lantai 3', 'Pimpinan DJP', 'Ruang Direktur Jenderal Pajak & Sekretaris Ditjen Pajak', '-', '20301 / 20304', '-', 'Akses Terbatas'],
+          ['Gd. Cakti', 'Lantai 4', 'Staf Ahli', 'Ruang Staf Ahli Menteri Keuangan (Sahli 8)', '-', '-', '-', 'Lantai 4 Cakti'],
+          ['Gd. Cakti', 'Lantai 5', 'Staf Ahli', 'Ruang Staf Ahli Menteri Keuangan (Sahli 10)', '-', '-', '-', 'Lantai 5 Cakti'],
+          ['Gd. Cakti', 'Lantai 6', 'Bagian Umum', 'Urdal, Sarana & Prasarana (Sarpras), dan Protokol', '-', '20611 / 20633', '-', 'Lantai 6 Cakti'],
+          ['Gd. Buddhi', 'Lantai 1', 'Kesehatan & Lobby', 'Poliklinik Kesehatan KPDJP & Resepsionis Buddhi', '-', '70112 / 70111', '-', 'Layanan Medis'],
+          ['Gd. Buddhi', 'Lantai 2', 'Penegakan Hukum', 'Direktorat Penegakan Hukum (Kelompok 1–7)', '-', '70218', '-', 'Lantai 2 Buddhi'],
+          ['Gd. Buddhi', 'Lantai 3', 'Pemeriksaan & Penagihan', 'Direktorat Pemeriksaan dan Penagihan', '-', '70310', '-', 'Lantai 3 Buddhi'],
+          ['Gd. Buddhi', 'Lantai 4', 'Layanan Informasi', 'Kantor Layanan Informasi dan Pengaduan (KLIP DJP)', '-', '70410', '-', 'Lantai 4 Buddhi'],
+          ['Gd. Buddhi', 'Lantai 5', 'Layanan Informasi', 'Kantor Layanan Informasi dan Pengaduan (KLIP DJP)', '-', '70410', '-', 'Lantai 5 Buddhi'],
+          ['Gd. Buddhi', 'Lantai 6', 'Layanan Informasi', 'Kantor Layanan Informasi dan Pengaduan (KLIP DJP)', '-', '70410', '-', 'Lantai 6 Buddhi'],
+          ['Gd. Bhakti', 'Lantai 1', 'Lobby & Utilitas IT', 'Resepsionis Bhakti, Ruang CCTV & Ruang UPS', '-', '3400 / 2125 / 3347', '-', 'Lantai 1 Bhakti'],
+          ['Gd. Bhakti', 'Lantai 2', 'Data Center', 'Data Center DJP (Akses Khusus Terbatas)', '52903835', '3434', '-', 'Keamanan Ketat'],
+          ['Gd. Bhakti', 'Lantai 3', 'Direktorat DIP', 'Direktorat Data dan Informasi Perpajakan (Ruang Monitor)', '-', '3406', '-', 'Lantai 3 Bhakti'],
+          ['Gd. Bhakti', 'Lantai 4', 'Direktorat TIK', 'Direktorat Teknologi Informasi dan Komunikasi (TIK)', '-', '3464', '-', 'Lantai 4 Bhakti'],
+          ['Gd. Bhakti', 'Lantai 5', 'Direktorat DIP', 'Direktur Data dan Informasi Perpajakan (DIP)', '-', '3538', '-', 'Lantai 5 Bhakti'],
+          ['Gd. Bhakti', 'Lantai 6–9', 'Direktorat TIK', 'Unit Kerja & Direktur Teknologi Informasi dan Komunikasi', '-', '3464', '-', 'Lantai 6–9 Bhakti'],
+          ['Gd. Bhakti', 'Lantai 10', 'Direktorat DIP', 'Unit Kerja Direktorat Data dan Informasi Perpajakan', '-', '3538', '-', 'Lantai 10 Bhakti'],
+          ['Gd. Bhakti', 'Lantai 11', 'Unit KITSDA', 'Sekretariat KITSDA Lantai 11', '-', '3534', '-', 'Lantai 11 Bhakti'],
+          ['Gd. Bhakti', 'Lantai 12', 'Direktorat TIK', 'Unit Kerja Direktorat TIK Lantai 12', '-', '3464', '-', 'Lantai 12 Bhakti'],
+          ['Gd. Bhakti', 'Lantai 13–15', 'Direktorat DIP', 'Unit Kerja Direktorat DIP Lantai 13–15', '-', '3538', '-', 'Lantai 13–15 Bhakti']
+        ]
+      },
+      '3_Transportasi_Lift': {
+        headers: ['Gedung', 'Jenis & Nomor Lift', 'Jumlah Unit', 'Lantai Dilayani', 'Kapasitas Angkut', 'Keterangan Operasional'],
+        rows: [
+          ['Gd. Mar’ie Muhammad', 'Passenger Lift High Zone (Lift 1–6)', '6 Unit', 'Lt. Dasar – Lt. 15 s.d. Lt. 27', '1.600 kg / 24 Orang', 'Express melewati Lt. 2–14'],
+          ['Gd. Mar’ie Muhammad', 'Passenger Lift Low Zone (Lift 7–10)', '4 Unit', 'Lt. Dasar – Lt. 1 s.d. Lt. 14', '1.600 kg / 24 Orang', 'Melayani zona bawah'],
+          ['Gd. Mar’ie Muhammad', 'Lift VIP / Pimpinan', '1 Unit', 'Lt. Dasar – Lt. 27', '1.600 kg / 24 Orang', 'Akses kartu khusus'],
+          ['Gd. Mar’ie Muhammad', 'Service / Fire & Basement Lift', '4 Unit', 'Basement 3 – Lt. 27', '1.350 – 1.600 kg', 'Logistik, transit basement & pemadam'],
+          ['Gd. Mar’ie Muhammad', 'Eskalator Area Publik', '4 Unit', 'Semi Basement – Lt. 1 – Lt. 2', 'Standar Komersial', 'Akses Kantin & Auditorium CBB'],
+          ['Gd. Cakti', 'Passenger Lift', '2 Unit', 'Lantai 1 – Lantai 6', '1.000 – 1.350 kg', 'Layanan tamu & pegawai'],
+          ['Gd. Cakti', 'Service & VIP Lift', '2 Unit', 'Lantai 1 – Lantai 6', '1.350 kg', '1 Service + 1 VIP Pimpinan'],
+          ['Gd. Buddhi', 'Passenger Lift', '3 Unit', 'Lantai 1 – Lantai 6', '1.000 – 1.350 kg', 'Akses Poliklinik & KLIP DJP'],
+          ['Gd. Buddhi', 'Service Lift', '1 Unit', 'Lantai 1 – Lantai 6', '1.350 kg', 'Logistik & teknis'],
+          ['Gd. Bhakti', 'Passenger Lift', '4 Unit', 'Lantai 1 – Lantai 16', '1.350 kg', 'Unit kerja DIP & TIK'],
+          ['Gd. Bhakti', 'Service & VIP / Khusus Lift', '2 Unit', 'Lantai 1 – Lantai 16', '1.350 kg', '1 Service + 1 VIP/Khusus']
+        ]
+      },
+      '4_Utilitas_MEP': {
+        headers: ['Sistem Utilitas', 'Lokasi Gedung', 'Peralatan & Merk', 'Kapasitas / Spesifikasi', 'Jumlah', 'Pusat Kendali / Keterangan'],
+        rows: [
+          ['Building Automation System', 'Gd. Cakti Lt. 1', 'BAS / BMS Terpadu', 'Monitoring HVAC, Listrik, Air & Fire 4 Gedung', '1 Sistem', 'Ext. 20101 (Siaga 24 Jam)'],
+          ['Daya Listrik Utama PLN', 'Gardu Induk & MM', 'Transformator Schneider', 'Suplai PLN 9.960 kVA (termasuk Trafo 1.250 kVA Cakti)', '9 Trafo', 'Tegangan Menengah 20 kV'],
+          ['Genset Cadangan', 'Ruang Genset MM', 'Diesel Generator Caterpillar', 'Total 53.550 kVA + Tangki Harian 1.000 L & Bulanan 10.000 L', '4 Unit', 'Auto-transfer < 10 detik'],
+          ['PLTS Atap (Energi Surya)', 'Cakti, Bhakti, Buddhi', 'Solar PV Rooftop', 'Cakti 100 kWp + Bhakti 70 kWp + Buddhi 40 kWp', '210 kWp', 'Konservasi energi kawasan'],
+          ['Tata Udara (Chiller)', 'Gd. Mar’ie Muhammad', 'Water-Cooled & Air-Cooled Chiller McQuay', '4 Water-Cooled (@675 TR) + 2 Air-Cooled = 2.640 TR', '6 Unit', 'Dilengkapi 4 Cooling Tower'],
+          ['Tata Udara (AC VRV)', 'Keempat Gedung', 'Sistem AC VRV', 'MM 36 + Cakti 43 + Buddhi 50 + Bhakti 79 Unit', '208 Unit', 'Set point suhu 24–25°C'],
+          ['Penampungan Air Bersih', 'Basement & Roof Gedung', 'GWT, RWT & Air Daur Ulang', 'GWT 1.447 m³ • RWT 294 m³ (MM 2×105 m³) • Daur Ulang 7 m³', 'Terpadu', '9 Pompa Transfer & Booster + STP']
+        ]
+      },
+      '5_Fasilitas_Umum': {
+        headers: ['Nama Fasilitas', 'Lokasi Gedung / Lantai', 'Jam Operasional / Akses', 'Keterangan Pelayanan'],
+        rows: [
+          ['Masjid Kawasan & Musholla', 'Area Masjid Kawasan & Tiap Gedung', '04.30 – 21.00 WIB', 'Tersedia area wudhu & perlengkapan ibadah'],
+          ['Poliklinik Kesehatan KPDJP', 'Gd. Buddhi Lantai 1', '08.00 – 16.00 WIB (Ext. 70112)', 'Layanan dokter umum, gigi & P3K darurat'],
+          ['Auditorium CBB & Aula NDR', 'Gd. MM Lt. 2 & Lt. 27', 'Sesuai Jadwal Acara (Ext. 50222)', 'Kapasitas besar untuk rapat & seremonial'],
+          ['Perpustakaan & Ruang Theater', 'Gd. MM Lantai 3', '08.00 – 16.30 WIB (Ext. 50302)', 'Koleksi literatur perpajakan & ruang diskusi'],
+          ['Kantin, Indomaret, CBB Mart & Tiki', 'Gd. MM Basement 1 & Semi Basement', '07.00 – 17.30 WIB', 'Area makan pegawai/tamu, ritel & ekspedisi'],
+          ['Media Centre & PRISMA', 'Gd. MM Lantai 1', '08.00 – 16.30 WIB (Ext. 50032)', 'Pusat informasi media & layanan publik'],
+          ['Ruang Terbuka Hijau & Smoking Area', 'Area Luar / Taman Kawasan (4.308 m²)', '24 Jam (Area Terbuka)', 'Dalam gedung bebas asap rokok']
+        ]
+      },
+      '6_Keselamatan_Darurat': {
+        headers: ['Komponen / Prosedur', 'Gd. Mar’ie Muhammad', 'Gd. Cakti', 'Gd. Buddhi', 'Gd. Bhakti', 'Standar & Kontak Darurat'],
+        rows: [
+          ['APAR (Alat Pemadam Api Ringan)', 'Tersebar seluruh lantai & B1–B3', 'Tersebar Lt. 1–6', 'Tersebar Lt. 1–6', 'Tersebar Lt. 1–16', 'Total Kawasan: 604 Tabung APAR'],
+          ['Hydrant Box (IHB / OHB) & Siamese', 'Terpasang tiap koridor & pilar luar', 'Terpasang tiap lantai', 'Terpasang tiap lantai', 'Terpasang tiap lantai', '132+ IHB, 24 OHB & Pompa Kebakaran Utama'],
+          ['Tangga Darurat (Fire Stairs)', '2 Jalur Tangga Darurat', '2 Jalur Tangga Darurat', '2 Jalur Tangga Darurat', '2 Jalur Tangga Darurat', 'Dilengkapi Pressurized Fan & Fire Door'],
+          ['Detektor Asap, Sprinkler & MCFA', 'Aktif seluruh zona', 'Aktif seluruh zona', 'Aktif seluruh zona', 'Aktif seluruh zona', 'Terpantau 24 jam di BAS Cakti Lt. 1'],
+          ['Titik Kumpul (Assembly Point)', 'Halaman Depan / Plaza Utama MM', 'Area Terbuka Sisi Cakti', 'Area Terbuka Sisi Buddhi', 'Area Terbuka Sisi Bhakti', 'Ikuti rambu hijau & arahan Floor Warden'],
+          ['Kontak Darurat Internal 24 Jam', 'Posko Security B1: Ext. 3318 / 50001', 'Ruang BAS Lt. 1: Ext. 20101', 'Poliklinik Lt. 1: Ext. 70112', 'Data Center / CCTV: 3434 / 2125', 'Dilarang menggunakan lift saat darurat']
+        ]
+      },
+      '7_Web_Sync_JSON': {
+        headers: ['Gedung', 'Lantai', 'Kategori', 'Unit_Kerja', 'Ekstern', 'Intern_Ext', 'Faksimile', 'Zona_Lift', 'Keterangan'],
+        rows: [
+          ['Gd. Mar’ie Muhammad', 'Basement 1', 'Keamanan & BAS', 'Posko Security Utama & Engineering BAS', '-', '3318 / 50001', '-', 'Lift Basement', 'Siaga 24 Jam'],
+          ['Gd. Mar’ie Muhammad', 'Lantai 1', 'Resepsionis', 'Resepsionis Lobby Galeri 1 & 2', '-', '50024 / 50025', '-', 'Lobby Utama', 'Penerimaan Tamu'],
+          ['Gd. Mar’ie Muhammad', 'Lantai 5', 'Pimpinan', 'Direktur Jenderal Pajak & Sekretariat DJP', '-', '50550 / 50506', '-', 'Low Zone (Lift 7–10)', 'Lantai 5 MM'],
+          ['Gd. Mar’ie Muhammad', 'Lantai 16', 'Direktorat', 'Direktorat P2Humas', '-', '51658', '-', 'High Zone (Lift 1–6)', 'Lantai 16 MM'],
+          ['Gd. Cakti', 'Lantai 1', 'Pusat Kontrol', 'Ruang BAS / Control Room Terpadu', '-', '20101', '-', 'Lift Cakti', 'Pusat Kendali 4 Gedung'],
+          ['Gd. Buddhi', 'Lantai 1', 'Kesehatan', 'Poliklinik Kesehatan KPDJP', '-', '70112', '-', 'Lift Buddhi', 'Layanan Medis'],
+          ['Gd. Bhakti', 'Lantai 2', 'Data Center', 'Data Center DJP', '52903835', '3434', '-', 'Lift Bhakti', 'Akses Terbatas']
+        ]
+      },
+      '8_Telp_Security_MM': {
+        headers: ['No', 'Gedung', 'Lantai / Pos', 'Lokasi Pos Jaga', 'No. Ekstensi / Telp', 'Jam Jaga', 'Keterangan'],
+        rows: [
+          ['1', 'Gd. Mar’ie Muhammad', 'Basement 1', 'Posko Security Utama Kawasan', '3318 / 50001', '24 Jam', 'Pusat koordinasi keamanan'],
+          ['2', 'Gd. Mar’ie Muhammad', 'Basement 2', 'Pos Parkir Motor Basement 2', '50105', '24 Jam', 'Pengawasan parkir motor'],
+          ['3', 'Gd. Mar’ie Muhammad', 'Lantai 1', 'Security Lobby Timur & Barat', '50027 / 50028', '24 Jam', 'Pemeriksaan X-Ray & tamu'],
+          ['4', 'Gd. Mar’ie Muhammad', 'Lantai 1', 'Resepsionis Lobby Galeri 1 & 2', '50024 / 50025', '07.00 – 18.00', 'Registrasi kartu akses'],
+          ['5', 'Gd. Mar’ie Muhammad', 'Lantai 27', 'Satpam Serbaguna & Aula NDR Lt. 27', '52746 / 52726', 'Sesuai Operasional', 'Pengamanan lantai puncak'],
+          ['6', 'Kawasan Luar', 'POS 3 & POS 4', 'Gerbang & Pos Keamanan Luar (POS 3 & 4)', '3318', '24 Jam', 'Kontrol akses keluar-masuk kendaraan']
+        ]
+      },
+      '9_Telp_Security_Cakti': {
+        headers: ['No', 'Gedung', 'Lantai / Pos', 'Lokasi Pos Jaga', 'No. Ekstensi / Telp', 'Jam Jaga', 'Keterangan'],
+        rows: [
+          ['1', 'Gd. Cakti', 'Lantai 1', 'Security Lobby Gedung Cakti', '20199', '24 Jam', 'Pengamanan pintu utama Cakti'],
+          ['2', 'Gd. Cakti', 'Lantai 1', 'Resepsionis Gedung Cakti', '20100', '07.00 – 18.00', 'Penerimaan tamu Cakti'],
+          ['3', 'Gd. Cakti', 'Lantai 1', 'Ruang BAS / Control Room Terpadu', '20101', '24 Jam', 'Monitoring CCTV & utilitas 4 gedung']
+        ]
+      },
+      '10_Telp_Security_Buddhi': {
+        headers: ['No', 'Gedung', 'Lantai / Pos', 'Lokasi Pos Jaga', 'No. Ekstensi / Telp', 'Jam Jaga', 'Keterangan'],
+        rows: [
+          ['1', 'Gd. Buddhi', 'Lantai 1', 'Resepsionis & Pos Security Lobby Buddhi', '70111', '24 Jam', 'Penerimaan tamu & pengamanan lobby'],
+          ['2', 'Gd. Buddhi', 'Lantai 1', 'Akses Poliklinik Kesehatan', '70112', '08.00 – 16.00', 'Koordinasi layanan kesehatan']
+        ]
+      },
+      '11_Telp_Security_Bhakti': {
+        headers: ['No', 'Gedung', 'Lantai / Pos', 'Lokasi Pos Jaga', 'No. Ekstensi / Telp', 'Jam Jaga', 'Keterangan'],
+        rows: [
+          ['1', 'Gd. Bhakti', 'Lantai 1', 'Resepsionis & Pos Lobby Gedung Bhakti', '3400', '24 Jam', 'Kontrol akses tamu Gedung Bhakti'],
+          ['2', 'Gd. Bhakti', 'Lantai 1', 'Ruang Monitoring CCTV Gedung Bhakti', '2125', '24 Jam', 'Pengawasan kamera keamanan Bhakti'],
+          ['3', 'Gd. Bhakti', 'Lantai 2', 'Pos Keamanan Data Center DJP', '3434 / 52903835', '24 Jam', 'Akses terbatas khusus otorisasi IT']
+        ]
+      }
+    };
+
+    // =========================================================================
+    // PARSER GOOGLE VISUALIZATION JSON & CSV CERDAS
+    // =========================================================================
+    function parseGvizJson(rawText) {
+      const start = rawText.indexOf('{');
+      const end = rawText.lastIndexOf('}');
+      if (start === -1 || end === -1) return null;
+      const json = JSON.parse(rawText.slice(start, end + 1));
+      if (!json || !json.table || !Array.isArray(json.table.rows)) return null;
+
+      const rawCols = (json.table.cols || []).map(c => (c.label || '').trim());
+      const matrix = json.table.rows.map(r =>
+        (r.c || []).map(cell => {
+          if (!cell || cell.v === null || cell.v === undefined) return '';
+          return String(cell.f !== undefined && cell.f !== null ? cell.f : cell.v).trim();
+        })
+      );
+
+      // Hapus kolom yang benar-benar kosong di seluruh baris
+      const maxCols = Math.max(rawCols.length, ...matrix.map(r => r.length), 0);
+      const nonEmptyColIndices = [];
+      for (let c = 0; c < maxCols; c++) {
+        const hasColLabel = Boolean(rawCols[c]);
+        const hasCellData = matrix.some(r => r[c] && r[c].trim() !== '');
+        if (hasColLabel || hasCellData) nonEmptyColIndices.push(c);
+      }
+
+      const cleanCols = nonEmptyColIndices.map(c => rawCols[c] || '');
+      const cleanMatrix = matrix
+        .map(r => nonEmptyColIndices.map(c => (r[c] || '').trim()))
+        .filter(r => r.some(cell => cell !== ''));
+
+      if (cleanMatrix.length === 0) return null;
+
+      // Deteksi otomatis baris header tabel (melewati baris judul merge di atas)
+      const hasValidColLabels = cleanCols.filter(Boolean).length >= 2;
+      if (hasValidColLabels) {
+        return {
+          headers: cleanCols.map((lbl, idx) => lbl || `Kolom ${idx + 1}`),
+          rows: cleanMatrix
+        };
+      }
+
+      let headerRowIndex = 0;
+      for (let i = 0; i < Math.min(5, cleanMatrix.length); i++) {
+        const nonEmptyCount = cleanMatrix[i].filter(Boolean).length;
+        if (nonEmptyCount >= 2) {
+          headerRowIndex = i;
+          break;
+        }
+      }
+
+      const detectedHeaders = cleanMatrix[headerRowIndex].map((h, idx) => h || `Kolom ${idx + 1}`);
+      const dataRows = cleanMatrix.slice(headerRowIndex + 1);
+      return {
+        headers: detectedHeaders,
+        rows: dataRows.length > 0 ? dataRows : cleanMatrix
+      };
     }
 
-    function copyNum(label, val) {
-      if (!val || val === "-") return;
-      const clean = String(val).replace(/\*+$/, "").trim();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(clean).then(() => showToast(`${label}: ${clean} disalin`));
-      } else {
-        const el = document.createElement("input");
-        el.value = clean;
-        document.body.appendChild(el);
-        el.select();
-        document.execCommand("copy");
-        document.body.removeChild(el);
-        showToast(`${label}: ${clean} disalin`);
+    async function fetchSingleSheet(sheetName) {
+      const url = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}`;
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 9000);
+      try {
+        const res = await fetch(url, { signal: controller.signal });
+        clearTimeout(timeoutId);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const text = await res.text();
+        if (text.includes('ServiceLogin') || text.includes('accounts.google.com')) {
+          throw new Error('Restricted Sheet');
+        }
+        const parsed = parseGvizJson(text);
+        if (!parsed || !parsed.rows || parsed.rows.length === 0) {
+          throw new Error('Empty Sheet');
+        }
+        return { sheetName, status: 'live', data: parsed };
+      } catch (err) {
+        clearTimeout(timeoutId);
+        return {
+          sheetName,
+          status: 'fallback',
+          data: FALLBACK_SHEETS[sheetName] || { headers: ['Info'], rows: [['Data tidak tersedia']] }
+        };
       }
     }
 
-    function esc(s) {
-      return String(s || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
+    async function syncAllSheets(isManual = false) {
+      const statusPill = document.getElementById('syncStatusPill');
+      const statusDot = document.getElementById('syncStatusDot');
+      const statusText = document.getElementById('syncStatusText');
+      const resyncIcon = document.getElementById('resyncIcon');
+      const offlineBanner = document.getElementById('offlineBanner');
 
-    function setBadge(isLive, text) {
-      document.getElementById("statusText").textContent = text;
-      document.getElementById("statusDot").classList.toggle("warn", !isLive);
-    }
+      if (resyncIcon) resyncIcon.classList.add('animate-spin');
+      if (statusText) statusText.textContent = 'Menyinkronkan 11 Sheet...';
 
-    function renderSheetButtons() {
-      const container = document.getElementById("sheetButtons");
-      const list = (PORTAL.sheetList && PORTAL.sheetList.length)
-        ? PORTAL.sheetList
-        : DEFAULT_SHEETS_ORDER.map(s => ({
-            name: s.name,
-            label: s.label,
-            rowCount: (PORTAL.sheets[s.name] && PORTAL.sheets[s.name].rows.length) || 0
-          }));
+      const results = await Promise.allSettled(SHEET_NAMES.map(name => fetchSingleSheet(name)));
 
-      container.innerHTML = list.map(sh => {
-        const isAct = sh.name === activeSheet;
-        return `
-          <button class="sheet-btn ${isAct ? "active" : ""}" onclick="selectSheet('${esc(sh.name)}')">
-            <span>${esc(sh.label)}</span>
-            <span class="cnt">${sh.rowCount}</span>
-          </button>
-        `;
-      }).join("");
-    }
-
-    function selectSheet(name) {
-      activeSheet = name;
-      renderSheetButtons();
-      fillFloorsForActiveSheet();
-      renderCurrentSheet();
-    }
-
-    function pickGedung(g, btn) {
-      activeGedung = g;
-      document.querySelectorAll("#gedungFilterRow .g-chip:not(.sec-chip)").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      fillFloorsForActiveSheet();
-      renderCurrentSheet();
-    }
-
-    function toggleSecFilter(btn) {
-      onlySec = !onlySec;
-      btn.classList.toggle("active", onlySec);
-      renderCurrentSheet();
-    }
-
-    function fillFloorsForActiveSheet() {
-      const sel = document.getElementById("floorSelect");
-      const prev = sel.value;
-      const shObj = PORTAL.sheets[activeSheet] || { rows: [] };
-      const base = activeGedung
-        ? shObj.rows.filter(r => !r.gedung || r.gedung === activeGedung)
-        : shObj.rows;
-
-      const floors = [...new Set(base.map(r => r.lantai).filter(Boolean))];
-      sel.innerHTML = '<option value="">Semua Lantai</option>' +
-        floors.map(f => `<option value="${esc(f)}">${esc(f)}</option>`).join("");
-      if (floors.includes(prev)) sel.value = prev;
-    }
-
-    function renderCurrentSheet() {
-      const shObj = PORTAL.sheets[activeSheet] || {
-        name: activeSheet,
-        label: activeSheet,
-        title: activeSheet,
-        subtitle: "",
-        headers: [],
-        rows: []
-      };
-
-      document.getElementById("activeSheetTitle").textContent = `${shObj.label} (${shObj.name})`;
-      document.getElementById("activeSheetSub").textContent = shObj.subtitle || shObj.title || "";
-
-      const q = (document.getElementById("searchBox").value || "").trim().toLowerCase();
-      const fl = document.getElementById("floorSelect").value || "";
-
-      const filtered = shObj.rows.filter(item => {
-        if (activeGedung && item.gedung && item.gedung !== activeGedung) return false;
-        if (fl && item.lantai && item.lantai !== fl) return false;
-        if (onlySec && !item.isSecurity) return false;
-        if (!q) return true;
-
-        const allText = [
-          item.gedung, item.lantai, item.bagian,
-          item.ekstern, item.internExt, item.faximile, item.keterangan,
-          ...(item.values || [])
-        ].join(" ").toLowerCase();
-
-        return allText.indexOf(q) !== -1;
+      let liveCount = 0;
+      results.forEach((res, idx) => {
+        const sName = SHEET_NAMES[idx];
+        if (res.status === 'fulfilled') {
+          sheetStore[sName] = res.value.data;
+          if (res.value.status === 'live') liveCount++;
+        } else {
+          sheetStore[sName] = FALLBACK_SHEETS[sName];
+        }
       });
 
-      document.getElementById("activeMeta").textContent =
-        `Menampilkan ${filtered.length} dari ${shObj.rows.length} baris • Update: ${PORTAL.updatedAt || "-"}`;
+      if (resyncIcon) resyncIcon.classList.remove('animate-spin');
 
-      const grid = document.getElementById("cardsGrid");
-      if (!filtered.length) {
-        grid.innerHTML = '<div class="empty">Tidak ada data yang cocok pada sheet atau filter ini.</div>';
+      isLiveConnected = liveCount > 0;
+      const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const tsEl = document.getElementById('lastSyncTimestamp');
+      if (tsEl) tsEl.textContent = `Terakhir diperbarui: ${nowStr} WIB`;
+
+      if (isLiveConnected) {
+        if (statusPill) {
+          statusPill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-emeraldacc-500/15 text-emeraldacc-600 dark:text-emeraldacc-400 border border-emeraldacc-500/35';
+        }
+        if (statusDot) statusDot.className = 'w-2 h-2 rounded-full bg-emeraldacc-400';
+        if (statusText) statusText.textContent = `Live Sync Google Sheets (${liveCount}/11)`;
+        if (offlineBanner) offlineBanner.classList.add('hidden');
+        if (isManual) showToast(`Berhasil sinkronisasi langsung ${liveCount} sheet dari Google Sheets!`);
+      } else {
+        if (statusPill) {
+          statusPill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-amber-500/15 text-amber-600 dark:text-gold-300 border border-amber-500/35';
+        }
+        if (statusDot) statusDot.className = 'w-2 h-2 rounded-full bg-gold-400';
+        if (statusText) statusText.textContent = 'Mode Cadangan Lokal (11 Sheet)';
+        if (offlineBanner) offlineBanner.classList.remove('hidden');
+        if (isManual) showToast('Sheet masih privat/offline — menampilkan data cadangan lengkap KPDJP.');
+      }
+
+      renderAllModules();
+    }
+
+    // =========================================================================
+    // HELPER RENDER TABEL GENERIK & ESCAPE HTML
+    // =========================================================================
+    function esc(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function looksLikePhoneOrExt(val) {
+      const s = String(val || '').trim();
+      if (!s || s === '-' || s === '—') return false;
+      return /^[\d\s\/\-()+]{3,25}$/.test(s) && /\d{3,}/.test(s);
+    }
+
+    function renderGenericSheetTable(sheetObj, emptyMsg = 'Belum ada data pada sheet ini.') {
+      if (!sheetObj || !sheetObj.rows || sheetObj.rows.length === 0) {
+        return `<div class="p-8 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">${esc(emptyMsg)}</div>`;
+      }
+      const headers = sheetObj.headers || [];
+      const rows = sheetObj.rows || [];
+
+      const thead = headers.map(h => `<th class="py-3 px-3.5 whitespace-nowrap">${esc(h)}</th>`).join('');
+      const tbody = rows.map(row => {
+        const tds = headers.map((_, idx) => {
+          const cellVal = row[idx] ?? '';
+          if (looksLikePhoneOrExt(cellVal)) {
+            return `
+              <td class="py-2.5 px-3.5 whitespace-nowrap">
+                <button
+                  type="button"
+                  onclick="copyText('${esc(cellVal)}', 'Nomor Kontak')"
+                  class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-gold-400/15 hover:bg-gold-400/25 text-gold-600 dark:text-gold-300 border border-gold-400/35 text-xs font-bold transition"
+                  title="Klik untuk menyalin nomor"
+                >
+                  <span>${esc(cellVal)}</span>
+                  <span class="text-[10px] opacity-80">Salin</span>
+                </button>
+              </td>
+            `;
+          }
+          const isFirst = idx === 0;
+          return `<td class="py-2.5 px-3.5 ${isFirst ? 'font-semibold text-slate-900 dark:text-white' : 'text-slate-700 dark:text-slate-300'}">${esc(cellVal || '—')}</td>`;
+        }).join('');
+        return `<tr class="hover:bg-slate-50/90 dark:hover:bg-obsidian-850/60 transition">${tds}</tr>`;
+      }).join('');
+
+      return `
+        <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[680px]">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-obsidian-850 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-obsidian-700 font-semibold">
+              ${thead}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200/80 dark:divide-obsidian-800 bg-white dark:bg-obsidian-900">
+            ${tbody}
+          </tbody>
+        </table>
+      `;
+    }
+
+    // =========================================================================
+    // RENDER MODUL 2: DIREKTORI LANTAI DENGAN DROPDOWN LANTAI DINAMIS
+    // =========================================================================
+    function normalizeBuildingCode(rawBuilding) {
+      const s = String(rawBuilding || '').toLowerCase();
+      if (s.includes('mar') || s.includes('mm')) return 'MM';
+      if (s.includes('cakti')) return 'Cakti';
+      if (s.includes('buddhi')) return 'Buddhi';
+      if (s.includes('bhakti')) return 'Bhakti';
+      return 'Lainnya';
+    }
+
+    function getNormalizedDirectoryItems() {
+      const src = sheetStore['2_Direktori_Lantai'] || FALLBACK_SHEETS['2_Direktori_Lantai'];
+      const headers = (src.headers || []).map(h => h.toLowerCase());
+      const rows = src.rows || [];
+
+      const findCol = (keywords, fallbackIdx) => {
+        const found = headers.findIndex(h => keywords.some(k => h.includes(k)));
+        return found !== -1 ? found : fallbackIdx;
+      };
+
+      const idxGedung = findCol(['gedung', 'building'], 0);
+      const idxLantai = findCol(['lantai', 'floor'], 1);
+      const idxZona = findCol(['zona', 'kategori', 'zone'], 2);
+      const idxUnit = findCol(['unit', 'bagian', 'direktorat', 'layanan'], 3);
+      const idxEkstern = findCol(['ekstern', 'telp', 'telepon'], 4);
+      const idxIntern = findCol(['intern', 'ext', 'ekstensi'], 5);
+      const idxFax = findCol(['fax', 'faksimile'], 6);
+      const idxKet = findCol(['ket', 'catatan', 'note'], 7);
+
+      const groupedMap = new Map();
+
+      rows.forEach(r => {
+        const gedungRaw = (r[idxGedung] || '').trim();
+        const lantaiRaw = (r[idxLantai] || '').trim();
+        const unitRaw = (r[idxUnit] || '').trim();
+        if (!gedungRaw && !lantaiRaw && !unitRaw) return;
+
+        const bCode = normalizeBuildingCode(gedungRaw);
+        const key = `${bCode}__${lantaiRaw || 'Umum'}`;
+
+        if (!groupedMap.has(key)) {
+          groupedMap.set(key, {
+            key,
+            buildingCode: bCode,
+            buildingLabel: gedungRaw || bCode,
+            floor: lantaiRaw || 'Umum',
+            zone: (r[idxZona] || '').trim(),
+            entries: []
+          });
+        }
+
+        const item = groupedMap.get(key);
+        if (!item.zone && r[idxZona]) item.zone = r[idxZona].trim();
+        item.entries.push({
+          unit: unitRaw || 'Unit Kerja',
+          ekstern: (r[idxEkstern] || '').trim(),
+          intern: (r[idxIntern] || '').trim(),
+          fax: (r[idxFax] || '').trim(),
+          ket: (r[idxKet] || '').trim()
+        });
+      });
+
+      return Array.from(groupedMap.values());
+    }
+
+    function populateDirFloorDropdown() {
+      const bSelect = document.getElementById('dirBuildingSelect');
+      const fSelect = document.getElementById('dirFloorSelect');
+      if (!bSelect || !fSelect) return;
+
+      const selectedBuilding = bSelect.value;
+      const prevFloor = fSelect.value;
+      const groups = getNormalizedDirectoryItems().filter(g => selectedBuilding === 'all' || g.buildingCode === selectedBuilding);
+
+      const opts = [
+        `<option value="all">Semua Lantai (${groups.length} Lantai)</option>`,
+        ...groups.map(g => {
+          const label = selectedBuilding === 'all' ? `${g.buildingLabel} — ${g.floor}` : g.floor;
+          return `<option value="${esc(g.key)}">${esc(label)}</option>`;
+        })
+      ];
+
+      fSelect.innerHTML = opts.join('');
+      const stillExists = Array.from(fSelect.options).some(o => o.value === prevFloor);
+      fSelect.value = stillExists ? prevFloor : 'all';
+    }
+
+    function onDirBuildingChange() {
+      populateDirFloorDropdown();
+      renderDirectoryView();
+    }
+
+    function openDirectoryForBuilding(code) {
+      switchMainTab('tab-direktori');
+      const bSelect = document.getElementById('dirBuildingSelect');
+      const fSelect = document.getElementById('dirFloorSelect');
+      if (bSelect) bSelect.value = code;
+      if (fSelect) fSelect.value = 'all';
+      populateDirFloorDropdown();
+      renderDirectoryView();
+    }
+
+    function resetDirectoryControls() {
+      const bSelect = document.getElementById('dirBuildingSelect');
+      const fSelect = document.getElementById('dirFloorSelect');
+      const sInput = document.getElementById('dirSearchInput');
+      if (bSelect) bSelect.value = 'all';
+      if (sInput) sInput.value = '';
+      populateDirFloorDropdown();
+      if (fSelect) fSelect.value = 'all';
+      renderDirectoryView();
+    }
+
+    function renderDirectoryView() {
+      const container = document.getElementById('dirCardsList');
+      const summaryBadge = document.getElementById('dirSummaryBadge');
+      const resetBtn = document.getElementById('dirResetBtn');
+      const bVal = document.getElementById('dirBuildingSelect')?.value || 'all';
+      const fVal = document.getElementById('dirFloorSelect')?.value || 'all';
+      const rawQ = (document.getElementById('dirSearchInput')?.value || '').trim();
+      const q = rawQ.toLowerCase();
+
+      if (resetBtn) {
+        resetBtn.classList.toggle('hidden', bVal === 'all' && fVal === 'all' && !rawQ);
+      }
+
+      let groups = getNormalizedDirectoryItems();
+      if (bVal !== 'all') groups = groups.filter(g => g.buildingCode === bVal);
+      if (fVal !== 'all') groups = groups.filter(g => g.key === fVal);
+
+      if (q) {
+        groups = groups
+          .map(g => {
+            const groupMatches = `${g.buildingLabel} ${g.floor} ${g.zone}`.toLowerCase().includes(q);
+            const matchedEntries = groupMatches
+              ? g.entries
+              : g.entries.filter(e => `${e.unit} ${e.ekstern} ${e.intern} ${e.fax} ${e.ket}`.toLowerCase().includes(q));
+            return { ...g, entries: matchedEntries };
+          })
+          .filter(g => g.entries.length > 0);
+      }
+
+      const totalRows = groups.reduce((sum, g) => sum + g.entries.length, 0);
+      if (summaryBadge) {
+        summaryBadge.textContent = `${groups.length} Lantai • ${totalRows} Unit / Kontak`;
+      }
+
+      const kpiDir = document.getElementById('kpiDirectoryTotal');
+      if (kpiDir) {
+        const allItems = getNormalizedDirectoryItems().reduce((sum, g) => sum + g.entries.length, 0);
+        kpiDir.textContent = `${allItems} Unit / Baris`;
+      }
+
+      if (!container) return;
+
+      if (groups.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-2xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-800 p-8 text-center space-y-2">
+            <div class="font-display text-base font-bold text-slate-900 dark:text-white">Data tidak ditemukan</div>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Ubah pilihan gedung, dropdown lantai, atau kata kunci pencarian Anda.</p>
+            <button type="button" onclick="resetDirectoryControls()" class="mt-2 px-4 py-2 rounded-xl bg-gold-400 text-obsidian-950 text-xs font-bold">Tampilkan Semua</button>
+          </div>
+        `;
         return;
       }
 
-      grid.innerHTML = filtered.map(item => {
-        const hasTel = (item.internExt && item.internExt !== "-") ||
-                       (item.ekstern && item.ekstern !== "-") ||
-                       (item.faximile && item.faximile !== "-");
+      container.innerHTML = groups.map(g => {
+        const rowsHtml = g.entries.map(e => {
+          const eksBtn = (e.ekstern && e.ekstern !== '-' && e.ekstern !== '—')
+            ? `<button type="button" onclick="copyText('${esc(e.ekstern)}', 'Ekstern • ${esc(e.unit)}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emeraldacc-500/15 hover:bg-emeraldacc-500/25 text-emeraldacc-600 dark:text-emeraldacc-400 border border-emeraldacc-500/30 text-xs font-bold transition"><span>${esc(e.ekstern)}</span><span class="text-[10px] opacity-75">Salin</span></button>`
+            : `<span class="text-slate-400 dark:text-slate-600 text-xs">—</span>`;
 
-        const telButtons = [];
-        if (item.internExt && item.internExt !== "-") {
-          telButtons.push(`<button class="tel-btn ext" onclick="copyNum('Ext.', '${esc(item.internExt)}')">📞 Ext: ${esc(item.internExt)}</button>`);
-        }
-        if (item.ekstern && item.ekstern !== "-") {
-          telButtons.push(`<button class="tel-btn" onclick="copyNum('Ekstern', '${esc(item.ekstern)}')">☎️ Ekstern: ${esc(item.ekstern)}</button>`);
-        }
-        if (item.faximile && item.faximile !== "-") {
-          telButtons.push(`<button class="tel-btn" onclick="copyNum('Fax', '${esc(item.faximile)}')">📠 Fax: ${esc(item.faximile)}</button>`);
-        }
+          const intBtn = (e.intern && e.intern !== '-' && e.intern !== '—')
+            ? `<button type="button" onclick="copyText('${esc(e.intern)}', 'Ext/Intern • ${esc(e.unit)}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gold-400/15 hover:bg-gold-400/25 text-gold-600 dark:text-gold-300 border border-gold-400/35 text-xs font-bold transition"><span>${esc(e.intern)}</span><span class="text-[10px] opacity-75">Salin</span></button>`
+            : `<span class="text-slate-400 dark:text-slate-600 text-xs">—</span>`;
 
-        const primaryTitle = item.bagian || (item.values && item.values[0]) || "Entri Data";
+          const faxBtn = (e.fax && e.fax !== '-' && e.fax !== '—')
+            ? `<button type="button" onclick="copyText('${esc(e.fax)}', 'Fax • ${esc(e.unit)}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-600 dark:text-sky-300 border border-sky-500/30 text-xs font-bold transition"><span>${esc(e.fax)}</span><span class="text-[10px] opacity-75">Salin</span></button>`
+            : `<span class="text-slate-400 dark:text-slate-600 text-xs">—</span>`;
 
-        // Tampilkan detail kolom tambahan untuk sheet profil (Info Umum, Lift, MEP, Fasilitas, Keselamatan)
-        let extraHtml = "";
-        if (!hasTel && item.headers && item.headers.length) {
-          const pairs = item.headers
-            .map((h, idx) => ({ k: h, v: item.values[idx] }))
-            .filter(p => p.v && p.v !== primaryTitle && p.v !== item.gedung && p.v !== item.lantai)
-            .slice(0, 5);
-
-          if (pairs.length) {
-            extraHtml = `<div class="kv-list">` + pairs.map(p =>
-              `<div class="kv-row"><span class="kv-k">${esc(p.k)}</span><span class="kv-v">${esc(p.v)}</span></div>`
-            ).join("") + `</div>`;
-          }
-        }
+          return `
+            <tr class="hover:bg-slate-50/90 dark:hover:bg-obsidian-850/60 transition">
+              <td class="py-2.5 px-3.5 font-medium text-slate-900 dark:text-slate-100 text-xs sm:text-sm">${esc(e.unit)}</td>
+              <td class="py-2.5 px-3.5 whitespace-nowrap">${eksBtn}</td>
+              <td class="py-2.5 px-3.5 whitespace-nowrap">${intBtn}</td>
+              <td class="py-2.5 px-3.5 whitespace-nowrap">${faxBtn}</td>
+              <td class="py-2.5 px-3.5 text-xs text-slate-500 dark:text-slate-400">${esc(e.ket || '—')}</td>
+            </tr>
+          `;
+        }).join('');
 
         return `
-          <article class="card ${item.isSecurity ? "is-sec" : ""}">
-            <div>
-              <div class="badges">
-                <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                  ${item.gedung ? `<span class="b-sheet">${esc(item.gedung)}</span>` : `<span class="b-sheet">${esc(shObj.label)}</span>`}
-                  ${item.lantai ? `<span class="b-floor">${esc(item.lantai)}</span>` : ""}
-                </div>
-                ${item.isSecurity ? '<span class="b-sec">SECURITY / POS</span>' : ""}
+          <article class="rounded-2xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-800 shadow-soft overflow-hidden">
+            <div class="px-4 sm:px-5 py-3 bg-slate-50 dark:bg-obsidian-850/80 border-b border-slate-200 dark:border-obsidian-800 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-gold-400 text-obsidian-950 font-display text-xs font-extrabold">
+                  ${esc(g.floor)}
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-200/80 dark:bg-obsidian-800 text-slate-800 dark:text-slate-100 text-xs font-bold">
+                  ${esc(g.buildingLabel)}
+                </span>
+                ${g.zone ? `<span class="text-xs text-slate-500 dark:text-slate-400">${esc(g.zone)}</span>` : ''}
               </div>
-              <div class="c-title">${esc(primaryTitle)}</div>
-              ${item.keterangan ? `<div class="c-sub">${esc(item.keterangan)}</div>` : ""}
-              ${extraHtml}
+              <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">${g.entries.length} unit/kontak</span>
             </div>
-            ${telButtons.length ? `<div class="tel-btns">${telButtons.join("")}</div>` : ""}
+
+            <div class="overflow-x-auto custom-scroll">
+              <table class="w-full text-left border-collapse min-w-[640px]">
+                <thead>
+                  <tr class="bg-slate-100/70 dark:bg-obsidian-850/50 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-obsidian-800">
+                    <th class="py-2 px-3.5">Unit Kerja / Bagian / Layanan</th>
+                    <th class="py-2 px-3.5 w-36">Ekstern</th>
+                    <th class="py-2 px-3.5 w-40">Intern / Ext</th>
+                    <th class="py-2 px-3.5 w-32">Faksimile</th>
+                    <th class="py-2 px-3.5 w-44">Keterangan</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200/70 dark:divide-obsidian-800">
+                  ${rowsHtml}
+                </tbody>
+              </table>
+            </div>
           </article>
         `;
-      }).join("");
+      }).join('');
     }
 
-    function applyPayload(payload, isLive) {
-      if (!payload || !payload.sheets) return false;
-      PORTAL = payload;
-      if (!PORTAL.sheets[activeSheet] && PORTAL.sheetList && PORTAL.sheetList.length) {
-        activeSheet = PORTAL.sheetList[0].name;
-      }
-      if (isLive) {
-        setBadge(true, "KPDJP • Terhubung Semua Sheet");
-        try { localStorage.setItem(CACHE_KEY, JSON.stringify(payload)); } catch (e) {}
-      } else {
-        setBadge(false, "KPDJP • Cache Lokal");
-      }
-      renderSheetButtons();
-      fillFloorsForActiveSheet();
-      renderCurrentSheet();
-      return true;
-    }
-
-    function fetchWithJsonp(url) {
-      return new Promise((resolve, reject) => {
-        const cb = "kpdjpSheetCb_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
-        const sc = document.createElement("script");
-        const sep = url.indexOf("?") === -1 ? "?" : "&";
-        const timer = setTimeout(() => {
-          cleanup();
-          reject(new Error("Timeout JSONP"));
-        }, 9000);
-
-        function cleanup() {
-          clearTimeout(timer);
-          try { delete window[cb]; } catch (e) {}
-          if (sc.parentNode) sc.parentNode.removeChild(sc);
-        }
-
-        window[cb] = function (data) {
-          cleanup();
-          resolve(data);
-        };
-
-        sc.onerror = function () {
-          cleanup();
-          reject(new Error("Gagal memuat JSONP dari Web App"));
-        };
-
-        sc.src = `${url}${sep}callback=${cb}&_=${Date.now()}`;
-        document.body.appendChild(sc);
+    // =========================================================================
+    // RENDER MODUL 7: DIREKTORI SECURITY 4 GEDUNG (Sheet 8 - 11)
+    // =========================================================================
+    function switchSecuritySubTab(sheetName) {
+      currentSecuritySheet = sheetName;
+      document.querySelectorAll('.sec-sub-btn').forEach(btn => {
+        const active = btn.getAttribute('data-sec-sheet') === sheetName;
+        btn.className = active
+          ? 'sec-sub-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-gold-400 text-obsidian-950 transition'
+          : 'sec-sub-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-obsidian-850 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-obsidian-700 transition';
       });
+      renderSecurityView();
     }
 
-    function loadFromSheets(manual) {
-      if (manual) showToast("Menyinkronkan seluruh sheet...");
-      const url = `${GAS_WEBAPP_URL}?_=${Date.now()}`;
+    function renderSecurityView() {
+      const wrapper = document.getElementById('securityTableWrapper');
+      const badge = document.getElementById('securityCountBadge');
+      const q = (document.getElementById('securitySearchInput')?.value || '').trim().toLowerCase();
+      const src = sheetStore[currentSecuritySheet] || FALLBACK_SHEETS[currentSecuritySheet];
 
-      fetch(url, { cache: "no-store" })
-        .then(r => {
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          return r.json();
-        })
-        .then(data => {
-          if (!applyPayload(data, true)) throw new Error("Payload kosong");
-          if (manual) showToast("Semua sheet berhasil diperbarui");
-        })
-        .catch(() => {
-          fetchWithJsonp(GAS_WEBAPP_URL)
-            .then(data => {
-              if (!applyPayload(data, true)) throw new Error("Payload kosong");
-              if (manual) showToast("Semua sheet berhasil diperbarui");
-            })
-            .catch(() => {
-              setBadge(false, "KPDJP • Cek Izin Web App = Anyone");
-              if (manual) showToast("Pastikan Web App Apps Script di-deploy dengan akses Anyone");
-            });
-        });
+      if (!src) return;
+      const filteredRows = q
+        ? (src.rows || []).filter(r => r.join(' ').toLowerCase().includes(q))
+        : (src.rows || []);
+
+      if (badge) badge.textContent = `${filteredRows.length} Pos / Kontak (${currentSecuritySheet})`;
+      if (wrapper) {
+        wrapper.innerHTML = renderGenericSheetTable({ headers: src.headers, rows: filteredRows }, 'Tidak ada kontak security yang cocok.');
+      }
     }
 
-    window.addEventListener("DOMContentLoaded", () => {
-      renderSheetButtons();
-      document.getElementById("activeSheetTitle").textContent = "Memuat data dari Google Sheets...";
-      try {
-        const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
-        if (cached && cached.sheets) {
-          applyPayload(cached, false);
-        }
-      } catch (e) {}
-      loadFromSheets(false);
+    // =========================================================================
+    // RENDER MODUL 8: PENJELAJAH SEMUA 11 SHEET RAW + EXPORT CSV
+    // =========================================================================
+    function renderRawSheetView() {
+      const selector = document.getElementById('rawSheetSelector');
+      const wrapper = document.getElementById('rawSheetTableWrapper');
+      const badge = document.getElementById('rawSheetRowBadge');
+      const q = (document.getElementById('rawSheetSearchInput')?.value || '').trim().toLowerCase();
+
+      const sheetName = selector ? selector.value : '1_Info_Umum';
+      const src = sheetStore[sheetName] || FALLBACK_SHEETS[sheetName] || { headers: [], rows: [] };
+
+      const filteredRows = q
+        ? src.rows.filter(r => r.join(' ').toLowerCase().includes(q))
+        : src.rows;
+
+      if (badge) badge.textContent = `${filteredRows.length} baris • ${src.headers.length} kolom`;
+      if (wrapper) {
+        wrapper.innerHTML = renderGenericSheetTable({ headers: src.headers, rows: filteredRows }, 'Sheet kosong atau tidak ada baris yang cocok.');
+      }
+    }
+
+    function exportCurrentRawSheetCsv() {
+      const sheetName = document.getElementById('rawSheetSelector')?.value || '1_Info_Umum';
+      const src = sheetStore[sheetName] || FALLBACK_SHEETS[sheetName];
+      if (!src) return;
+
+      const escapeCsv = cell => `"${String(cell ?? '').replace(/"/g, '""')}"`;
+      const csvLines = [
+        src.headers.map(escapeCsv).join(','),
+        ...src.rows.map(r => r.map(escapeCsv).join(','))
+      ];
+      const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${sheetName}_KPDJP.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Mengunduh ${sheetName}_KPDJP.csv`);
+    }
+
+    // =========================================================================
+    // RENDER SELURUH MODUL DARI SHEET STORE
+    // =========================================================================
+    function renderAllModules() {
+      // 1_Info_Umum
+      const infoSheet = sheetStore['1_Info_Umum'] || FALLBACK_SHEETS['1_Info_Umum'];
+      const infoWrap = document.getElementById('infoUmumTableWrapper');
+      const infoBadge = document.getElementById('infoUmumCountBadge');
+      if (infoBadge) infoBadge.textContent = `${infoSheet.rows.length} baris`;
+      if (infoWrap) infoWrap.innerHTML = renderGenericSheetTable(infoSheet);
+
+      // 2_Direktori_Lantai
+      populateDirFloorDropdown();
+      renderDirectoryView();
+
+      // 3_Transportasi_Lift
+      const liftSheet = sheetStore['3_Transportasi_Lift'] || FALLBACK_SHEETS['3_Transportasi_Lift'];
+      const liftWrap = document.getElementById('liftTableWrapper');
+      const liftBadge = document.getElementById('liftCountBadge');
+      if (liftBadge) liftBadge.textContent = `${liftSheet.rows.length} baris`;
+      if (liftWrap) liftWrap.innerHTML = renderGenericSheetTable(liftSheet);
+
+      // 4_Utilitas_MEP
+      const mepSheet = sheetStore['4_Utilitas_MEP'] || FALLBACK_SHEETS['4_Utilitas_MEP'];
+      const mepWrap = document.getElementById('mepTableWrapper');
+      const mepBadge = document.getElementById('mepCountBadge');
+      if (mepBadge) mepBadge.textContent = `${mepSheet.rows.length} baris`;
+      if (mepWrap) mepWrap.innerHTML = renderGenericSheetTable(mepSheet);
+
+      // 5_Fasilitas_Umum
+      const fasSheet = sheetStore['5_Fasilitas_Umum'] || FALLBACK_SHEETS['5_Fasilitas_Umum'];
+      const fasWrap = document.getElementById('fasilitasTableWrapper');
+      const fasBadge = document.getElementById('fasilitasCountBadge');
+      if (fasBadge) fasBadge.textContent = `${fasSheet.rows.length} baris`;
+      if (fasWrap) fasWrap.innerHTML = renderGenericSheetTable(fasSheet);
+
+      // 6_Keselamatan_Darurat
+      const darSheet = sheetStore['6_Keselamatan_Darurat'] || FALLBACK_SHEETS['6_Keselamatan_Darurat'];
+      const darWrap = document.getElementById('daruratTableWrapper');
+      const darBadge = document.getElementById('daruratCountBadge');
+      if (darBadge) darBadge.textContent = `${darSheet.rows.length} baris`;
+      if (darWrap) darWrap.innerHTML = renderGenericSheetTable(darSheet);
+
+      // 8-11 Security
+      renderSecurityView();
+
+      // Raw Explorer
+      renderRawSheetView();
+    }
+
+    // =========================================================================
+    // NAVIGASI TAB UTAMA, TEMA & TOAST SALIN NOMOR
+    // =========================================================================
+    function switchMainTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('hidden', panel.id !== tabId);
+      });
+
+      document.querySelectorAll('.main-tab-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-tab') === tabId;
+        btn.className = isActive
+          ? 'main-tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-gold-400 text-obsidian-950 transition'
+          : 'main-tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-obsidian-850 transition';
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function applyTheme(mode) {
+      const root = document.documentElement;
+      const icon = document.getElementById('themeIcon');
+      const label = document.getElementById('themeLabel');
+      if (mode === 'light') {
+        root.classList.remove('dark');
+        if (icon) icon.textContent = '🌙';
+        if (label) label.textContent = 'Mode Gelap';
+      } else {
+        root.classList.add('dark');
+        if (icon) icon.textContent = '☀️';
+        if (label) label.textContent = 'Mode Terang';
+      }
+      try { localStorage.setItem('kpdjp_theme', mode); } catch (e) {}
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.contains('dark');
+      applyTheme(isDark ? 'light' : 'dark');
+    }
+
+    let toastTimer = null;
+    function copyText(text, label) {
+      if (!text) return;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+      showToast(`Tersalin: ${text} (${label})`);
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('copyToast');
+      const txt = document.getElementById('copyToastText');
+      if (!toast || !txt) return;
+      txt.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(closeToast, 2600);
+    }
+
+    function closeToast() {
+      const toast = document.getElementById('copyToast');
+      if (!toast) return;
+      toast.classList.add('hidden');
+      toast.classList.remove('flex');
+    }
+
+    // Inisialisasi saat halaman dimuat
+    window.addEventListener('DOMContentLoaded', () => {
+      let savedTheme = 'dark';
+      try { savedTheme = localStorage.getItem('kpdjp_theme') || 'dark'; } catch (e) {}
+      applyTheme(savedTheme);
+
+      // Isi awal dari fallback agar instan, lalu tarik live dari 11 sheet Google Sheets
+      SHEET_NAMES.forEach(name => {
+        sheetStore[name] = FALLBACK_SHEETS[name];
+      });
+      renderAllModules();
+      syncAllSheets(false);
     });
   </script>
 </body>
