@@ -3,29 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Direktori & Profil Gedung KPDJP</title>
+  <title>Direktori & Telepon Gedung KPDJP</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #eef2f6;
-      --surface: #ffffff;
-      --surface-soft: #f8fafc;
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --soft: #f8fafc;
       --ink: #0f172a;
       --muted: #64748b;
       --line: #e2e8f0;
-      --navy: #0f2f4a;
-      --blue: #1d5d8f;
-      --teal: #0d9488;
-      --teal-soft: #ccfbf1;
+      --brand-1: #0b2545;
+      --brand-2: #134074;
+      --brand-3: #0e7490;
+      --accent: #0d9488;
+      --accent-bg: #ccfbf1;
+      --accent-ink: #0f766e;
       --sec-bg: #fff7ed;
-      --sec-line: #fed7aa;
+      --sec-line: #fdba74;
       --sec-ink: #9a3412;
-      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
-      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.09);
-      --r-lg: 18px;
-      --r-md: 13px;
+      --shadow: 0 10px 28px -6px rgba(15, 23, 42, 0.08);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --r-xl: 22px;
+      --r-lg: 16px;
+      --r-md: 12px;
       --r-sm: 9px;
     }
 
@@ -36,21 +39,25 @@
       background: var(--bg);
       color: var(--ink);
       line-height: 1.45;
-      padding-bottom: 48px;
+      padding-bottom: 56px;
     }
 
-    .container {
-      max-width: 1180px;
+    .wrap {
+      max-width: 1200px;
       margin: 0 auto;
     }
 
-    .topbar {
-      background: linear-gradient(135deg, #091d2e 0%, var(--navy) 55%, #134e6f 100%);
+    /* Vibrant Header */
+    .hero {
+      background:
+        radial-gradient(circle at 88% 15%, rgba(45, 212, 191, 0.25), transparent 42%),
+        radial-gradient(circle at 12% 85%, rgba(56, 189, 248, 0.22), transparent 45%),
+        linear-gradient(135deg, var(--brand-1) 0%, var(--brand-2) 55%, var(--brand-3) 100%);
       color: #fff;
-      padding: 22px 16px 58px;
+      padding: 24px 16px 64px;
     }
 
-    .topbar-row {
+    .hero-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -58,58 +65,74 @@
       flex-wrap: wrap;
     }
 
-    .pill-badge {
+    .live-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      font-weight: 700;
+      gap: 8px;
       background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 5px 11px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(8px);
+      padding: 6px 12px;
       border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
     }
 
-    .btn-sync {
-      background: #fff;
-      color: var(--navy);
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25);
+    }
+
+    .dot.warn {
+      background: #fbbf24;
+      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.25);
+    }
+
+    .btn-refresh {
+      background: #ffffff;
+      color: var(--brand-1);
       border: none;
       border-radius: var(--r-sm);
-      padding: 9px 14px;
+      padding: 9px 15px;
       font-family: inherit;
       font-size: 12.5px;
       font-weight: 800;
       cursor: pointer;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.15s ease;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .btn-sync:active { transform: scale(0.97); }
+    .btn-refresh:hover { box-shadow: var(--shadow); }
+    .btn-refresh:active { transform: scale(0.97); }
 
-    .topbar h1 {
-      font-size: clamp(1.25rem, 3.2vw, 1.85rem);
+    .hero h1 {
+      font-size: clamp(1.3rem, 3.4vw, 1.95rem);
       font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-top: 10px;
+      letter-spacing: -0.025em;
+      margin-top: 12px;
     }
 
-    .topbar p {
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.84);
-      margin-top: 4px;
+    .hero p {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.86);
+      margin-top: 5px;
       max-width: 720px;
     }
 
-    .kpi-wrap {
-      margin-top: -38px;
+    /* Bento Stats */
+    .stats-zone {
+      margin-top: -42px;
       padding: 0 16px;
     }
 
-    .kpi-card {
-      background: var(--surface);
+    .stats-grid {
+      background: var(--card);
       border: 1px solid var(--line);
-      border-radius: var(--r-lg);
-      box-shadow: var(--shadow-lg);
+      border-radius: var(--r-xl);
+      box-shadow: var(--shadow);
       padding: 14px;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -117,73 +140,70 @@
     }
 
     @media (min-width: 760px) {
-      .kpi-card {
+      .stats-grid {
         grid-template-columns: repeat(4, 1fr);
         padding: 16px 20px;
         gap: 14px;
       }
     }
 
-    .kpi-item {
-      background: var(--surface-soft);
-      border: 1px solid var(--line);
+    .stat-tile {
       border-radius: var(--r-md);
-      padding: 12px 14px;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      background: var(--soft);
     }
 
-    .kpi-label {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--muted);
-    }
+    .stat-tile.t-blue { background: #eff6ff; border-color: #dbeafe; }
+    .stat-tile.t-amber { background: #fff7ed; border-color: #ffedd5; }
+    .stat-tile.t-teal { background: #f0fdfa; border-color: #ccfbf1; }
+    .stat-tile.t-slate { background: #f8fafc; border-color: #e2e8f0; }
 
-    .kpi-num {
-      font-size: 21px;
-      font-weight: 800;
-      color: var(--navy);
-      margin-top: 2px;
-    }
+    .stat-k { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .stat-v { font-size: 22px; font-weight: 800; color: var(--brand-1); margin-top: 2px; }
+    .stat-tile.t-amber .stat-v { color: #c2410c; }
+    .stat-tile.t-teal .stat-v { color: #0f766e; }
 
-    .filter-sticky {
+    /* Sticky Search & Filter Bar */
+    .sticky-filters {
       position: sticky;
       top: 0;
-      z-index: 25;
+      z-index: 30;
       padding: 14px 16px 0;
     }
 
-    .filter-box {
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(12px);
+    .filter-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--line);
       border-radius: var(--r-lg);
-      box-shadow: var(--shadow-lg);
+      box-shadow: var(--shadow);
       padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .search-flex {
+    .search-row {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .input-wrap {
+    .search-box {
       position: relative;
       flex: 1 1 240px;
     }
 
-    .input-ico {
+    .search-ico {
       position: absolute;
       left: 12px;
       top: 50%;
       transform: translateY(-50%);
-      font-size: 15px;
       pointer-events: none;
     }
 
-    .search-field {
+    .search-input {
       width: 100%;
       padding: 11px 14px 11px 38px;
       border-radius: var(--r-sm);
@@ -195,21 +215,21 @@
       outline: none;
     }
 
-    .search-field:focus { border-color: var(--blue); }
+    .search-input:focus { border-color: var(--brand-2); }
 
-    .select-floor {
+    .floor-select {
       padding: 10px 12px;
       border-radius: var(--r-sm);
       border: 1.5px solid var(--line);
       font-family: inherit;
       font-size: 13px;
       font-weight: 700;
-      background: #fff;
       color: var(--ink);
+      background: #fff;
       min-width: 150px;
     }
 
-    .chips-scroll {
+    .pill-scroll {
       display: flex;
       gap: 7px;
       overflow-x: auto;
@@ -217,9 +237,9 @@
       scrollbar-width: none;
     }
 
-    .chips-scroll::-webkit-scrollbar { display: none; }
+    .pill-scroll::-webkit-scrollbar { display: none; }
 
-    .chip-filter {
+    .chip {
       flex: 0 0 auto;
       border: 1.5px solid var(--line);
       background: #fff;
@@ -233,29 +253,43 @@
       transition: all 0.14s ease;
     }
 
-    .chip-filter.active {
-      background: var(--navy);
-      border-color: var(--navy);
+    .chip.active {
+      background: var(--brand-1);
+      border-color: var(--brand-1);
       color: #fff;
     }
 
-    .chip-filter.sec-btn.active {
+    .chip.sec-chip.active {
       background: #c2410c;
       border-color: #c2410c;
       color: #fff;
     }
 
-    .meta-bar {
+    /* Info Status Strip */
+    .info-strip {
       padding: 14px 16px 6px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
       font-size: 12.5px;
       font-weight: 600;
       color: var(--muted);
     }
 
-    .grid-cards {
+    .status-note {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    /* Cards Grid */
+    .cards {
       padding: 6px 16px 0;
       display: grid;
       grid-template-columns: 1fr;
@@ -263,37 +297,49 @@
     }
 
     @media (min-width: 680px) {
-      .grid-cards {
+      .cards {
         grid-template-columns: repeat(2, 1fr);
         gap: 12px;
       }
     }
 
-    @media (min-width: 1024px) {
-      .grid-cards {
+    @media (min-width: 1040px) {
+      .cards {
         grid-template-columns: repeat(3, 1fr);
         gap: 14px;
       }
     }
 
     .card {
-      background: var(--surface);
+      background: var(--card);
       border: 1px solid var(--line);
+      border-left: 4px solid var(--brand-2);
       border-radius: var(--r-md);
       padding: 14px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .card.gedung-cakti { border-left-color: #0284c7; }
+    .card.gedung-buddhi { border-left-color: #0d9488; }
+    .card.gedung-bhakti { border-left-color: #4f46e5; }
 
     .card.sec-card {
       background: linear-gradient(180deg, #fffdfb 0%, var(--sec-bg) 100%);
       border-color: var(--sec-line);
+      border-left: 4px solid #ea580c;
     }
 
-    .badge-row {
+    .card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -301,16 +347,16 @@
       flex-wrap: wrap;
     }
 
-    .b-gedung {
+    .tag-g {
       font-size: 11px;
       font-weight: 800;
-      color: var(--navy);
+      color: var(--brand-1);
       background: #e0f2fe;
       padding: 3px 9px;
       border-radius: 999px;
     }
 
-    .b-lantai {
+    .tag-l {
       font-size: 11px;
       font-weight: 700;
       color: #334155;
@@ -319,7 +365,7 @@
       border-radius: 999px;
     }
 
-    .b-sec {
+    .tag-s {
       font-size: 10.5px;
       font-weight: 800;
       color: var(--sec-ink);
@@ -328,28 +374,28 @@
       border-radius: 999px;
     }
 
-    .card-title {
+    .bagian-name {
       font-size: 14.5px;
       font-weight: 700;
       color: var(--ink);
-      margin-top: 6px;
+      margin-top: 7px;
     }
 
-    .card-sub {
+    .ket-text {
       font-size: 12px;
       color: var(--muted);
       margin-top: 4px;
     }
 
-    .tel-group {
+    .num-row {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
     }
 
-    .tel-btn {
+    .num-btn {
       border: 1px solid #cbd5e1;
-      background: var(--surface-soft);
+      background: var(--soft);
       color: var(--ink);
       font-family: inherit;
       font-size: 12px;
@@ -359,10 +405,10 @@
       cursor: pointer;
     }
 
-    .tel-btn.ext-main {
-      background: var(--teal-soft);
+    .num-btn.main-ext {
+      background: var(--accent-bg);
       border-color: #99f6e4;
-      color: #115e59;
+      color: var(--accent-ink);
     }
 
     .toast {
@@ -370,16 +416,17 @@
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%) translateY(80px);
-      background: var(--ink);
+      background: var(--brand-1);
       color: #fff;
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 10px 16px;
       border-radius: 999px;
       opacity: 0;
       transition: all 0.22s ease;
       pointer-events: none;
-      z-index: 100;
+      z-index: 120;
+      box-shadow: var(--shadow);
     }
 
     .toast.show {
@@ -392,120 +439,141 @@
       background: #fff;
       border: 1px dashed #cbd5e1;
       border-radius: var(--r-lg);
-      padding: 34px 18px;
+      padding: 36px 18px;
       text-align: center;
       color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container">
-      <div class="topbar-row">
-        <span class="pill-badge">KPDJP • GitHub + Google Sheets Live</span>
-        <button class="btn-sync" onclick="loadData(true)">↻ Update / Refresh</button>
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-bar">
+        <span class="live-pill">
+          <span class="dot" id="connDot"></span>
+          <span id="connLabel">KPDJP • Menghubungkan Sheets...</span>
+        </span>
+        <button class="btn-refresh" onclick="syncNow(true)">↻ Update / Refresh</button>
       </div>
       <h1>Direktori Lantai, Unit Kerja & Telepon Security</h1>
-      <p>Terhubung langsung ke Web App Google Sheets Anda. Setiap perubahan data di spreadsheet bisa langsung dimuat ulang kapan saja.</p>
+      <p>Portal kontak internal & pos keamanan 4 gedung KPDJP. Perubahan di Google Sheets otomatis dimuat ulang kapan saja.</p>
     </div>
   </header>
 
-  <section class="kpi-wrap">
-    <div class="container">
-      <div class="kpi-card">
-        <div class="kpi-item">
-          <div class="kpi-label">Total Baris Direktori</div>
-          <div class="kpi-num" id="kpiTotal">-</div>
+  <section class="stats-zone">
+    <div class="wrap">
+      <div class="stats-grid">
+        <div class="stat-tile t-blue">
+          <div class="stat-k">Total Baris Direktori</div>
+          <div class="stat-v" id="sTotal">0</div>
         </div>
-        <div class="kpi-item">
-          <div class="kpi-label">Kontak Security / Pos / Resepsionis</div>
-          <div class="kpi-num" id="kpiSec">-</div>
+        <div class="stat-tile t-amber">
+          <div class="stat-k">Security / Pos / Resepsionis</div>
+          <div class="stat-v" id="sSec">0</div>
         </div>
-        <div class="kpi-item">
-          <div class="kpi-label">Gedung Tercakup</div>
-          <div class="kpi-num">4 Gedung</div>
+        <div class="stat-tile t-teal">
+          <div class="stat-k">Gedung Tercakup</div>
+          <div class="stat-v">4 Gedung</div>
         </div>
-        <div class="kpi-item">
-          <div class="kpi-label">Sinkronisasi Terakhir</div>
-          <div class="kpi-num" id="kpiSync" style="font-size:13.5px; margin-top:6px;">Memuat...</div>
+        <div class="stat-tile t-slate">
+          <div class="stat-k">Update Terakhir</div>
+          <div class="stat-v" id="sUpdated" style="font-size:13.5px; margin-top:6px;">-</div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="filter-sticky">
-    <div class="container">
-      <div class="filter-box">
-        <div class="search-flex">
-          <div class="input-wrap">
-            <span class="input-ico">🔎</span>
+  <section class="sticky-filters">
+    <div class="wrap">
+      <div class="filter-card">
+        <div class="search-row">
+          <div class="search-box">
+            <span class="search-ico">🔍</span>
             <input
               type="search"
               id="qInput"
-              class="search-field"
-              placeholder="Cari bagian, lantai (B2, B1, SB, 1–27), atau nomor..."
-              oninput="render()"
+              class="search-input"
+              placeholder="Cari bagian, lantai (B2, B1, SB, 1–27), atau no. ext..."
+              oninput="renderCards()"
             />
           </div>
-          <select id="floorSelect" class="select-floor" onchange="render()">
+          <select id="floorSelect" class="floor-select" onchange="renderCards()">
             <option value="">Semua Lantai</option>
           </select>
         </div>
 
-        <div class="chips-scroll" id="gedungChips">
-          <button class="chip-filter active" onclick="pickGedung('', this)">Semua Gedung</button>
-          <button class="chip-filter" onclick="pickGedung(&quot;Gd. Mar'ie Muhammad&quot;, this)">Gd. Mar'ie Muhammad</button>
-          <button class="chip-filter" onclick="pickGedung('Gd. Cakti', this)">Gd. Cakti</button>
-          <button class="chip-filter" onclick="pickGedung('Gd. Buddhi', this)">Gd. Buddhi</button>
-          <button class="chip-filter" onclick="pickGedung('Gd. Bhakti', this)">Gd. Bhakti</button>
-          <button class="chip-filter sec-btn" id="btnSecOnly" onclick="toggleSecOnly(this)">🛡️ Khusus Security / Pos</button>
+        <div class="pill-scroll" id="gedungPills">
+          <button class="chip active" onclick="pickGedung('', this)">Semua Gedung</button>
+          <button class="chip" onclick="pickGedung(&quot;Gd. Mar'ie Muhammad&quot;, this)">Gd. Mar'ie Muhammad</button>
+          <button class="chip" onclick="pickGedung('Gd. Cakti', this)">Gd. Cakti</button>
+          <button class="chip" onclick="pickGedung('Gd. Buddhi', this)">Gd. Buddhi</button>
+          <button class="chip" onclick="pickGedung('Gd. Bhakti', this)">Gd. Bhakti</button>
+          <button class="chip sec-chip" id="secOnlyBtn" onclick="toggleSec(this)">🛡️ Khusus Security / Pos</button>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="meta-bar">
-    <div class="container" style="display:flex; justify-content:space-between; width:100%;">
-      <span id="countText">Memuat data...</span>
-      <span>Ketuk nomor untuk salin</span>
+  <div class="info-strip">
+    <div class="wrap" style="display:flex; justify-content:space-between; align-items:center; width:100%; gap:8px; flex-wrap:wrap;">
+      <span id="countInfo">Menyiapkan data...</span>
+      <span id="sourceNotice"></span>
     </div>
   </div>
 
-  <main class="grid-cards" id="cardGrid">
-    <div class="empty">Sedang mengambil data terbaru dari Google Sheets...</div>
-  </main>
+  <main class="cards" id="cardsGrid"></main>
 
   <div class="toast" id="toast">Tersalin</div>
 
   <script>
-    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbw1APsgQSa07w1-IkmQvrA6QStha1xciGEa9f6peXRhNBWwl5fZeyWU0qOB-anVB48a/exec";
-    const CACHE_KEY = "kpdjp_gedung_cache_v1";
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbw1APsgQSa07w1-IkmQvrA6QStha1xciGEa9f6peXRhNBWwl5fZeyWU0qOB-anVB48a/exec";
+    const STORAGE_KEY = "kpdjp_direktori_cache_v2";
 
-    let DATA = [];
-    let selectedGedung = "";
-    let onlySec = false;
+    // Data awal penting agar layar tidak kosong jika izin Web App masih terbatas
+    const FALLBACK_DATA = [
+      { id: "1", gedung: "Gd. Mar'ie Muhammad", lantai: "B2", bagian: "Gudang Spare part KDO", ekstern: "-", internExt: "50009", faximile: "-", keterangan: "", isSecurity: false },
+      { id: "2", gedung: "Gd. Mar'ie Muhammad", lantai: "B2", bagian: "Security Parkiran Motor", ekstern: "-", internExt: "50105", faximile: "-", keterangan: "", isSecurity: true },
+      { id: "3", gedung: "Gd. Mar'ie Muhammad", lantai: "B1", bagian: "Ruang BAS (Building Automation System)", ekstern: "-", internExt: "50001", faximile: "-", keterangan: "", isSecurity: false },
+      { id: "10", gedung: "Gd. Mar'ie Muhammad", lantai: "B1", bagian: "Posko Keamanan (Security KPDJP)", ekstern: "-", internExt: "3318", faximile: "-", keterangan: "", isSecurity: true },
+      { id: "17", gedung: "Gd. Mar'ie Muhammad", lantai: "SB", bagian: "Building Management (Tenant Relation) 1", ekstern: "-", internExt: "50016", faximile: "-", keterangan: "", isSecurity: false },
+      { id: "27", gedung: "Gd. Mar'ie Muhammad", lantai: "Lantai 01", bagian: "Satpam Lobby Galeri", ekstern: "-", internExt: "50026", faximile: "-", keterangan: "", isSecurity: true },
+      { id: "473", gedung: "Gd. Mar'ie Muhammad", lantai: "Area Pos Security", bagian: "POS 3", ekstern: "-", internExt: "50031", faximile: "-", keterangan: "", isSecurity: true },
+      { id: "474", gedung: "Gd. Mar'ie Muhammad", lantai: "Area Pos Security", bagian: "POS 4", ekstern: "-", internExt: "3316", faximile: "-", keterangan: "", isSecurity: true },
+      { id: "1", gedung: "Gd. Cakti", lantai: "Lantai 01", bagian: "Control Room / Teknisi A1", ekstern: "-", internExt: "20101", faximile: "-", keterangan: "", isSecurity: true },
+      { id: "2", gedung: "Gd. Cakti", lantai: "Lantai 01", bagian: "Security Lobby", ekstern: "-", internExt: "20199", faximile: "-", keterangan: "", isSecurity: true },
+      { id: "3", gedung: "Gd. Cakti", lantai: "Lantai 01", bagian: "Receptionist", ekstern: "-", internExt: "20100", faximile: "-", keterangan: "", isSecurity: true },
+      { id: "1", gedung: "Gd. Buddhi", lantai: "Lantai 01", bagian: "Klinik", ekstern: "-", internExt: "70112", faximile: "-", keterangan: "", isSecurity: false },
+      { id: "2", gedung: "Gd. Buddhi", lantai: "Lantai 01", bagian: "Receptionist", ekstern: "-", internExt: "70111", faximile: "-", keterangan: "", isSecurity: true },
+      { id: "1", gedung: "Gd. Bhakti", lantai: "Lantai 01", bagian: "Resepsionis", ekstern: "-", internExt: "3400", faximile: "-", keterangan: "", isSecurity: true },
+      { id: "2", gedung: "Gd. Bhakti", lantai: "Lantai 01", bagian: "Ruang CCTV", ekstern: "-", internExt: "2125", faximile: "-", keterangan: "", isSecurity: true },
+      { id: "4", gedung: "Gd. Bhakti", lantai: "Lantai 02", bagian: "Data Center", ekstern: "52903835", internExt: "3434", faximile: "-", keterangan: "", isSecurity: false }
+    ];
 
-    function notify(msg) {
+    let ITEMS = [];
+    let gedungAktif = "";
+    let securityOnly = false;
+
+    function toast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      clearTimeout(window._t);
-      window._t = setTimeout(() => el.classList.remove("show"), 1800);
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
     }
 
-    function copyVal(label, val) {
+    function copyText(label, val) {
       if (!val || val === "-") return;
       const clean = String(val).replace(/\*+$/, "").trim();
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(clean).then(() => notify(`${label} ${clean} disalin`));
+        navigator.clipboard.writeText(clean).then(() => toast(`${label}: ${clean} disalin`));
       } else {
-        const inp = document.createElement("input");
-        inp.value = clean;
-        document.body.appendChild(inp);
-        inp.select();
+        const tmp = document.createElement("input");
+        tmp.value = clean;
+        document.body.appendChild(tmp);
+        tmp.select();
         document.execCommand("copy");
-        document.body.removeChild(inp);
-        notify(`${label} ${clean} disalin`);
+        document.body.removeChild(tmp);
+        toast(`${label}: ${clean} disalin`);
       }
     }
 
@@ -517,152 +585,202 @@
         .replace(/"/g, "&quot;");
     }
 
-    function pickGedung(g, btn) {
-      selectedGedung = g;
-      document.querySelectorAll("#gedungChips .chip-filter:not(.sec-btn)").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      fillFloors();
-      render();
+    function setLiveBadge(mode, text) {
+      const dot = document.getElementById("connDot");
+      const lbl = document.getElementById("connLabel");
+      lbl.textContent = text;
+      dot.classList.toggle("warn", mode !== "live");
     }
 
-    function toggleSecOnly(btn) {
-      onlySec = !onlySec;
-      btn.classList.toggle("active", onlySec);
-      render();
+    function pickGedung(g, btn) {
+      gedungAktif = g;
+      document.querySelectorAll("#gedungPills .chip:not(.sec-chip)").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      fillFloors();
+      renderCards();
+    }
+
+    function toggleSec(btn) {
+      securityOnly = !securityOnly;
+      btn.classList.toggle("active", securityOnly);
+      renderCards();
     }
 
     function fillFloors() {
       const sel = document.getElementById("floorSelect");
       const prev = sel.value;
-      const src = selectedGedung ? DATA.filter(x => x.gedung === selectedGedung) : DATA;
-      const floors = [...new Set(src.map(x => x.lantai).filter(Boolean))];
+      const base = gedungAktif ? ITEMS.filter(x => x.gedung === gedungAktif) : ITEMS;
+      const floors = [...new Set(base.map(x => x.lantai).filter(Boolean))];
       sel.innerHTML = '<option value="">Semua Lantai</option>' +
         floors.map(f => `<option value="${esc(f)}">${esc(f)}</option>`).join("");
       if (floors.includes(prev)) sel.value = prev;
     }
 
-    function render() {
+    function gedungClass(g) {
+      const low = String(g || "").toLowerCase();
+      if (low.indexOf("cakti") !== -1) return "gedung-cakti";
+      if (low.indexOf("buddhi") !== -1) return "gedung-buddhi";
+      if (low.indexOf("bhakti") !== -1) return "gedung-bhakti";
+      return "";
+    }
+
+    function renderCards() {
       const q = (document.getElementById("qInput").value || "").trim().toLowerCase();
       const fl = document.getElementById("floorSelect").value || "";
 
-      const rows = DATA.filter(item => {
-        if (selectedGedung && item.gedung !== selectedGedung) return false;
-        if (fl && item.lantai !== fl) return false;
-        if (onlySec && !item.isSecurity) return false;
+      const rows = ITEMS.filter(it => {
+        if (gedungAktif && it.gedung !== gedungAktif) return false;
+        if (fl && it.lantai !== fl) return false;
+        if (securityOnly && !it.isSecurity) return false;
         if (!q) return true;
-        const text = [
-          item.gedung, item.lantai, item.bagian,
-          item.ekstern, item.internExt, item.faximile, item.keterangan
-        ].join(" ").toLowerCase();
-        return text.indexOf(q) !== -1;
+        const hay = [it.gedung, it.lantai, it.bagian, it.ekstern, it.internExt, it.faximile, it.keterangan]
+          .join(" ")
+          .toLowerCase();
+        return hay.indexOf(q) !== -1;
       });
 
-      document.getElementById("countText").textContent = `Menampilkan ${rows.length} dari ${DATA.length} data`;
-      const grid = document.getElementById("cardGrid");
+      document.getElementById("countInfo").textContent = `Menampilkan ${rows.length} dari ${ITEMS.length} baris`;
+      const grid = document.getElementById("cardsGrid");
 
       if (!rows.length) {
-        grid.innerHTML = '<div class="empty">Data tidak ditemukan. Coba ubah kata kunci atau filter gedung.</div>';
+        grid.innerHTML = '<div class="empty">Tidak ada data yang cocok dengan filter saat ini.</div>';
         return;
       }
 
-      grid.innerHTML = rows.map(item => {
+      grid.innerHTML = rows.map(it => {
         const btns = [];
-        if (item.internExt && item.internExt !== "-") {
-          btns.push(`<button class="tel-btn ext-main" onclick="copyVal('Ext.', '${esc(item.internExt)}')">📞 Ext: ${esc(item.internExt)}</button>`);
+        if (it.internExt && it.internExt !== "-") {
+          btns.push(`<button class="num-btn main-ext" onclick="copyText('Ext.', '${esc(it.internExt)}')">📞 Ext: ${esc(it.internExt)}</button>`);
         }
-        if (item.ekstern && item.ekstern !== "-") {
-          btns.push(`<button class="tel-btn" onclick="copyVal('Ekstern', '${esc(item.ekstern)}')">☎️ Ekstern: ${esc(item.ekstern)}</button>`);
+        if (it.ekstern && it.ekstern !== "-") {
+          btns.push(`<button class="num-btn" onclick="copyText('Ekstern', '${esc(it.ekstern)}')">☎️ Ekstern: ${esc(it.ekstern)}</button>`);
         }
-        if (item.faximile && item.faximile !== "-") {
-          btns.push(`<button class="tel-btn" onclick="copyVal('Fax', '${esc(item.faximile)}')">📠 Fax: ${esc(item.faximile)}</button>`);
+        if (it.faximile && it.faximile !== "-") {
+          btns.push(`<button class="num-btn" onclick="copyText('Fax', '${esc(it.faximile)}')">📠 Fax: ${esc(it.faximile)}</button>`);
         }
 
         return `
-          <article class="card ${item.isSecurity ? "sec-card" : ""}">
+          <article class="card ${gedungClass(it.gedung)} ${it.isSecurity ? "sec-card" : ""}">
             <div>
-              <div class="badge-row">
+              <div class="card-top">
                 <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                  <span class="b-gedung">${esc(item.gedung)}</span>
-                  <span class="b-lantai">${esc(item.lantai)}</span>
+                  <span class="tag-g">${esc(it.gedung)}</span>
+                  <span class="tag-l">${esc(it.lantai)}</span>
                 </div>
-                ${item.isSecurity ? '<span class="b-sec">SECURITY / POS</span>' : ""}
+                ${it.isSecurity ? '<span class="tag-s">SECURITY / POS</span>' : ""}
               </div>
-              <div class="card-title">${esc(item.bagian)}</div>
-              ${item.keterangan ? `<div class="card-sub">${esc(item.keterangan)}</div>` : ""}
+              <div class="bagian-name">${esc(it.bagian)}</div>
+              ${it.keterangan ? `<div class="ket-text">${esc(it.keterangan)}</div>` : ""}
             </div>
-            <div class="tel-group">
-              ${btns.length ? btns.join("") : '<span class="card-sub">Belum ada nomor tercatat</span>'}
+            <div class="num-row">
+              ${btns.length ? btns.join("") : '<span class="ket-text">Nomor belum tercatat</span>'}
             </div>
           </article>
         `;
       }).join("");
     }
 
-    function onLoaded(payload) {
-      if (!payload || !Array.isArray(payload.items)) return;
-      DATA = payload.items;
-      try { localStorage.setItem(CACHE_KEY, JSON.stringify(payload)); } catch (e) {}
-      document.getElementById("kpiTotal").textContent = DATA.length;
-      document.getElementById("kpiSec").textContent = DATA.filter(x => x.isSecurity).length;
-      document.getElementById("kpiSync").textContent = payload.updatedAt || "-";
+    function applyData(payload, isLive) {
+      if (!payload || !Array.isArray(payload.items) || !payload.items.length) return false;
+      ITEMS = payload.items;
+      document.getElementById("sTotal").textContent = ITEMS.length;
+      document.getElementById("sSec").textContent = ITEMS.filter(x => x.isSecurity).length;
+      document.getElementById("sUpdated").textContent = payload.updatedAt || "Lokal";
+
+      const notice = document.getElementById("sourceNotice");
+      if (isLive) {
+        setLiveBadge("live", "KPDJP • Terhubung Google Sheets");
+        notice.innerHTML = "";
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(payload)); } catch (e) {}
+      } else {
+        setLiveBadge("warn", "KPDJP • Mode Cache / Awal");
+        notice.innerHTML = '<span class="status-note">Cek izin Web App Apps Script = Anyone jika data live belum masuk</span>';
+      }
+
       fillFloors();
-      render();
+      renderCards();
+      return true;
     }
 
-    function fetchJsonp(url) {
+    function tryJsonp(url) {
       return new Promise((resolve, reject) => {
-        const cbName = "kpdjp_cb_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
-        const script = document.createElement("script");
+        const cb = "kpdjpCb_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+        const s = document.createElement("script");
         const sep = url.indexOf("?") === -1 ? "?" : "&";
-        window[cbName] = function (data) {
+        const timer = setTimeout(() => {
+          cleanup();
+          reject(new Error("Timeout JSONP"));
+        }, 8000);
+
+        function cleanup() {
+          clearTimeout(timer);
+          try { delete window[cb]; } catch (e) {}
+          if (s.parentNode) s.parentNode.removeChild(s);
+        }
+
+        window[cb] = function (data) {
           cleanup();
           resolve(data);
         };
-        function cleanup() {
-          delete window[cbName];
-          if (script.parentNode) script.parentNode.removeChild(script);
-        }
-        script.onerror = function () {
+
+        s.onerror = function () {
           cleanup();
-          reject(new Error("Gagal memuat JSONP dari Apps Script"));
+          reject(new Error("JSONP diblokir atau Web App belum diizinkan untuk Anyone"));
         };
-        script.src = `${url}${sep}callback=${cbName}&_t=${Date.now()}`;
-        document.body.appendChild(script);
+
+        s.src = `${url}${sep}callback=${cb}&_=${Date.now()}`;
+        document.body.appendChild(s);
       });
     }
 
-    function loadData(manual) {
-      if (manual) notify("Menyinkronkan data terbaru...");
-      const url = `${GAS_WEBAPP_URL}?_t=${Date.now()}`;
+    function syncNow(manual) {
+      if (manual) toast("Menyinkronkan data dari Google Sheets...");
+      const endpoint = `${GAS_URL}?_=${Date.now()}`;
 
-      fetch(url, { cache: "no-store" })
-        .then(res => {
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          return res.json();
+      fetch(endpoint, { cache: "no-store" })
+        .then(r => {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
         })
-        .then(onLoaded)
+        .then(data => {
+          if (!applyData(data, true)) {
+            throw new Error("Data kosong");
+          }
+          if (manual) toast("Data berhasil diperbarui dari Google Sheets");
+        })
         .catch(() => {
-          fetchJsonp(GAS_WEBAPP_URL)
-            .then(onLoaded)
-            .catch(err => {
-              if (!DATA.length) {
-                document.getElementById("cardGrid").innerHTML =
-                  `<div class="empty">Gagal mengambil data: ${esc(err.message || err)}. Pastikan deployment Web App diatur ke <b>Anyone</b>.</div>`;
-              } else {
-                notify("Gagal sinkronisasi baru, menampilkan data tersimpan");
+          tryJsonp(GAS_URL)
+            .then(data => {
+              if (!applyData(data, true)) {
+                throw new Error("Data kosong");
               }
+              if (manual) toast("Data berhasil diperbarui dari Google Sheets");
+            })
+            .catch(() => {
+              if (!ITEMS.length) {
+                applyData({ items: FALLBACK_DATA, updatedAt: "Data Awal" }, false);
+              } else {
+                setLiveBadge("warn", "KPDJP • Menampilkan Cache");
+              }
+              if (manual) toast("Pastikan Web App Apps Script diset ke Anyone");
             });
         });
     }
 
     window.addEventListener("DOMContentLoaded", () => {
+      let loadedFromCache = false;
       try {
-        const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
-        if (cached && Array.isArray(cached.items) && cached.items.length) {
-          onLoaded(cached);
+        const rawCache = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (rawCache && Array.isArray(rawCache.items) && rawCache.items.length) {
+          loadedFromCache = applyData(rawCache, false);
         }
       } catch (e) {}
-      loadData(false);
+
+      if (!loadedFromCache) {
+        applyData({ items: FALLBACK_DATA, updatedAt: "Data Awal" }, false);
+      }
+
+      syncNow(false);
     });
   </script>
 </body>
