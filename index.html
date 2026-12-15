@@ -622,8 +622,6 @@
 
     }
 
-    /* Header Kartu Gedung disusun vertikal agar judul & badge tidak saling dorong atau meluber keluar kartu */
-
     .card-header {
 
       display: flex;
@@ -734,9 +732,15 @@
 
     }
 
+    .meta-item.full-span {
+
+      grid-column: 1 / -1;
+
+    }
+
     .meta-item span { display: block; color: var(--muted); font-size: 10.5px; font-weight: 600; margin-bottom: 3px; }
 
-    .meta-item strong { color: var(--djp-blue); font-weight: 700; font-size: 12.5px; line-height: 1.35; word-break: break-word; }
+    .meta-item strong { color: var(--djp-blue); font-weight: 700; font-size: 12.5px; line-height: 1.4; word-break: break-word; white-space: pre-line; }
 
 
 
@@ -1326,8 +1330,6 @@
 
     button:focus-visible, input:focus-visible { outline: 3px solid var(--djp-gold); outline-offset: 2px; }
 
-    /* Outline kuning hanya tampil rapi pada blok elemen utama saat mode Ubah Teks diaktifkan */
-
     body.ubah-teks :is(.badge-djp, .hero h1, .hero p, #searchInput, .tab-btn, .bnav-item, .btn-refresh, .stat-card, .meta-item, .section-heading, .emergency-box li, .bldg-toolbar-title, .bldg-pill-btn) {
 
       outline: 1.5px dashed var(--djp-gold);
@@ -1744,7 +1746,7 @@
 
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzc0nPXTwBLjJ3JyvmppECfetKwSzahP-IRq-LwE4Zl_sc-HBmTTX0AFFkSrxaCELzpfw/exec";
 
-    const CACHE_STORAGE_KEY = "kpdjp_buku_saku_cache_v11";
+    const CACHE_STORAGE_KEY = "kpdjp_buku_saku_cache_v12";
 
     const SESSION_STORAGE_KEY = "kpdjp_bm_session_v2";
 
@@ -1842,8 +1844,6 @@
 
 
 
-    /* Pembersih nilai sheet agar placeholder mentah tidak muncul */
-
     function isPlaceholderValue(val) {
 
       const s = String(val ?? "").trim();
@@ -1937,6 +1937,236 @@
 
 
       return filtered.join(" • ") || "-";
+
+    }
+
+
+
+    /* Ekstraktor rincian Lift & Escalator dari profil_row maupun profil_extra / buildingSpecs */
+
+    function getBuildingLiftData(buildingName, secProfil, rowCells) {
+
+      const liftP = cleanVal(getField(secProfil, rowCells, ["lift penumpang", "penumpang"], 5), "", "");
+
+      const catLiftP = cleanVal(getField(secProfil, rowCells, ["catatan lift penumpang"], 17), "", "");
+
+      const liftS = cleanVal(getField(secProfil, rowCells, ["lift servis", "servis"], 6), "", "");
+
+      const catLiftS = cleanVal(getField(secProfil, rowCells, ["catatan lift servis"], 18), "", "");
+
+      const eskalator = cleanVal(getField(secProfil, rowCells, ["eskalator"], 12), "", "");
+
+
+
+      let rawTitle = "";
+
+      let rawDetail = "";
+
+      let sheetRef = null;
+
+
+
+      // 1. Cek dari db.buildingSpecs[buildingName] jika tersedia dari Apps Script
+
+      const specsMap = (db && db.buildingSpecs) || {};
+
+      const matchedKey = Object.keys(specsMap).find(k =>
+
+        k.toLowerCase() === String(buildingName || "").toLowerCase() ||
+
+        k.toLowerCase().includes(String(buildingName || "").replace(/gedung /i, "").toLowerCase())
+
+      );
+
+      if (matchedKey && Array.isArray(specsMap[matchedKey])) {
+
+        const liftSpec = specsMap[matchedKey].find(sp => /lift|escalator|eskalator/i.test(String(sp.parameter || "")));
+
+        if (liftSpec) {
+
+          rawTitle = liftSpec.parameter || "";
+
+          rawDetail = [liftSpec.nilai, liftSpec.catatan].filter(v => v && !isPlaceholderValue(v)).join("\n");
+
+          sheetRef = { sheetName: liftSpec.sheetName, rowIndex: liftSpec.rowIndex };
+
+        }
+
+      }
+
+
+
+      // 2. Fallback cek dari secProfil.extra (baris Profil Teknis seperti "Sistem Lift & Escalator (13 Lift + 4 Escalator)")
+
+      if (!rawDetail) {
+
+        const shortName = String(buildingName || "").replace(/gedung /i, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
+        const extraMatch = ((secProfil && secProfil.extra) || []).find(ex => {
+
+          const joined = (ex.cells || []).join(" ");
+
+          const sheetLow = String(ex.sheetName || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
+          const isSameBuilding = (shortName && sheetLow.includes(shortName)) ||
+
+            joined.toLowerCase().replace(/[^a-z0-9]/g, "").includes(shortName);
+
+          return isSameBuilding && /sistem lift|escalator|lift no\.|lift high zone|lift low zone/i.test(joined);
+
+        });
+
+        if (extraMatch) {
+
+          const ec = extraMatch.cells || [];
+
+          rawTitle = getField(extraMatch, ec, ["parameter", "komponen", "nama"], 0) || ec[1] || ec[0] || "";
+
+          const candidates = ec.slice(1).map(v => String(v || "").trim()).filter(v =>
+
+            v && v !== rawTitle && !isPlaceholderValue(v) && !/^profil dimensi fisik/i.test(v)
+
+          );
+
+          rawDetail = candidates.join("\n");
+
+          sheetRef = { sheetName: extraMatch.sheetName, rowIndex: extraMatch.rowIndex };
+
+        }
+
+      }
+
+
+
+      // 3. Pecah rincian bullet (• Lift No. 1–4: ..., • Escalator No. 1–4: ...) menjadi daftar item rapi
+
+      const bulletLines = [];
+
+      if (rawDetail) {
+
+        rawDetail
+
+          .split(/\n|(?=•\s*Lift)|(?=•\s*Escalator)|(?=•\s*Eskalator)/i)
+
+          .map(s => s.replace(/^[•\-–]\s*/, "").trim())
+
+          .filter(Boolean)
+
+          .forEach(line => {
+
+            const colonIdx = line.indexOf(":");
+
+            if (colonIdx > 0 && colonIdx < 45) {
+
+              bulletLines.push({
+
+                label: line.slice(0, colonIdx).trim(),
+
+                value: line.slice(colonIdx + 1).trim()
+
+              });
+
+            } else {
+
+              bulletLines.push({
+
+                label: /escalator|eskalator/i.test(line) ? "Escalator" : "Unit Lift",
+
+                value: line
+
+              });
+
+            }
+
+          });
+
+      }
+
+
+
+      // Hitung ringkasan unit jika kolom angka belum terpisah di sheet
+
+      let summaryPassenger = liftP ? `${liftP} Unit${catLiftP ? ` (${catLiftP})` : ""}` : "";
+
+      let summaryService = liftS ? `${liftS} Unit${catLiftS ? ` (${catLiftS})` : ""}` : "";
+
+      let summaryEscalator = eskalator ? `${eskalator} Unit` : "";
+
+
+
+      if (!summaryPassenger && rawTitle) {
+
+        const mLift = rawTitle.match(/(\d+)\s*Lift/i);
+
+        if (mLift) summaryPassenger = `${mLift[1]} Unit Total (Lihat rincian di bawah)`;
+
+      }
+
+      if (!summaryEscalator && rawTitle) {
+
+        const mEsc = rawTitle.match(/(\d+)\s*Esc?alator/i);
+
+        if (mEsc) summaryEscalator = `${mEsc[1]} Unit`;
+
+      }
+
+
+
+      return {
+
+        rawTitle,
+
+        rawDetail,
+
+        bulletLines,
+
+        summaryPassenger,
+
+        summaryService,
+
+        summaryEscalator,
+
+        sheetRef
+
+      };
+
+    }
+
+
+
+    function renderLiftMetaItemsHtml(liftInfo) {
+
+      if (liftInfo.bulletLines && liftInfo.bulletLines.length) {
+
+        let out = "";
+
+        if (liftInfo.rawTitle) {
+
+          out += `<div class="meta-item full-span"><span>Ringkasan Sistem Lift & Escalator</span><strong>${esc(liftInfo.rawTitle)}</strong></div>`;
+
+        }
+
+        liftInfo.bulletLines.forEach(item => {
+
+          out += `<div class="meta-item"><span>${esc(item.label)}</span><strong>${esc(item.value)}</strong></div>`;
+
+        });
+
+        return out;
+
+      }
+
+
+
+      return `
+
+        <div class="meta-item"><span>Lift Penumpang</span><strong>${liftInfo.summaryPassenger ? esc(liftInfo.summaryPassenger) : `<span class="empty-hint">Belum diisi</span>`}</strong></div>
+
+        <div class="meta-item"><span>Lift Servis / Barang</span><strong>${liftInfo.summaryService ? esc(liftInfo.summaryService) : `<span class="empty-hint">Belum diisi</span>`}</strong></div>
+
+        ${liftInfo.summaryEscalator ? `<div class="meta-item"><span>Eskalator</span><strong>${esc(liftInfo.summaryEscalator)}</strong></div>` : ""}
+
+      `;
 
     }
 
@@ -2416,10 +2646,6 @@
 
       const kap = cleanVal(getField(secProfil, c, ["kapasitas"], 4), "Orang", "");
 
-      const liftP = cleanVal(getField(secProfil, c, ["lift penumpang", "penumpang"], 5), "Unit", "");
-
-      const liftS = cleanVal(getField(secProfil, c, ["lift servis", "servis"], 6), "Unit", "");
-
       const pMobil = cleanVal(getField(secProfil, c, ["parkir mobil", "mobil"], 7), "Mobil", "-");
 
       const pMotor = cleanVal(getField(secProfil, c, ["parkir motor", "motor"], 8), "Motor", "-");
@@ -2429,6 +2655,8 @@
       const desc = cleanBuildingDesc(getField(secProfil, c, ["fungsi", "keterangan", "catatan"], 10));
 
       const kelistrikanSheet = extractElectricalInfo(secProfil, c);
+
+      const liftInfo = getBuildingLiftData(namaGedung, secProfil, c);
 
 
 
@@ -2451,8 +2679,6 @@
 
 
       if (showSpec && bldgRow) {
-
-        const eskalatorVal = cleanVal(getField(secProfil, c, ["eskalator"], 12), "Unit", "");
 
         const hvacVal = cleanVal(getField(secProfil, c, ["hvac"], 13), "", "");
 
@@ -2496,11 +2722,7 @@
 
                 <div class="meta-item"><span>Parkir Mobil / Motor</span><strong>${esc(pMobil)} • ${esc(pMotor)}</strong></div>
 
-                ${liftP ? `<div class="meta-item"><span>Lift Penumpang</span><strong>${esc(liftP)}</strong></div>` : ""}
-
-                ${liftS ? `<div class="meta-item"><span>Lift Barang / Servis</span><strong>${esc(liftS)}</strong></div>` : ""}
-
-                ${eskalatorVal ? `<div class="meta-item"><span>Eskalator</span><strong>${esc(eskalatorVal)}</strong></div>` : ""}
+                ${liftInfo.rawTitle ? `<div class="meta-item full-span"><span>Lift & Escalator</span><strong>${esc(liftInfo.rawTitle)}</strong></div>` : ""}
 
                 ${hvacVal ? `<div class="meta-item"><span>Sistem Pendingin (HVAC)</span><strong>${esc(hvacVal)}</strong></div>` : ""}
 
@@ -2750,15 +2972,19 @@
 
               <div class="card-header">
 
-                <div class="card-title">${esc(namaGedung)}</div>
+                <div class="card-title-row">
+
+                  <div class="card-title">${esc(namaGedung)}</div>
+
+                  ${liftInfo.rawTitle ? `<span class="pill gold">${esc(liftInfo.rawTitle)}</span>` : ""}
+
+                </div>
 
               </div>
 
               <div class="meta-list">
 
-                <div class="meta-item"><span>Lift Penumpang</span><strong>${esc(liftP || "Belum diisi")}</strong></div>
-
-                <div class="meta-item"><span>Lift Servis</span><strong>${esc(liftS || "Belum diisi")}</strong></div>
+                ${renderLiftMetaItemsHtml(liftInfo)}
 
               </div>
 
@@ -3124,9 +3350,13 @@
 
         const kapVal = cleanVal(getField(sec, c, ["kapasitas"], 4), "Orang", "");
 
-        const liftPVal = cleanVal(getField(sec, c, ["lift penumpang", "penumpang"], 5), "", "-");
+        const liftInfo = getBuildingLiftData(nama, sec, c);
 
-        const liftSVal = cleanVal(getField(sec, c, ["lift servis", "servis"], 6), "", "-");
+        const liftSummaryText = liftInfo.rawTitle
+
+          ? liftInfo.rawTitle
+
+          : `${cleanVal(getField(sec, c, ["lift penumpang", "penumpang"], 5), "", "-")} Penumpang • ${cleanVal(getField(sec, c, ["lift servis", "servis"], 6), "", "-")} Servis`;
 
         const pMobilVal = cleanVal(getField(sec, c, ["parkir mobil", "mobil"], 7), "", "-");
 
@@ -3178,7 +3408,7 @@
 
                 <div class="meta-item"><span>Kapasitas Penghuni</span><strong>${kapVal ? esc(kapVal) : `<span class="empty-hint">Belum diisi</span>`}</strong></div>
 
-                <div class="meta-item"><span>Lift Penumpang / Servis</span><strong>${esc(liftPVal)} Penumpang • ${esc(liftSVal)} Servis</strong></div>
+                <div class="meta-item"><span>Lift & Escalator</span><strong>${esc(liftSummaryText)}</strong></div>
 
                 <div class="meta-item"><span>Parkir Mobil / Motor</span><strong>${esc(pMobilVal)} Mobil • ${esc(pMotorVal)} Motor</strong></div>
 
@@ -4046,7 +4276,7 @@
 
       div.className = "extra-row form-group";
 
-      div.innerHTML = `<input class="x-label" placeholder="Nama kolom, mis. Merek / Kapasitas" value="${esc(label)}">
+      div.innerHTML = `<input class="x-label" placeholder="Nama kolom, mis. Lift VIP / Kapasitas" value="${esc(label)}">
 
         <input class="x-nilai" placeholder="Isi" value="${esc(nilai)}">
 
@@ -4130,7 +4360,7 @@
 
       document.getElementById("editModalSub").textContent = isLiftOnly
 
-        ? `Tambahkan informasi detail lift untuk ${namaGedung}`
+        ? `Tambahkan atau ubah item detail lift untuk ${namaGedung}`
 
         : `Sheet: ${activeEditContext.sheetName} • Kolom hijau ditandai siap diisi/diedit langsung`;
 
@@ -4414,7 +4644,7 @@
 
 
 
-    const TEKS_KEY = "kpdjp_teks_web_v11";
+    const TEKS_KEY = "kpdjp_teks_web_v12";
 
     const TEKS_SELECTOR = ".side-label,.side-head b,.side-head span,.badge-djp,.hero h1,.hero p,.tab-btn,.bnav-item,.btn-refresh,.stat-label,.stat-sub,.meta-item span,.section-heading,.emergency-box li,.bldg-toolbar-title,.bldg-pill-btn";
 
@@ -4804,15 +5034,9 @@
 
         if (!cocokGedung(nama)) return;
 
-        const liftP = cleanVal(getField(sec, c, ["lift penumpang", "penumpang"], 5), "Unit", "-");
 
-        const catLiftP = cleanVal(getField(sec, c, ["catatan lift penumpang"], 17), "", "");
 
-        const liftS = cleanVal(getField(sec, c, ["lift servis", "servis"], 6), "Unit", "-");
-
-        const catLiftS = cleanVal(getField(sec, c, ["catatan lift servis"], 18), "", "");
-
-        const eskalator = cleanVal(getField(sec, c, ["eskalator"], 12), "Unit", "");
+        const liftInfo = getBuildingLiftData(nama, sec, c);
 
         const hvac = cleanVal(getField(sec, c, ["hvac"], 13), "", "");
 
@@ -4838,15 +5062,13 @@
 
               </div>
 
+              ${liftInfo.rawTitle ? `<span class="pill gold">${esc(liftInfo.rawTitle)}</span>` : ""}
+
             </div>
 
             <div class="meta-list">
 
-              <div class="meta-item"><span>Lift Penumpang</span><strong>${esc(liftP)} ${catLiftP ? `(${esc(catLiftP)})` : ""}</strong></div>
-
-              <div class="meta-item"><span>Lift Barang / Servis</span><strong>${esc(liftS)} ${catLiftS ? `(${esc(catLiftS)})` : ""}</strong></div>
-
-              ${eskalator ? `<div class="meta-item"><span>Eskalator</span><strong>${esc(eskalator)}</strong></div>` : ""}
+              ${renderLiftMetaItemsHtml(liftInfo)}
 
               ${hvac ? `<div class="meta-item"><span>Sistem Pendingin (HVAC)</span><strong>${esc(hvac)}</strong></div>` : ""}
 
