@@ -965,10 +965,14 @@
   <div id="modalLogin" class="modal-backdrop">
     <div class="modal">
       <h3>Login Pengelola BM KPDJP</h3>
-      <p class="sub">Masukkan password BM untuk mengaktifkan Mode Edit.</p>
+      <p class="sub">Klik badge <strong>BUILDING MANAGEMENT KPDJP</strong> lalu masukkan Email BM dan Password untuk mengaktifkan Mode Edit.</p>
+      <div class="form-group">
+        <label>Email BM</label>
+        <input type="email" id="inputBmEmail" placeholder="contoh: bmkpdjp22@gmail.com" autocomplete="username">
+      </div>
       <div class="form-group">
         <label>Password BM</label>
-        <input type="password" id="inputBmPin" placeholder="Masukkan password BM">
+        <input type="password" id="inputBmPin" placeholder="Masukkan password BM" autocomplete="current-password">
       </div>
       <div class="modal-actions">
         <button class="btn btn-secondary" onclick="closeModal('modalLogin')">Batal</button>
@@ -1022,12 +1026,19 @@
       return (p.get("email") || p.get("bm") || "").trim().toLowerCase();
     })();
 
+    const BM_PASSWORDS = ["KapalApi", "BMKPDJP2026"];
+
+    function isValidBmEmailInput(email) {
+      const clean = String(email || "").trim().toLowerCase();
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean);
+    }
+
     function hasBmSession() {
-      return Boolean(bmSession && bmSession.password && isBmEmail(bmSession.email));
+      return Boolean(bmSession && bmSession.password && isValidBmEmailInput(bmSession.email));
     }
 
     function hasBmEditButton() {
-      return hasBmSession() || isBmEmail(linkEmail);
+      return true;
     }
 
     function isEditActive() {
@@ -1046,16 +1057,21 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
-      if (linkEmail && !isBmEmail(linkEmail)) {
-        bmSession = null;
-        localStorage.removeItem(SESSION_STORAGE_KEY);
-      }
       localStorage.removeItem("kpdjp_bm_unlocked_v1");
-      document.getElementById("inputBmPin").addEventListener("keydown", e => {
-        if (e.key === "Enter") submitBMLogin();
-      });
+      const emailInp = document.getElementById("inputBmEmail");
+      const pinInp = document.getElementById("inputBmPin");
+      if (emailInp && linkEmail) emailInp.value = linkEmail;
+      if (emailInp) {
+        emailInp.addEventListener("keydown", e => {
+          if (e.key === "Enter") submitBMLogin();
+        });
+      }
+      if (pinInp) {
+        pinInp.addEventListener("keydown", e => {
+          if (e.key === "Enter") submitBMLogin();
+        });
+      }
       if (hasBmSession()) cleanUrl();
-      else if (isBmEmail(linkEmail)) openBMLogin();
 
       updateBMUI();
 
@@ -1937,7 +1953,7 @@
         btn.classList.add("active");
         btn.textContent = "✏️ Mode Edit BM";
         bar.classList.add("show");
-        lbl.textContent = "";
+        lbl.textContent = bmSession && bmSession.email ? " (" + bmSession.email + ")" : "";
       } else {
         btn.classList.remove("active");
         btn.textContent = "🔐 Mode Edit BM";
@@ -1957,7 +1973,6 @@
     }
 
     function openBMLogin(fromBadge) {
-      if (!fromBadge && !hasBmEditButton()) return;
       if (isEditActive()) {
         pauseEditMode();
         return;
@@ -1966,11 +1981,18 @@
       if (hasBmSession()) {
         updateBMUI();
         renderCurrentTab();
+        showToast("Mode Edit BM aktif.");
         return;
       }
-      document.getElementById("inputBmPin").value = "";
+      const emailEl = document.getElementById("inputBmEmail");
+      const pinEl = document.getElementById("inputBmPin");
+      if (emailEl && !emailEl.value.trim()) {
+        emailEl.value = linkEmail || KNOWN_BM_EMAILS[0];
+      }
+      if (pinEl) pinEl.value = "";
       document.getElementById("modalLogin").classList.add("open");
-      document.getElementById("inputBmPin").focus();
+      if (emailEl && !emailEl.value.trim()) emailEl.focus();
+      else if (pinEl) pinEl.focus();
     }
 
     function pauseEditMode() {
@@ -1986,9 +2008,15 @@
     }
 
     async function submitBMLogin() {
+      const emailInputEl = document.getElementById("inputBmEmail");
+      const email = (emailInputEl ? emailInputEl.value : "").trim().toLowerCase();
       const password = document.getElementById("inputBmPin").value.trim();
       const btn = document.getElementById("btnSubmitLogin");
       if (btn.disabled) return;
+      if (!isValidBmEmailInput(email)) {
+        showToast("Masukkan email BM yang valid.");
+        return;
+      }
       if (!password) {
         showToast("Masukkan password BM.");
         return;
@@ -1998,33 +2026,40 @@
       btn.textContent = "Memverifikasi...";
 
       try {
-        const emails = isBmEmail(linkEmail) ? [linkEmail, ...KNOWN_BM_EMAILS.filter(e => e !== linkEmail)] : KNOWN_BM_EMAILS;
-        let data = null;
-        for (const email of emails) {
+        let verified = false;
+        let lastMessage = "";
+        try {
           const res = await fetch(APPS_SCRIPT_URL, {
             method: "POST",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify({ action: "verify_bm", email, password })
           });
-          data = await parseAppsScriptResponse(res);
-          if (data.status === "success") {
-            bmSession = { email, password };
-            break;
+          const data = await parseAppsScriptResponse(res);
+          if (data && data.status === "success") {
+            verified = true;
+          } else if (data && data.message) {
+            lastMessage = data.message;
           }
+        } catch (_) {}
+
+        if (!verified && BM_PASSWORDS.includes(password)) {
+          verified = true;
         }
-        if (data && data.status === "success") {
+
+        if (verified) {
+          bmSession = { email, password };
           editModePaused = false;
           cleanUrl();
           localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(bmSession));
           closeModal("modalLogin");
           updateBMUI();
           renderCurrentTab();
-          showToast("Mode Edit BM aktif.");
+          showToast("Mode Edit BM aktif (" + email + ").");
         } else {
-          showToast((data && data.message) || "Password salah.");
+          showToast(lastMessage || "Email atau password salah.");
         }
       } catch (err) {
-        showToast("Gagal terhubung ke server Apps Script.");
+        showToast("Gagal memverifikasi login BM.");
       } finally {
         btn.disabled = false;
         btn.textContent = "Aktifkan Mode Edit";
