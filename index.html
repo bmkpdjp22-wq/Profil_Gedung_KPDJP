@@ -738,9 +738,25 @@
 
     }
 
-    .meta-item span { display: block; color: var(--muted); font-size: 10.5px; font-weight: 600; margin-bottom: 3px; }
+    .meta-item.lift-unit-card {
 
-    .meta-item strong { color: var(--djp-blue); font-weight: 700; font-size: 12.5px; line-height: 1.4; word-break: break-word; white-space: pre-line; }
+      background: #f8fbff;
+
+      border-left: 3.5px solid var(--djp-blue-mid);
+
+    }
+
+    .meta-item.escalator-unit-card {
+
+      background: #fffdf5;
+
+      border-left: 3.5px solid var(--djp-gold);
+
+    }
+
+    .meta-item span { display: block; color: var(--muted); font-size: 10.5px; font-weight: 700; margin-bottom: 3px; }
+
+    .meta-item strong { color: var(--djp-blue); font-weight: 700; font-size: 12.5px; line-height: 1.45; word-break: break-word; white-space: pre-line; }
 
 
 
@@ -892,7 +908,7 @@
 
       margin-top: 6px;
 
-      line-height: 1.48;
+      line-height: 1.5;
 
       white-space: pre-line;
 
@@ -1494,19 +1510,19 @@
 
         min-height: auto;
 
-        flex-direction: row;
+        flex-direction: column;
 
-        justify-content: space-between;
+        justify-content: flex-start;
 
         align-items: flex-start;
 
-        gap: 10px;
+        gap: 4px;
 
       }
 
-      .meta-item span, .x-item span { max-width: 44%; margin-bottom: 0; }
+      .meta-item span, .x-item span { max-width: 100%; margin-bottom: 2px; }
 
-      .meta-item strong, .x-item strong { text-align: right; flex: 1; }
+      .meta-item strong, .x-item strong { text-align: left; width: 100%; }
 
       .bldg-filter-pills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 
@@ -1746,7 +1762,7 @@
 
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzc0nPXTwBLjJ3JyvmppECfetKwSzahP-IRq-LwE4Zl_sc-HBmTTX0AFFkSrxaCELzpfw/exec";
 
-    const CACHE_STORAGE_KEY = "kpdjp_buku_saku_cache_v12";
+    const CACHE_STORAGE_KEY = "kpdjp_buku_saku_cache_v13";
 
     const SESSION_STORAGE_KEY = "kpdjp_bm_session_v2";
 
@@ -1936,59 +1952,71 @@
 
 
 
-      return filtered.join(" • ") || "-";
+      return filtered.join("\n") || "-";
 
     }
 
 
 
-    /* Ekstraktor rincian Lift & Escalator dari profil_row maupun profil_extra / buildingSpecs */
+    /* Ekstraktor rincian lengkap Lift & Escalator (High Zone, Low Zone, Passenger, Barang, VIP/Fire Man, Galeri, Escalator) */
 
     function getBuildingLiftData(buildingName, secProfil, rowCells) {
 
       const liftP = cleanVal(getField(secProfil, rowCells, ["lift penumpang", "penumpang"], 5), "", "");
 
-      const catLiftP = cleanVal(getField(secProfil, rowCells, ["catatan lift penumpang"], 17), "", "");
-
       const liftS = cleanVal(getField(secProfil, rowCells, ["lift servis", "servis"], 6), "", "");
-
-      const catLiftS = cleanVal(getField(secProfil, rowCells, ["catatan lift servis"], 18), "", "");
 
       const eskalator = cleanVal(getField(secProfil, rowCells, ["eskalator"], 12), "", "");
 
+      const directTitle = cleanVal(getField(secProfil, rowCells, ["judul sistem lift"], 17), "", "");
+
+      const directDetail = cleanVal(getField(secProfil, rowCells, ["rincian lengkap lift"], 18), "", "");
 
 
-      let rawTitle = "";
 
-      let rawDetail = "";
+      let rawTitle = directTitle;
+
+      let rawDetail = directDetail;
+
+      let extraIndex = -1;
 
       let sheetRef = null;
 
 
 
-      // 1. Cek dari db.buildingSpecs[buildingName] jika tersedia dari Apps Script
+      // 1. Cek dari db.buildingSpecs[buildingName]
 
       const specsMap = (db && db.buildingSpecs) || {};
+
+      const shortName = String(buildingName || "").replace(/gedung /i, "").toLowerCase().replace(/[^a-z0-9]/g, "");
 
       const matchedKey = Object.keys(specsMap).find(k =>
 
         k.toLowerCase() === String(buildingName || "").toLowerCase() ||
 
-        k.toLowerCase().includes(String(buildingName || "").replace(/gedung /i, "").toLowerCase())
+        k.toLowerCase().replace(/[^a-z0-9]/g, "").includes(shortName)
 
       );
 
       if (matchedKey && Array.isArray(specsMap[matchedKey])) {
 
-        const liftSpec = specsMap[matchedKey].find(sp => /lift|escalator|eskalator/i.test(String(sp.parameter || "")));
+        const liftSpecs = specsMap[matchedKey].filter(sp => /lift|escalator|eskalator|high zone|low zone/i.test(String(sp.parameter || "") + " " + String(sp.fullDetail || "")));
 
-        if (liftSpec) {
+        if (liftSpecs.length) {
 
-          rawTitle = liftSpec.parameter || "";
+          if (!rawTitle) rawTitle = liftSpecs[0].parameter || "";
 
-          rawDetail = [liftSpec.nilai, liftSpec.catatan].filter(v => v && !isPlaceholderValue(v)).join("\n");
+          const combined = liftSpecs
 
-          sheetRef = { sheetName: liftSpec.sheetName, rowIndex: liftSpec.rowIndex };
+            .map(sp => sp.fullDetail || [sp.nilai, sp.catatan].filter(v => v && !isPlaceholderValue(v)).join("\n"))
+
+            .filter(Boolean)
+
+            .join("\n");
+
+          if (combined.length >= rawDetail.length) rawDetail = combined;
+
+          sheetRef = { sheetName: liftSpecs[0].sheetName, rowIndex: liftSpecs[0].rowIndex };
 
         }
 
@@ -1996,41 +2024,77 @@
 
 
 
-      // 2. Fallback cek dari secProfil.extra (baris Profil Teknis seperti "Sistem Lift & Escalator (13 Lift + 4 Escalator)")
+      // 2. Cek juga seluruh baris profil_extra milik gedung tersebut yang memuat data lift / high zone / escalator
 
-      if (!rawDetail) {
+      const extraList = (secProfil && secProfil.extra) || [];
 
-        const shortName = String(buildingName || "").replace(/gedung /i, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+      const matchingExtras = [];
 
-        const extraMatch = ((secProfil && secProfil.extra) || []).find(ex => {
+      extraList.forEach((ex, idx) => {
 
-          const joined = (ex.cells || []).join(" ");
+        const ec = ex.cells || [];
 
-          const sheetLow = String(ex.sheetName || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        const joined = ec.join(" ");
 
-          const isSameBuilding = (shortName && sheetLow.includes(shortName)) ||
+        const sheetLow = String(ex.sheetName || "").toLowerCase().replace(/[^a-z0-9]/g, "");
 
-            joined.toLowerCase().replace(/[^a-z0-9]/g, "").includes(shortName);
+        const bldgLow = String(ex.buildingName || "").toLowerCase().replace(/[^a-z0-9]/g, "");
 
-          return isSameBuilding && /sistem lift|escalator|lift no\.|lift high zone|lift low zone/i.test(joined);
+        const isSameBuilding = (shortName && (sheetLow.includes(shortName) || bldgLow.includes(shortName) || joined.toLowerCase().replace(/[^a-z0-9]/g, "").includes(shortName)));
+
+        if (isSameBuilding && /sistem lift|escalator|eskalator|lift no\.|high zone|low zone|vip\s*\/\s*fire/i.test(joined)) {
+
+          matchingExtras.push({ ex, idx });
+
+        }
+
+      });
+
+
+
+      if (matchingExtras.length) {
+
+        extraIndex = matchingExtras[0].idx;
+
+        const firstCells = matchingExtras[0].ex.cells || [];
+
+        if (!rawTitle) {
+
+          rawTitle = getField(matchingExtras[0].ex, firstCells, ["parameter", "komponen", "nama", "sistem"], 0) || firstCells[1] || firstCells[0] || "";
+
+        }
+
+        const extraLines = [];
+
+        matchingExtras.forEach(({ ex }) => {
+
+          const ec = ex.cells || [];
+
+          const pTitle = getField(ex, ec, ["parameter", "komponen", "nama", "sistem"], 0) || "";
+
+          ec.slice(1).forEach(val => {
+
+            const v = String(val || "").trim();
+
+            if (!v || v === pTitle || isPlaceholderValue(v) || /^profil dimensi fisik/i.test(v)) return;
+
+            if (!extraLines.includes(v)) extraLines.push(v);
+
+          });
 
         });
 
-        if (extraMatch) {
+        const joinedExtra = extraLines.join("\n");
 
-          const ec = extraMatch.cells || [];
+        if (joinedExtra.length > rawDetail.length) {
 
-          rawTitle = getField(extraMatch, ec, ["parameter", "komponen", "nama"], 0) || ec[1] || ec[0] || "";
+          rawDetail = joinedExtra;
 
-          const candidates = ec.slice(1).map(v => String(v || "").trim()).filter(v =>
+        }
 
-            v && v !== rawTitle && !isPlaceholderValue(v) && !/^profil dimensi fisik/i.test(v)
+        if (!sheetRef) {
 
-          );
-
-          rawDetail = candidates.join("\n");
-
-          sheetRef = { sheetName: extraMatch.sheetName, rowIndex: extraMatch.rowIndex };
+          sheetRef = { sheetName: matchingExtras[0].ex.sheetName, rowIndex: matchingExtras[0].ex.rowIndex };
 
         }
 
@@ -2038,17 +2102,27 @@
 
 
 
-      // 3. Pecah rincian bullet (• Lift No. 1–4: ..., • Escalator No. 1–4: ...) menjadi daftar item rapi
+      // 3. Pecah setiap item unit (Lift No. 1–4: High Zone..., Lift No. 5: Passenger..., dll) agar tampil utuh dengan penjelasan lengkapnya
 
       const bulletLines = [];
 
       if (rawDetail) {
 
-        rawDetail
+        const normalized = rawDetail
 
-          .split(/\n|(?=•\s*Lift)|(?=•\s*Escalator)|(?=•\s*Eskalator)/i)
+          .replace(/\r\n/g, "\n")
 
-          .map(s => s.replace(/^[•\-–]\s*/, "").trim())
+          .replace(/\s*[•●▪]\s*/g, "\n")
+
+          .replace(/\s+(?=(?:Lift|Escalator|Eskalator)\s*(?:No\.|Unit|#|\d))/gi, "\n");
+
+
+
+        normalized
+
+          .split(/\n+/)
+
+          .map(s => s.replace(/^[\-–*]\s*/, "").trim())
 
           .filter(Boolean)
 
@@ -2056,13 +2130,15 @@
 
             const colonIdx = line.indexOf(":");
 
-            if (colonIdx > 0 && colonIdx < 45) {
+            if (colonIdx > 0 && colonIdx <= 48) {
 
               bulletLines.push({
 
                 label: line.slice(0, colonIdx).trim(),
 
-                value: line.slice(colonIdx + 1).trim()
+                value: line.slice(colonIdx + 1).trim(),
+
+                isEscalator: /escalator|eskalator/i.test(line)
 
               });
 
@@ -2072,7 +2148,9 @@
 
                 label: /escalator|eskalator/i.test(line) ? "Escalator" : "Unit Lift",
 
-                value: line
+                value: line,
+
+                isEscalator: /escalator|eskalator/i.test(line)
 
               });
 
@@ -2084,11 +2162,9 @@
 
 
 
-      // Hitung ringkasan unit jika kolom angka belum terpisah di sheet
+      let summaryPassenger = liftP ? `${liftP} Unit` : "";
 
-      let summaryPassenger = liftP ? `${liftP} Unit${catLiftP ? ` (${catLiftP})` : ""}` : "";
-
-      let summaryService = liftS ? `${liftS} Unit${catLiftS ? ` (${catLiftS})` : ""}` : "";
+      let summaryService = liftS ? `${liftS} Unit` : "";
 
       let summaryEscalator = eskalator ? `${eskalator} Unit` : "";
 
@@ -2098,7 +2174,7 @@
 
         const mLift = rawTitle.match(/(\d+)\s*Lift/i);
 
-        if (mLift) summaryPassenger = `${mLift[1]} Unit Total (Lihat rincian di bawah)`;
+        if (mLift) summaryPassenger = `${mLift[1]} Unit Total`;
 
       }
 
@@ -2126,6 +2202,8 @@
 
         summaryEscalator,
 
+        extraIndex,
+
         sheetRef
 
       };
@@ -2136,19 +2214,23 @@
 
     function renderLiftMetaItemsHtml(liftInfo) {
 
+      let out = "";
+
+      if (liftInfo.rawTitle) {
+
+        out += `<div class="meta-item full-span"><span>Kapasitas & Sistem Terpasang</span><strong>${esc(liftInfo.rawTitle)}</strong></div>`;
+
+      }
+
+
+
       if (liftInfo.bulletLines && liftInfo.bulletLines.length) {
-
-        let out = "";
-
-        if (liftInfo.rawTitle) {
-
-          out += `<div class="meta-item full-span"><span>Ringkasan Sistem Lift & Escalator</span><strong>${esc(liftInfo.rawTitle)}</strong></div>`;
-
-        }
 
         liftInfo.bulletLines.forEach(item => {
 
-          out += `<div class="meta-item"><span>${esc(item.label)}</span><strong>${esc(item.value)}</strong></div>`;
+          const cardClass = item.isEscalator ? "escalator-unit-card" : "lift-unit-card";
+
+          out += `<div class="meta-item ${cardClass}"><span>${esc(item.label)}</span><strong>${esc(item.value)}</strong></div>`;
 
         });
 
@@ -2158,7 +2240,7 @@
 
 
 
-      return `
+      out += `
 
         <div class="meta-item"><span>Lift Penumpang</span><strong>${liftInfo.summaryPassenger ? esc(liftInfo.summaryPassenger) : `<span class="empty-hint">Belum diisi</span>`}</strong></div>
 
@@ -2167,6 +2249,8 @@
         ${liftInfo.summaryEscalator ? `<div class="meta-item"><span>Eskalator</span><strong>${esc(liftInfo.summaryEscalator)}</strong></div>` : ""}
 
       `;
+
+      return out;
 
     }
 
@@ -2682,9 +2766,9 @@
 
         const hvacVal = cleanVal(getField(secProfil, c, ["hvac"], 13), "", "");
 
-        const listrikVal = cleanVal(getField(secProfil, c, ["listrik"], 14), "kVA", "");
+        const listrikVal = cleanVal(getField(secProfil, c, ["listrik"], 14), "", "");
 
-        const gensetVal = cleanVal(getField(secProfil, c, ["genset"], 15), "kVA", "");
+        const gensetVal = cleanVal(getField(secProfil, c, ["genset"], 15), "", "");
 
         const tanggaVal = cleanVal(getField(secProfil, c, ["tangga darurat"], 16), "", "");
 
@@ -2962,9 +3046,17 @@
 
       if (showLift && bldgRow) {
 
+        const liftEditBtn = liftInfo.extraIndex >= 0
+
+          ? `${editBtnHtml("profil_extra", liftInfo.extraIndex, "✏️ Edit Rincian Sheet")} ${editBtnHtml("profil_row", bldgIdx, "+ Tambah Item Lift", "lift")}`
+
+          : editBtnHtml("profil_row", bldgIdx, "✏️ Edit Lift", "lift");
+
+
+
         html += `
 
-          <h3 class="section-heading">🛗 Lift ${esc(namaGedung)}</h3>
+          <h3 class="section-heading">🛗 Lift & Escalator ${esc(namaGedung)}</h3>
 
           <div class="card" style="margin-bottom:14px;">
 
@@ -2992,7 +3084,7 @@
 
             </div>
 
-            ${isEditActive() ? `<div class="dir-footer">${editBtnHtml("profil_row", bldgIdx, "✏️ Edit Lift", "lift")}</div>` : ""}
+            ${isEditActive() ? `<div class="dir-footer">${liftEditBtn}</div>` : ""}
 
           </div>
 
@@ -3167,6 +3259,68 @@
                 ${extraHtml("k3_extra", idx)}
 
                 ${isEditActive() ? `<div class="dir-footer">${editBtnHtml("k3_extra", idx)}</div>` : ""}
+
+              </div>
+
+            `;
+
+          });
+
+          html += `</div>`;
+
+        }
+
+      }
+
+
+
+      // Jika mode "semua", tampilkan juga seluruh baris Profil Teknis milik gedung ini yang belum muncul di kartu atas
+
+      if (buildingDetailFilter === "semua") {
+
+        const allBuildingExtras = (secProfil.extra || []).map((ex, idx) => ({ ex, idx })).filter(({ ex }) => {
+
+          const sheetLow = String(ex.sheetName || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
+          const bldgLow = String(ex.buildingName || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
+          const shortName = String(namaGedung || "").replace(/gedung /i, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
+          return shortName && (sheetLow.includes(shortName) || bldgLow.includes(shortName));
+
+        });
+
+
+
+        if (allBuildingExtras.length) {
+
+          html += `<h3 class="section-heading">📑 Rincian Lengkap Profil Teknis (${esc(namaGedung)})</h3><div class="dir-grid">`;
+
+          allBuildingExtras.forEach(({ ex, idx }) => {
+
+            const ec = ex.cells || [];
+
+            const judul = getField(ex, ec, ["parameter", "komponen", "nama", "item"], 0) || ec[0] || "Spesifikasi";
+
+            const spek = formatSpecCells(judul, ec);
+
+            html += `
+
+              <div class="dir-card ${ex.hasGreenHighlight ? "green-editable" : ""}">
+
+                <div>
+
+                  <div class="dir-top"><span class="pill slate">${esc(ex.sheetName || namaGedung)}</span></div>
+
+                  <div class="dir-title">${esc(judul)}</div>
+
+                  <div class="dir-purpose">${esc(spek)}</div>
+
+                </div>
+
+                ${extraHtml("profil_extra", idx)}
+
+                ${isEditActive() ? `<div class="dir-footer">${editBtnHtml("profil_extra", idx)}</div>` : ""}
 
               </div>
 
@@ -4394,7 +4548,7 @@
 
           const isGreen = editableSet.has(targetCol);
 
-          const useTextarea = String(val).length > 55 || /catatan|keterangan|peruntukan|prosedur|deskripsi|langkah|security/i.test(label);
+          const useTextarea = String(val).length > 55 || /catatan|keterangan|peruntukan|prosedur|deskripsi|langkah|security|data terpasang|spesifikasi/i.test(label);
 
           fieldsHtml += `
 
@@ -4644,7 +4798,7 @@
 
 
 
-    const TEKS_KEY = "kpdjp_teks_web_v12";
+    const TEKS_KEY = "kpdjp_teks_web_v13";
 
     const TEKS_SELECTOR = ".side-label,.side-head b,.side-head span,.badge-djp,.hero h1,.hero p,.tab-btn,.bnav-item,.btn-refresh,.stat-label,.stat-sub,.meta-item span,.section-heading,.emergency-box li,.bldg-toolbar-title,.bldg-pill-btn";
 
@@ -5040,11 +5194,19 @@
 
         const hvac = cleanVal(getField(sec, c, ["hvac"], 13), "", "");
 
-        const listrik = cleanVal(getField(sec, c, ["listrik"], 14), "kVA", "");
+        const listrik = cleanVal(getField(sec, c, ["listrik"], 14), "", "");
 
-        const genset = cleanVal(getField(sec, c, ["genset"], 15), "kVA", "");
+        const genset = cleanVal(getField(sec, c, ["genset"], 15), "", "");
 
         const tangga = cleanVal(getField(sec, c, ["tangga darurat"], 16), "", "");
+
+
+
+        const liftEditBtn = liftInfo.extraIndex >= 0
+
+          ? `${editBtnHtml("profil_extra", liftInfo.extraIndex, "✏️ Edit Rincian Sheet")} ${editBtnHtml("profil_row", idx, "+ Tambah Item Lift", "lift")}`
+
+          : editBtnHtml("profil_row", idx, "✏️ Edit Lift & Utilitas", "lift");
 
 
 
@@ -5084,7 +5246,7 @@
 
           </div>
 
-          ${isEditActive() ? `<div class="dir-footer">${editBtnHtml("profil_row", idx, "✏️ Edit Lift & Utilitas", "lift")}</div>` : ""}
+          ${isEditActive() ? `<div class="dir-footer">${liftEditBtn}</div>` : ""}
 
         </div>`;
 
